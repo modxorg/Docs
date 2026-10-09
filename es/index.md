@@ -17,9 +17,9 @@ Los experimentados [Profesionales de MODX](https://modx.com/professionals) y el 
 
 Este sitio de documentación es una referencia exhaustiva para todo lo relacionado con MODX, y también incluye guías y tutoriales para ayudarte a comenzar rápida y fácilmente. Los puntos destacados incluyen:
 
-- Los tutoriales [Serie de Videos de Inicio-Rápido](/current/en/building-sites/integrating-templates/video-quick-start)
+- Los tutoriales [Serie de Videos de Inicio-Rápido](building-sites/integrating-templates/video-quick-start)
 - Una guía sobre [Construcción de sitios](building-sites)
-- El tutorial [Creando un Blog en MODX](/current/en/building-sites/tutorials/creating-a-blog)
+- El tutorial [Creando un Blog en MODX](building-sites/tutorials/creating-a-blog)
 
 Si tienes alguna pregunta sobre este sitio de documentación o deseas contribuir a mejorarlo, [mira la fuente de la documentación](https://github.com/modxorg/Docs) y la [aplicación](https://github.com/modxorg/DocsApp) en GitHub. ¡Todas las contribuciones son bienvenidas!
 
@@ -54,8 +54,8 @@ xPDO es el puente relacional de objetos (ORB) que alimenta MODX. Si sabes lo que
 
 ### Enlaces Rápidos
 
-- [Página de documentación de xPDO](/current/en/extending-modx/xpdo)
-- [Primeros pasos](/current/en/extending-modx/xpdo/getting-started) con xPDO
+- [Página de documentación de xPDO](extending-modx/xpdo)
+- [Primeros pasos](extending-modx/xpdo/getting-started) con xPDO
 
 ### Otros recursos
 
