@@ -10,15 +10,13 @@ description: "Правило «Видимость поля» набора нас
 
 ## Где задаётся
 
-Вкладка **Поля** набора, колонка **Visible**. Снятая отметка у поля создаёт правило; поставленная обратно — удаляет его.
+Вкладка **Информация о наборе правил и поля ресурса**, колонка **Видимый**. Снятая отметка у поля создаёт правило; поставленная обратно — удаляет его.
 
 ## К чему применяется
 
 К полям формы ресурса:
 
-`id`, `pagetitle`, `alias`, `longtitle`, `description`, `introtext`, `content`, `published`, `deleted`, `publishedon`, `pub_date`, `unpub_date`, `template`, `hidemenu`, `menutitle`, `link_attributes`, `menuindex`, `class_key`, `content_type`, `parent`, `content_dispo`, `isfolder`, `show_in_tree`, `hide_children_in_tree`, `alias_visible`, `uri_override`, `uri`, `richtext`, `cacheable`, `searchable`, `syncsite`.
-
-Список полей хранится в справочнике формы и заполняется при установке MODX. На базе, обновлённой с 2.x, список может быть короче.
+`id`, `pagetitle`, `alias`, `longtitle`, `description`, `introtext`, `modx-resource-content`, `published`, `deleted`, `publishedon`, `pub_date`, `unpub_date`, `template`, `hidemenu`, `menutitle`, `link_attributes`, `menuindex`, `class_key`, `content_type`, `parent-cmb`, `content_dispo`, `isfolder`, `show_in_tree`, `hide_children_in_tree`, `alias_visible`, `uri_override`, `uri`, `richtext`, `cacheable`, `searchable`, `syncsite`.
 
 ## Смотрите также
 

@@ -20,7 +20,7 @@ The favicon of the page is a separate setting, `manager_favicon_url`.
 
 ## Background Image
 
-The login background ships as `manager/templates/default/images/login/default-background.jpg`. The photo in MODX 3.0.0 is by Christian Seel ([source](https://github.com/modxcms/revolution/pull/13773#issuecomment-364594061)).
+The login background ships as `manager/templates/default/images/login/default-background.jpg`.
 
 To use another image, put its address in the `login_background_image` system setting. It can be a local file or a full external URL. A landscape image works best.
 
@@ -29,9 +29,7 @@ To use another image, put its address in the `login_background_image` system set
 
 ### Changing Programmatically
 
-A plugin can set the background, which is how you give every visitor a different picture. One ready-made example is the [DailyPhoto extra](https://modx.com/extras/package/dailyphoto), which uses a different random photo each day from Unsplash.
-
-To set the background yourself, create a plugin that listens to the `OnManagerLoginFormRender` system event:
+A plugin can set the background, which is how you give every visitor a different picture. To do this, create a plugin that listens to the `OnManagerLoginFormRender` system event:
 
 ``` php
 $modx->controller->setPlaceholder('background', '/full/url/to/image.jpg');
@@ -68,7 +66,7 @@ The page uses the first source that has a language:
 | `manager_login_url_alternate` | The address an unauthorized user is sent to, instead of the login page. |
 | `manager_direction` | The direction of the text, `rtl` for a right-to-left language. |
 | `compress_css` | Whether the login page links the minified stylesheet. |
-| `password_min_length` | The minimum length of a password, in the hint under the field. |
+| `password_min_length` | The minimum length of a password, shown in the hint of the new-password form after a reset. |
 | `session_cookie_lifetime` | The lifetime of the session, shown in the label of the "remember me" checkbox. |
 
 ## Passwordless Login

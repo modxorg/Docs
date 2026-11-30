@@ -7,9 +7,9 @@ _old_uri: "2.x/administering-your-site/form-customization/form-customization-rul
 
 ## What the Rule Does
 
-Puts a value into a field of the form of the manager. The value appears when the form opens, and it is the value the field gets if the user saves the form without changing it.
+Puts a value into a manager form field. The value appears when the form opens and is what the field keeps if the user saves without changing it.
 
-The rule is applied on the page the set is bound to: the page that creates a resource, or the page that edits one. To have it only on the page that creates a resource, bind the set to the action **Create Resource** instead of **Create & Edit Resource**.
+The rule applies on every page the Set is bound to — Create Resource or Edit Resource. For creation only, bind the Set to **Create Resource** instead of **Create & Edit Resource**.
 
 ## Where It Is Set
 
@@ -17,7 +17,7 @@ The **Fields** tab of the set, in the **Default Value** column. A field with a v
 
 ## The Template of a New Resource
 
-On the field `template` the rule sets the template that a new resource gets. The field is only offered when the set is bound to the action **Create Resource**.
+On `template`, the rule sets the Template a Resource gets. The field is in both forms, so the rule also applies when editing a Resource.
 
 ## See Also
 
