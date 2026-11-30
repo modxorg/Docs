@@ -5,14 +5,12 @@ _old_id: "82"
 _old_uri: "2.x/administering-your-site/customizing-the-manager/form-customization-sets/customizing-tabs-via-form-customization"
 ---
 
-Form Customization hides or renames whole tabs of the form of a resource, and parts of those tabs.
+Form Customization hides or renames tabs of the Resource form and parts of them.
 
 **When a Tab is not a Tab**
-Setting up Form Customization under **Admin → Form Customization** and editing a set shows a list of "Regions". The list doesn't correspond directly to the familiar "Document", "Settings", "Template Variables", and "Resource Groups". The region ids listed here refer to entire tabs or _parts_ of tabs.
+The **Regions** list in a Set (**Admin → Form Customization**) doesn't match the familiar "Document", "Settings", "Template Variables", and "Resource Groups" tabs one to one. Region ids refer to whole tabs or _parts_ of tabs.
 
 ## Tab Regions
-
-These are the various tab regions whose visibility can be toggled.
 
 | ID | Default Tab Title | Description |
 | --- | --- | --- |
@@ -32,19 +30,17 @@ These are the various tab regions whose visibility can be toggled.
 | modx-panel-resource-tv | Template Variables | A primary tab |
 | modx-resource-access-permissions | Resource Groups | A primary tab |
 
-A set that is bound to the action **Create Resource** offers two regions less: `modx-resource-content-above` and `modx-resource-content-below`.
-
-The list of the regions is stored in a reference table, and it is filled in when MODX is installed. A database that was upgraded from 2.x may have a shorter list.
+A Set bound to **Create Resource** offers two fewer Regions: `modx-resource-content-above` and `modx-resource-content-below`.
 
 ## Adding New Tabs
 
-Adding a new tab is quite simple. Edit your Set, and open the **Regions** tab. Press **Create**, give the region an ID like `my-new-tab` and a **Title**.
+To add a tab, open the **Regions** tab of the Set and press **Create**. Give the Region an ID such as `my-new-tab` and a **Title**.
 
 ![](fc_new_tab.jpg)
 
-Any time you need to refer to the region, for example when moving Template Variables into the new tab, use the ID you gave it.
+Use that ID when referring to the Region — for example, when moving Template Variables into the new tab.
 
-The id has to be unique within the set. A region created this way can be deleted again with the **Delete** item of its context menu. The regions of the form itself cannot.
+The id must be unique within the Set. Delete a Region you created with **Delete** in its context menu; the form's own Regions cannot be deleted.
 
 ## See Also
 
@@ -52,5 +48,4 @@ The id has to be unique within the set. A region created this way can be deleted
 2. [Form Customization Profiles](building-sites/client-proofing/form-customization/profiles)
 3. [Form Customization Sets](building-sites/client-proofing/form-customization/sets)
    1. [Form Customization Rules](building-sites/client-proofing/form-customization/rules)
-   2. [Customizing Tabs](building-sites/client-proofing/form-customization/tabs)
 4. [Custom Manager Themes](building-sites/client-proofing/custom-manager-themes)

@@ -8,7 +8,7 @@ description: "Override the files of the MODX Manager with a theme of your own: h
 
 ## How a Theme Works
 
-The manager is built on Smarty templates. The default theme's files live in `manager/templates/default`. The system setting `manager_theme` holds a directory name inside `manager/templates/`. The manager reads that theme's files first, and falls back to `default` for every file the theme does not have.
+The manager is built on Smarty templates. The default theme's files live in `manager/templates/default`. The system setting `manager_theme` holds a directory name inside `manager/templates/`. The manager reads that theme's templates and controllers first, and falls back to `default` when the theme does not have them.
 
 Only the `default` theme ships with MODX 3. Other themes come with a build, an extra, or your own files.
 

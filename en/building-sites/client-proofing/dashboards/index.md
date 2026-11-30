@@ -5,11 +5,9 @@ description: "The Dashboard of MODX: the widgets on the page a user sees after l
 
 ## What a Dashboard Is
 
-A Dashboard is the page that opens when a user logs in to the manager. The MODX logo in the top left leads to it as well.
+A Dashboard is the page that opens when a user logs in to the manager. The MODX logo in the top left leads to it as well. It holds widgets — boxes with content. A widget is a file, a Snippet, plain HTML, or PHP code, and widgets can be arranged in any order.
 
-A Dashboard holds widgets: boxes with content. A widget is a file, a MODX Snippet, straight HTML, or PHP code, and the widgets can be arranged in any order.
-
-Each User Group is assigned a Dashboard. This is how different users get different Dashboards. If a user belongs to two groups, the Dashboard of the Primary Group is used. The Primary Group is set on the User editing screen.
+Each User Group is assigned a Dashboard. If a user belongs to two groups, the Primary Group's Dashboard is used; the Primary Group is set on the User editing screen.
 
 ## The Core Widgets
 
@@ -25,40 +23,37 @@ MODX ships seven widgets:
 | Recently Edited Resources | `view_document` |
 | Updates | `workspaces` |
 
-The last two are shown only to the users who hold the permission, so they are missing on the Dashboard of an ordinary user.
+Users without these permissions don't see the last two.
 
 ## Customizable Dashboards
 
-A Dashboard has a **Customizable** setting. When it is on (the default), MODX clones the layout of the widgets for every user the first time they open the Dashboard. Each user then has a personal copy, which they can rearrange, add widgets to, or remove widgets from, without touching the Dashboard of anyone else.
-
-A user can also resize a widget on their own copy, as long as the Dashboard is customizable.
+A Dashboard has a **Customizable** setting. When it is on (the default), MODX makes each user a personal copy of the widget layout the first time they open the Dashboard. Users can rearrange, add, remove, and resize widgets on their copy without affecting anyone else's Dashboard.
 
 When **Customizable** is off, all users share the same layout and cannot change it.
 
-A Dashboard has a second setting, **Hide Left-Hand Trees**. It hides the trees on the left while the Dashboard is shown.
+A second setting, **Hide Left-Hand Trees**, hides the left-hand trees while the Dashboard is open.
 
 ### How Template Changes Propagate
 
-The layout configured on the Dashboards manager page serves as the **template** of a customizable Dashboard. When you add or remove widgets from the template, the changes propagate to all existing users of that Dashboard:
+The layout set on the Dashboards manager page is the **template** of a customizable Dashboard. Adding or removing widgets there reaches every user who already has a personal copy:
 
-- **Widgets added** to the template appear for all users who already have a personal copy.
-- **Widgets removed** from the template are removed from all users' personal Dashboards.
+- **Widgets added** to the template appear for all users with a personal copy.
+- **Widgets removed** from the template disappear from all personal Dashboards.
 
-The order of the widgets is not affected by template changes. A widget added to the template arrives at the existing users with the default size, at the end of the list, not with the size of the template.
+Template changes do not reorder existing widgets. A widget added to the template arrives at its default size and can appear at the top of the list, not at the size set in the template; the user drags it into place.
 
-Changes made directly on the Dashboard of a user affect that user only and do not change the template. This covers removing a widget with the close button and adding a widget from the Dashboard itself.
+Closing a widget with its close button or adding one from the Dashboard affects only that user and leaves the template unchanged.
 
 ## Permissions
 
-The Dashboards page and all the actions on the widgets require the permission `dashboards`. The Dashboard itself is shown to any user who is allowed into the manager.
+The Dashboards page and all widget actions require the permission `dashboards`. Any user with manager access sees a Dashboard.
 
 ## See Also
 
-1. [Dashboards](building-sites/client-proofing/dashboards)
-2. [Managing Your Dashboard](building-sites/client-proofing/dashboards/managing)
-3. [Assigning a Dashboard to a User Group](building-sites/client-proofing/dashboards/usergroups)
-4. [Creating a Dashboard Widget](building-sites/client-proofing/dashboards/creating-a-widget)
-5. [Dashboard Widget Types](building-sites/client-proofing/dashboards/widget-types)
+1. [Managing Your Dashboard](building-sites/client-proofing/dashboards/managing)
+2. [Assigning a Dashboard to a User Group](building-sites/client-proofing/dashboards/usergroups)
+3. [Creating a Dashboard Widget](building-sites/client-proofing/dashboards/creating-a-widget)
+4. [Dashboard Widget Types](building-sites/client-proofing/dashboards/widget-types)
     1. [Dashboard Widget Type - File](building-sites/client-proofing/dashboards/widget-types/file)
     2. [Dashboard Widget Type - HTML](building-sites/client-proofing/dashboards/widget-types/html)
     3. [Dashboard Widget Type - Inline PHP](building-sites/client-proofing/dashboards/widget-types/inline-php)

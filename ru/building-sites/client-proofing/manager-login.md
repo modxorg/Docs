@@ -21,7 +21,7 @@ Favicon страницы задаётся отдельно, настройкой
 
 ## Фоновое изображение
 
-Фон страницы входа по умолчанию лежит в `/manager/templates/default/images/login/default-background.jpg`. Фото в MODX 3.0.0 снял Christian Seel ([источник](https://github.com/modxcms/revolution/pull/13773#issuecomment-364594061)).
+Фон страницы входа по умолчанию лежит в `/manager/templates/default/images/login/default-background.jpg`.
 
 Чтобы сменить фон, укажите адрес изображения в системной настройке `login_background_image`. Подойдёт локальный файл или полный внешний URL. Лучше работает горизонтальное изображение.
 
@@ -30,11 +30,7 @@ Favicon страницы задаётся отдельно, настройкой
 
 ### Смена из кода
 
-Фон можно задать и плагином. Так каждому посетителю достаётся своя картинка.
-
-Готовый пример: дополнение [DailyPhoto](https://modx.com/extras/package/dailyphoto). Каждый день оно подставляет случайное фото с Unsplash.
-
-Свою логику сделайте плагином на событие `OnManagerLoginFormRender`:
+Фон можно задать и плагином. Так каждому посетителю достаётся своя картинка. Свою логику сделайте плагином на событие `OnManagerLoginFormRender`:
 
 ```php
 $modx->controller->setPlaceholder('background', '/full/url/to/image.jpg');
@@ -44,7 +40,7 @@ $modx->controller->setPlaceholder('background', '/full/url/to/image.jpg');
 
 ## Блок справки
 
-На странице входа есть блок помощи. По умолчанию он выключен. Включите системную настройку `login_help_button`, и внизу панели входа появится ссылка Help.
+На странице входа есть блок помощи. По умолчанию он выключен. Включите системную настройку `login_help_button`, и внизу панели входа появится ссылка **Помощь**.
 
 Текст блока лежит в лексиконе. Откройте **Админ → Управление словарями**. Namespace: `core`, topic: `login`, нужный язык. Ключи: `login_help_button_text`, `login_help_text`, `login_help_title`. Правьте значение двойным кликом.
 
@@ -71,7 +67,7 @@ $modx->controller->setPlaceholder('background', '/full/url/to/image.jpg');
 | `manager_login_url_alternate` | Адрес, куда отправляется неавторизованный пользователь, вместо страницы входа. |
 | `manager_direction` | Направление текста, `rtl` для языка справа налево. |
 | `compress_css` | Подключать ли на странице входа минифицированный стиль. |
-| `password_min_length` | Минимальная длина пароля, в подсказке под полем. |
+| `password_min_length` | Минимальная длина пароля, в подсказке формы нового пароля после сброса. |
 | `session_cookie_lifetime` | Время жизни сессии, в подписи к чекбоксу «запомнить меня». |
 
 ## Вход без пароля
