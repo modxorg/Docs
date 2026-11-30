@@ -6,12 +6,17 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getcriteria"
 
 ## xPDO::getCriteria
 
-Преобразует предопределённое определение критериев (объявленное в классе) в экземпляр `xPDO\Om\xPDOCriteria`. Аргумент `$type` выбирает, какие предопределённые критерии загрузить — по соглашению `'object'` и `'collection'` используются для получения одного экземпляра и нескольких экземпляров.
+Преобразует объявленное в классе определение критериев в экземпляр `xPDO\Om\xPDOCriteria`.
+
+`$type` выбирает определение. По соглашению:
+
+- `'object'` — один экземпляр;
+- `'collection'` — несколько экземпляров.
 
 ## Синтаксис
 
 ``` php
-xPDO\Om\xPDOCriteria|null getCriteria (string $className, [string $type = null], [boolean|integer $cacheFlag = true])
+xPDO\Om\xPDOQuery getCriteria (string $className, [string $type = null], [boolean|integer $cacheFlag = true])
 ```
 
 ## Пример

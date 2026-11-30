@@ -3,7 +3,7 @@ title: "xPDOManager"
 translation: "extending-modx/xpdo/class-reference/xpdomanager"
 ---
 
-`xPDOManager` - это вспомогательный класс, который позволяет вам выполнять манипуляции с таблицами и базами данных, такие как `DROP` и `CREATE` для таблиц и баз данных.
+`xPDOManager` управляет таблицами и базами данных: создаёт и удаляет их (`CREATE`, `DROP`), а также приводит существующие таблицы в соответствие с моделью.
 
 1. [xPDOManager.addConstraint](extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.addconstraint)
 2. [xPDOManager.addField](extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.addfield)

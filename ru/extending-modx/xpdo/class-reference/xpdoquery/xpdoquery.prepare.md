@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.prepare"
 
 ## xPDOQuery::prepare
 
-Подготавливает запрос к выполнению, собирая его SQL-строку. Вызывайте этот метод перед `toSQL()` при отладке или когда вам нужно увидеть сгенерированный SQL до выполнения запроса.
+Собирает SQL-строку и возвращает `PDOStatement` или `null`, если подготовить запрос не удалось. Возвращаемое значение — не объект запроса, его нельзя использовать для цепочки вызовов. Вызывайте перед `toSQL()`, чтобы увидеть SQL до выполнения запроса.
 
 ## Синтаксис
 
 ```php
-xPDOQuery prepare ([array $bindings = array()], [boolean $byValue = true], [boolean|integer $cacheFlag = null])
+PDOStatement|null prepare ([array $bindings = array()], [boolean $byValue = true], [boolean|integer $cacheFlag = null])
 ```
 
 ## Пример

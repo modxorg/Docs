@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.parsedsn"
 
 ## xPDO::parseDSN
 
-Parses a PDO DSN string into an associative array with `driver`, `host`, `database`, and `charset` keys. This is useful because some xPDO methods, such as `xPDOManager::createSourceContainer()`, expect the parsed array rather than the raw DSN string.
+Returns an associative array with `dbtype`, `host`, `dbname` and `charset` keys. Pass it to methods such as `xPDOManager::createSourceContainer()`: they take the parsed array, not the raw DSN string.
 
 ## Syntax
 
 ``` php
-array|null parseDSN (string $string)
+array parseDSN (string $string)
 ```
 
 ## Example
@@ -20,8 +20,8 @@ array|null parseDSN (string $string)
 ``` php
 $dsn = 'mysql:host=localhost;dbname=mydb;charset=utf8';
 $parts = xPDO::parseDSN($dsn);
-// array('driver' => 'mysql', 'host' => 'localhost',
-//       'database' => 'mydb', 'charset' => 'utf8')
+// array('dbtype' => 'mysql', 'host' => 'localhost',
+//       'dbname' => 'mydb', 'charset' => 'utf8')
 ```
 
 ## See Also

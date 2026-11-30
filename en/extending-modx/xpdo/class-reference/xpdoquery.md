@@ -4,7 +4,7 @@ _old_id: "1289"
 _old_uri: "2.x/class-reference/xpdoquery"
 ---
 
-The `xPDOQuery` extends the `xPDOCriteria` class and allows you to abstract out complex SQL queries into an OOP format. This allows encapsulation of SQL calls so that they can work in multiple database types, and be easy to read and dynamically build.
+`xPDOQuery` extends `xPDOCriteria` and builds SQL queries as objects. The queries work with multiple database types, stay readable and can be built step by step.
 
 1. [xPDOQuery.andCondition](extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.andcondition)
 2. [xPDOQuery.command](extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.command)
@@ -30,13 +30,13 @@ The `xPDOQuery` extends the `xPDOCriteria` class and allows you to abstract out 
 
 ## Examples
 
-Grab the first 4 Boxes with:
+Get the first four Boxes that:
 
-1. Owners that have the letter 'a' in their names
-2. A width of at least 10
-3. A height that is not 2
-4. A color of 'red','blue' or 'green'
-5. sorted by the Box name, ascending and then by the Box height, descending
+1. have an Owner whose name contains `a`;
+2. are at least 10 wide;
+3. are not 2 high;
+4. are `red`, `blue` or `green`;
+5. are sorted by name ascending, then by height descending.
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -55,7 +55,7 @@ $query->limit(4);
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-You can also do more complex queries, like so:
+### Nested conditions
 
 ``` php
 $query = $xpdo->newQuery('Person');
@@ -71,7 +71,6 @@ $query->where(array(
 ));
 ```
 
-translates to:
 
 ``` php
 (
@@ -82,7 +81,7 @@ translates to:
 )
 ```
 
-Note that if you're specifying the conditional in the key string, such as 'OR:disabled:!=' => true, you'll need to specify the operand as well. This means that you must specify = explicitly, such as in:  'AND:gender:=' => 'M'
+When a condition is in the key, as in `'OR:disabled:!=' => true`, include the operator explicitly: `'AND:gender:=' => 'M'`.
 
 ### Valid Operators
 
@@ -101,9 +100,13 @@ $c->where(array(
 ));
 ```
 
+`prepare()` returns `PDOStatement|null`, not the query object.
+
+The operator list above is not exhaustive: xPDO 3.2.0 also supports `<=>`, `BETWEEN`, `IS NULL`, `EXISTS`, `MATCH`, `COALESCE`, `GREATEST`, `LEAST`, `MAX`, `MIN` and `AVG`.
+
 ## Debugging
 
-Sometimes you need to see what query is actually being generated. You can do this by preparing the query and outputting it using the **toSQL()** method.
+Call `prepare()` and print `toSQL()` to see the generated SQL:
 
 ``` php
 $c = $xpdo->newQuery('Person');

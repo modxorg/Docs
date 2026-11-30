@@ -7,12 +7,17 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getcriteria"
 
 ## xPDO::getCriteria
 
-Converts a predefined criteria definition (declared on a class) into an `xPDO\Om\xPDOCriteria` instance. The `$type` argument selects which predefined criteria to load — by convention `'object'` and `'collection'` are used for retrieving a single instance and multiple instances.
+Converts a predefined criteria definition declared on a class into an `xPDO\Om\xPDOCriteria` instance.
+
+`$type` selects the definition. By convention:
+
+- `'object'` — one instance;
+- `'collection'` — several instances.
 
 ## Syntax
 
 ``` php
-xPDO\Om\xPDOCriteria|null getCriteria (string $className, [string $type = null], [boolean|integer $cacheFlag = true])
+xPDO\Om\xPDOQuery getCriteria (string $className, [string $type = null], [boolean|integer $cacheFlag = true])
 ```
 
 ## Example

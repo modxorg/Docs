@@ -6,17 +6,17 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.andconditi
 
 ## xPDOQuery::andCondition
 
-Добавьте условие `AND` в предложение `WHERE`.
+Добавляет условие `AND` в `WHERE`.
 
 ## Синтаксис
 
 ```php
-void andCondition ( $conditions, [ $binding = null], [ $group = 0])
+xPDOQuery andCondition ( $conditions, [ $binding = null], [ $group = 0])
 ```
 
 ## Пример
 
-Возьмите все коробки шириной 12 и высотой 4.
+Получите коробки шириной 12 и высотой 4.
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -26,7 +26,7 @@ $boxes = $xpdo->getCollection('Box',$query);
 ```
 
 **Предупреждение**
-Порядок вызова функций важен! **andCondition** должно следовать после **where**, где метод был использован.
+Порядок вызовов важен: `andCondition()` вызывайте после `where()`.
 
 ## Смотрите также
 

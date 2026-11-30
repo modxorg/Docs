@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.where"
 
 ## xPDOQuery::where
 
-Add a WHERE condition to the query. In general, the way this works is you append an operator to an attribute after a colon.
+Adds a `WHERE` condition. Put the operator after a colon in the key:
 
 ``` php
 array('attribute:operator' => 'value')
@@ -27,6 +27,8 @@ array('attribute:operator' => 'value')
 | Not Exists in            | NOT IN   | `$query->where(array('width:NOT IN' => array(15,16,17,20)));` |
 | Is Null                  | IS       | `$query->where(array('width:IS' => null));`                   |
 
+The table shows common operators, not the full list. xPDO 3.2.0 also supports `<=>`, `BETWEEN`, `NOT BETWEEN`, `IS NULL`, `IS NOT NULL`, `EXISTS`, `NOT EXISTS`, `MATCH`, `COALESCE`, `GREATEST`, `LEAST`, `MAX`, `MIN` and `AVG`. The fourth argument `$binding` is ignored in xPDO 3.2.0.
+
 ## Syntax
 
 ``` php
@@ -38,7 +40,7 @@ xPDOQuery where ([mixed $conditions = ''],
 
 ## Examples
 
-Get all Boxes with width of 15.
+All Boxes 15 wide:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -57,7 +59,7 @@ $query->where(array(
 ));
 ```
 
-Get all boxes with a width of 15 or 10.
+Boxes 15 or 10 wide:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -66,7 +68,7 @@ $query->where(array('width' => 10),xPDOQuery::SQL_OR); // you can use orConditio
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-An alternative method to get boxes with a width of 15 or 10.
+The same through `SQL_OR` in the second call:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -81,7 +83,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Next alternative method to get boxes with a width of 15 or 10.
+The same with nested arrays:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -96,7 +98,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Grab all boxes with a width greater than or equal to 15, but not with a width of 23.
+Boxes at least 15 wide, except 23:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -107,7 +109,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Get all boxes with a name with the letter 'q' in it:
+Boxes with `q` in the name:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -117,7 +119,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Using and & or in the same query to get all boxes with a width of 15 or 10 and a height between 10 and 15.
+Combine `AND` and `OR`: width 15 or 10, height from 10 to 15:
 
 ``` php
 $query = $xpdo->newQuery('Box');
@@ -136,7 +138,7 @@ $boxes = $xpdo->getCollection('Box',$query);
 
 ### More Complex Examples
 
-If you have a more complex model with many joined tables, the where method should refer _only to the_ **_class alias_** (not the class name) that contains the attribute. Below is an example of a query passed to the [getCollectionGraph](extending-modx/xpdo/retrieving-objects/graphs "getCollectionGraph") method, where you can see that myTable object is joined through to the user profile information.
+With joined tables, `where()` keys must use the **class alias** that owns the attribute, not the class name. This query goes to [getCollectionGraph](extending-modx/xpdo/retrieving-objects/graphs "getCollectionGraph"); `myTable` is joined to the user profile.
 
 ``` php
 $query = $modx->newQuery('myTable');
@@ -144,7 +146,7 @@ $query->where(array('Profile.fullname:LIKE' => '%Company%'));
 $records = $this->ParentCMS->getCollectionGraph('myTable', '{"modUser": {"Profile":{} } }',$query);
 ```
 
-Another method is to pass a $criteria array immediately as the 2nd argument to newQuery. Notice how the alias "Resource" is used since that's what is listed as the alias in the schema definition for the modTemplateVarResource object:
+You can pass the criteria array as `newQuery()`'s second argument. `Resource` is the alias declared for `modTemplateVarResource` in the schema:
 
 ``` php
 $criteria = array();
@@ -155,7 +157,7 @@ $criteria = $modx->newQuery('modTemplateVarResource', $criteria);
 $tvrs = $modx->getCollectionGraph('modTemplateVarResource','{"Resource":{}}', $criteria);
 ```
 
-Here are a couple of different examples of doing subqueries:
+Subquery examples:
 
 <http://forums.modx.com/index.php?topic=60287.0>
 <https://github.com/netProphET/revolution/commit/464b8ff3d05f7114412ef19c3ec4729fa78ffeba>

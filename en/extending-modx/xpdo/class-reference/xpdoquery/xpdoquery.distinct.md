@@ -7,7 +7,11 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.distinct"
 
 ## xPDOQuery::distinct
 
-Sets or clears the `DISTINCT` flag on the query. Pass `true` (or a truthy value) to select distinct rows, or `false`/`null` to clear it. Called without an argument, it toggles the current flag.
+Sets or clears the `DISTINCT` flag:
+
+- `true` or any truthy value — select distinct rows;
+- `false` or any falsy value except `null` — clear the flag;
+- `null` or no argument — toggle the current flag.
 
 ## Syntax
 

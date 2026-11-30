@@ -6,17 +6,17 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.innerjoin"
 
 ## xPDOQuery::innerJoin
 
-Добавьте в запрос предложение `INNER JOIN`.
+Добавляет в запрос `INNER JOIN`.
 
 ## Синтаксис
 
 ```php
-void innerJoin ( $class, [ $alias = ''], [ $conditions = array ()], [ $conjunction = xPDOQuery::SQL_AND], [ $binding = null], [ $condGroup = 0])
+xPDOQuery innerJoin ( $class, [ $alias = ''], [ $conditions = array ()], [ $conjunction = xPDOQuery::SQL_AND], [ $binding = null], [ $condGroup = 0])
 ```
 
 ## Пример
 
-Возьмите только коробки с владельцем по имени Марк.
+Получите коробки с владельцем по имени Марк.
 
 ```php
 $query = $xpdo->newQuery('Box');

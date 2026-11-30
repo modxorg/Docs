@@ -3,7 +3,7 @@ title: "xPDOCacheManager"
 translation: "extending-modx/xpdo/class-reference/xpdocachemanager"
 ---
 
-`xPDOCacheManager` обрабатывает все алгоритмы и методы кэширования в xPDO.
+`xPDO\Cache\xPDOCacheManager` реализует кэширование в xPDO.
 
 1. [xPDOCacheManager.add](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.add)
 2. [xPDOCacheManager.copyFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.copyfile)
@@ -25,4 +25,4 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager"
 
 ## Смотрите также
 
--   [Caching](extending-modx/xpdo/caching "Caching")
+-   [Кэширование](extending-modx/xpdo/caching "Caching")

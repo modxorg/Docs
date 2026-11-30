@@ -6,17 +6,20 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.groupby"
 
 ## xPDOQuery::groupby
 
-Добавьте предложение `GROUP BY` к запросу.
+Добавляет `GROUP BY`. `$column` может быть:
+
+- именем поля;
+- `xPDOExpression`, чья SQL-строка вставляется дословно, — например, `$query->groupby($xpdo->expression('YEAR(createdon)'))`.
 
 ## Синтаксис
 
 ```php
-xPDOQuery groupby (string $column, [string $direction = ''])
+xPDOQuery groupby (string|xPDOExpression $column, [string $direction = ''])
 ```
 
 ## Пример
 
-Возьмите разные типы коробок, по крайней мере, с одной коробкой шириной 15.
+Получите типы коробок, среди которых есть коробка шириной 15.
 
 ```php
 $query = $xpdo->newQuery('Box');

@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdocriteria/xpdocriteria.bind
 
 ## xPDOCriteria::bind
 
-Связывает массив значений с критериями — по значению или по ссылке. После связывания критерии можно подготовить и выполнить.
+Связывает значения с критериями по значению или по ссылке. Метод меняет привязки на месте и ничего не возвращает. После этого критерии можно подготовить и выполнить.
 
 ## Синтаксис
 
 ```php
-xPDOCriteria bind ([array $bindings = array()], [boolean $byValue = true], [boolean $cacheFlag = false])
+void bind ([array $bindings = array()], [boolean $byValue = true], [boolean $cacheFlag = false])
 ```
 
 ## Пример
