@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getindexmeta"
 
 ## xPDO::getIndexMeta
 
-Returns the index metadata for a class, keyed by index name. Each entry lists the indexed columns and whether the index is primary and/or unique.
+Returns the index metadata for a class, keyed by index name. Each entry lists the indexed columns and whether the index is primary and/or unique. With no indexes defined, the method returns an empty array.
 
 ## Syntax
 
 ``` php
-array|null getIndexMeta (string $className)
+array getIndexMeta (string $className)
 ```
 
 ## Example
@@ -20,6 +20,7 @@ array|null getIndexMeta (string $className)
 ``` php
 $indexes = $xpdo->getIndexMeta('modResource');
 ```
+
 
 ## See Also
 

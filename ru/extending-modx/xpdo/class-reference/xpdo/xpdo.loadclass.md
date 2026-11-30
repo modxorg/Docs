@@ -6,7 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.loadclass"
 
 ## xPDO::loadClass
 
-Включите класс по полному имени. Это удобный способ выполнить операцию `include_once` для включения файла `.class.php`. Если файл не найден, возвращается `false` и записывается предупреждение. Это включает в себя только класс: он не создает экземпляр этого экземпляра.
+> [!WARNING]
+> `loadClass()` устарел начиная с xPDO 3.0. Используйте автозагрузку Composer или `addPackage()` с PSR-4.
+>
+> Устаревание объявлено в исходниках (в докблоке метода); вызовов `deprecated()` в коде нет.
+
+Включает файл `.class.php` класса через `include_once`. Если файл не найден, возвращает `false` и записывает предупреждение. Экземпляр класса не создаётся.
 
 ## Синтаксис
 
@@ -24,18 +29,14 @@ string|boolean loadClass (string $fqn, [ $path = ''], [ $ignorePkg = false], [ $
 
 ### Совет
 
--   Имя файла, которое вы включаете, должно включать **.class.php** в качестве его расширения.
--   Путь к вашей модели должен заканчиваться косой чертой!
+-   Имя включаемого файла должно заканчиваться на **.class.php**.
+-   Путь к модели должен заканчиваться косой чертой!
 
 ## Пример
-
-Загрузить класс из пути '/my/path/to/model/'.
 
 ```php
 $xpdo->loadClass('myBox','/my/path/to/model/');
 ```
-
-Другой пример:
 
 ```php
 if (!$xpdo->loadClass('myBox','/my/path/to/model/',true,true)) {
@@ -47,4 +48,4 @@ $Box = new myBox();
 ## Смотрите также
 
 -   [xPDO](extending-modx/xpdo "xPDO")
--   [modX.getService](extending-modx/modx-class/reference/modx.getservice "modX.getService") - this will include a class and instantiate it.
+-   [modX.getService](extending-modx/modx-class/reference/modx.getservice "modX.getService") — включит класс и создаст его экземпляр.

@@ -7,16 +7,19 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.setlogtarget"
 
 ## xPDO::setLogTarget
 
- Sets the log target for `xPDO::_log()` calls.
+Sets the log target for `xPDO::_log()` calls. Returns the previous target.
 
- Valid target values include:
+Values for `$target`:
 
-- 'ECHO': Returns output to the STDOUT.
-- 'HTML': Returns output to the STDOUT with HTML formatting.
-- 'FILE': Sends output to a log file.
-- An array with at least one element with key 'target' matching one of the valid log targets listed above. For 'target' => 'FILE' you can specify a second element with key 'options' with another associative array with one or both of the elements 'filename' and 'filepath'.
+- `ECHO` — writes output to STDOUT.
+- `HTML` — writes output to STDOUT with HTML formatting.
+- `FILE` — sends output to a log file.
+- An array with a `target` key set to one of the values above. For `'target' => 'FILE'`, add an `options` key with an array containing `filename` and/or `filepath`.
+- `ARRAY`: appends the formatted message to `options.var` (an array or `ArrayAccess` object).
+- `ARRAY_EXTENDED`: appends an array with `content` and `level` to `options.var`.
 
-Returns the formerly set log target.
+`ARRAY` and `ARRAY_EXTENDED` are handled by `xPDO::_log()`; the MODX system-setting lexicon lists only `FILE`, `HTML`, and `ECHO`.
+
 
 ## Syntax
 
@@ -26,13 +29,9 @@ mixed setLogTarget ([string|array $target = 'ECHO'])
 
 ## Examples
 
-Set the log target to format log messages in HTML and output to the browser.
-
 ``` php
 $xpdo->setLogTarget('HTML');
 ```
-
-Set the log target to output anything WARN or above to a new log file that is set with 'install.' plus a timestamp of current execution (useful for install procedures).
 
 ``` php
 $xpdo->setLogLevel(xPDO::LOG_LEVEL_WARN);

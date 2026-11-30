@@ -14,10 +14,11 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getoption"
 mixed getOption (string $key [, array|null $options [, mixed $default [, boolean $skipEmpty]]] )
 ```
 
--   `$key`: ключ настройки или опции для загрузки.
+-   `$key`: ключ настройки или опции для загрузки. Также может быть массивом ключей — в этом случае возвращается массив значений.
 -   `$options`: источник настройки или опции. Либо null (который пытается найти ключ в основной конфигурации), либо массив параметров.
 -   `$default`: значение, которое возвращается, если ключ не найден.
 -   `$skipEmpty`: если установлено значение `true`, `$default` также будет возвращено, если значение `$key's` является пустой строкой. Добавлено в xPDO 2.2.1 / MODX 2.2.0-rc2.
+
 
 ## Примеры
 
@@ -27,7 +28,7 @@ mixed getOption (string $key [, array|null $options [, mixed $default [, boolean
 $tablePrefix = $xpdo->getOption(xPDO::OPT_TABLE_PREFIX);
 ```
 
-Получить параметр из указанного пользователем массива и, если он не установлен, проверить его в `$xpdo->config`. Если он там не установлен, верните false в качестве значения по умолчанию:
+Взять параметр из переданного массива; если его там нет, проверить `$xpdo->config`; если и там нет, вернуть `false`:
 
 ```php
 $mySetting = $xpdo->getOption('my_setting',$myConfig,false);

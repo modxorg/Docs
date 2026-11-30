@@ -6,17 +6,17 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getiterator"
 
 ## xPDO::getIterator
 
-Извлекает `xPDOIterator`, представляющий итеративную коллекцию `xPDOObjects` по указанному `xPDOCriteria`.
+Извлекает `xPDO\xPDOIterator`, представляющий итеративную коллекцию экземпляров `xPDO\Om\xPDOObject` по указанному `xPDO\Om\xPDOCriteria`.
 
 Используйте `xPDOIterator` для циклического перебора больших наборов результатов и работы с одним экземпляром за раз. Это значительно уменьшает использование памяти при одновременной загрузке всей коллекции объектов в память. Это также немного быстрее.
 
 ## Синтаксис
 
 ```php
-xPDOIterator getIterator (string $className, [xPDOCriteria|array|str|int $criteria = null], [bool|int $cacheFlag = true])
+xPDO\xPDOIterator getIterator (string $className, [xPDO\Om\xPDOCriteria|array|str|int $criteria = null], [bool|int $cacheFlag = true])
 ```
 
-Помните, что если вы используете карту xPDO и файлы классов, которые были сгенерированы из схемы XML, имя класса **не** совпадает с именем вашей таблицы. Если сомневаетесь, взгляните на XML-файл схемы, например,
+С картой xPDO и классами, сгенерированными из XML-схемы, имя класса **не** совпадает с именем таблицы. Для проверки откройте XML-схему:
 
 ```xml
 <object class="MyClassName" table="my_class_name" extends="xPDOObject">
@@ -35,7 +35,7 @@ foreach ($boxes as $idx => $box) {
 }
 ```
 
-Если не найдено ни одного соответствующего `xPDOObjects`, объект `xPDOIterator` будет пустым, но все равно будет объектом, поэтому следующее не будет работать (в отличие от [xPDO.getCollection](extending-modx/xpdo/class-reference/xpdo/xpdo.getcollection "xPDO.getCollection")):
+Если подходящих `xPDOObjects` нет, `xPDOIterator` остаётся пустым объектом, поэтому проверка ниже не сработает (в отличие от [xPDO.getCollection](extending-modx/xpdo/class-reference/xpdo/xpdo.getcollection "xPDO.getCollection")):
 
 ```php
 // родитель -1 не существует, это преднамеренно =)

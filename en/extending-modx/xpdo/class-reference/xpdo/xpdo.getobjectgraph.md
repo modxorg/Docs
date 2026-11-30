@@ -7,14 +7,14 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getobjectgraph"
 
 ## xPDO::getObjectGraph
 
-Retrieves a single object instance and related objects defined by a graph, by the specified criteria.
+Retrieves one object instance and the related objects described by a graph.
 
-The graph can be an array or JSON object that describes relations from the specified `$className`.
-
-The criteria can be a primary key value, an array of primary key values (for multiple primary key objects) or an `xPDOCriteria` object. If no $criteria parameter is specified, no class is found, or an object cannot be located by the supplied criteria, null is returned.
+- `$graph` — an array or a JSON object describing relations from `$className`.
+- Criteria — a primary key value, an array of primary key values for objects with multiple primary keys, or an `xPDOCriteria` object.
+- Returns `null` if the class is not found or no object matches the criteria.
 
 **Hot Models**
-In order to use `getObjectGraph` effectively, you need to understand the data model behind your object. It pays to keep one finger on the XML schema file that defines your objects and their relations. If you attempt to join on another object when that relationship does not exist, this method will fail!
+You need the object's data model to use `getObjectGraph`: keep the XML schema with its objects and relations at hand. Joining an object without a defined relation makes the method fail.
 
 ## Syntax
 
@@ -24,11 +24,9 @@ xPDOObject|null getObjectGraph (string $className, array|str $graph, [xPDOCriter
 
 ## Example using Template Variables
 
-Before you try using this method to walk through your custom data model, here's an example of how it might be used to retrieve built-in MODX objects.
-
 ### Example of what NOT to do
 
-You may be tempted to retrieve MODX Template Variable values by using **getObjectGraph**:
+Do not use `getObjectGraph` to read MODX Template Variable (TV) values:
 
 ``` php
 // DO NOT DO THIS!!!  TV's have some special methods
@@ -41,13 +39,13 @@ return $output;
 ```
 
 **Heads Up!**
-It's critical to understand that even though you may think you are retrieving a single object, that object may be joined to a _collection_ of related objects.
+One object can be joined to a _collection_ of related objects, even though you requested a single object.
 
-You'll notice that if you use the above example to get your TV values, you'll sometimes get weird JSON encoded values that are basically unusable! The lesson? **DO NOT RELY ON getObjectGraph to retrieve Template Variable values! (Unless the TV values are simple text or integers \*and\* no TV is set to its default value).** This is important: although you may be able to retrieve some values this way, the default TV values are stored in distant corners of the database, so you should instead rely on the **getTVValue** helper function.
+Reading TV values this way sometimes yields unusable JSON-encoded values. Do not rely on `getObjectGraph` for Template Variable values unless they are simple text or integers **and** no TV uses its default value. Default TV values are stored elsewhere in the database, so use the `getTVValue` helper instead.
 
 ### Use the getTVValue Helper Function
 
-Instead, use the helper functions **getTVValue** and **setTVValue**:
+Use `getTVValue` and `setTVValue`:
 
 ``` php
 $page = $modx->getObject('modResource', 123);
@@ -77,7 +75,7 @@ foreach ($box->getMany('BoxColors') as $boxColor) {
 ```
 
 **No additional queries**
-The main benefit of using getObjectGraph is to retrieve data from related tables in a single query. No additional queries are executed when getMany() or getOne() are called on the related objects that are already loaded from the $graph.
+`getObjectGraph` fetches data from related tables in one query. Once an object is loaded from `$graph`, `getMany()` and `getOne()` on it run no extra queries.
 
 ## See Also
 

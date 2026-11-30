@@ -5,19 +5,22 @@ description: "Get or create an xPDO instance by identifier."
 
 ## xPDO::getInstance
 
-Returns an existing instance from `xPDO::$instances` by its `$id`. When `$id` is omitted, the first available instance is reused; if there are none, a new id is generated.
+Returns an instance from `xPDO::$instances` by `$id`. With no `$id`, the first available instance is reused; if no instance exists, a new id is generated.
 
-A new `xPDO` object is created via `new xPDO(...)` with `$forceNew = true` or when no instance exists for that id. `$config` passed for an existing instance is merged into its configuration. Throws an `xPDOException` if a valid instance cannot be retrieved.
+`new xPDO(...)` creates an object when `$forceNew = true` or when no instance exists for that id. For an existing instance, the passed `$config` is merged into its configuration. If a valid instance cannot be retrieved, the method throws an `xPDOException`.
+
+MODX overrides this factory: `modX::getInstance()` creates `modX` instances (`index.php`, `manager/index.php`).
 
 ## Syntax
 
 ``` php
-static xPDO getInstance ([string $id = null], [array $config = null], [boolean $forceNew = false])
+static xPDO getInstance ([string $id = null], [array|ContainerInterface|null $config = null], [boolean $forceNew = false])
 ```
 
 - `$id` — identifier of the instance in `xPDO::$instances`.
-- `$config` — configuration array for a new instance, or options merged into an existing one.
+- `$config` — a service container (`ContainerInterface`) or a configuration array for a new instance; only an array is merged into an existing instance's configuration.
 - `$forceNew` — when `true`, always create a new instance even if that id is already in use.
+
 
 ## Example
 

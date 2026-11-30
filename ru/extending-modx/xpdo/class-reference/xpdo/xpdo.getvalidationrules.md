@@ -6,12 +6,14 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getvalidationrules"
 
 ## xPDO::getValidationRules
 
-Возвращает правила валидации, определённые для класса в его схеме, с ключом — именем поля. Каждое правило описывает свои `name`, `type` и параметры.
+Возвращает правила валидации класса из его схемы с ключами — именами полей. Каждое правило описывает `name`, `type` и параметры.
+
+Правила складываются от предков к потомкам. Если `inherit` равен `single`, добавляются правила потомков, отсутствующие у родителя. Если правил нет, возвращается пустой массив.
 
 ## Синтаксис
 
 ```php
-array|null getValidationRules (string $className)
+array getValidationRules (string $className)
 ```
 
 ## Пример
@@ -19,6 +21,7 @@ array|null getValidationRules (string $className)
 ```php
 $rules = $xpdo->getValidationRules('modResource');
 ```
+
 
 ## Смотрите также
 

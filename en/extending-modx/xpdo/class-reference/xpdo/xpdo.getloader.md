@@ -12,13 +12,13 @@ Returns the `Composer\Autoload\ClassLoader` instance used by xPDO to load model 
 ## Syntax
 
 ``` php
-\Composer\Autoload\ClassLoader getLoader ()
+static \Composer\Autoload\ClassLoader getLoader ()
 ```
 
 ## Example
 
 ``` php
-$loader = $xpdo->getLoader();
+$loader = xPDO::getLoader();
 $loader->addPsr4('MyVendor\\', MODX_CORE_PATH . 'components/myvendor/src/');
 ```
 

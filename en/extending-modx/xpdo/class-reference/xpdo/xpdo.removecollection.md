@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.removecollection"
 
 ## xPDO::removeCollection
 
-Removes every object of `$className` that matches `$criteria`. Returns the number of removed rows, or `false` on failure.
+Removes every object of `$className` that matches `$criteria`. Returns the number of removed rows, or `false` on failure. After a successful removal, calls the `callback_on_remove` option if it is callable.
 
 ## Syntax
 

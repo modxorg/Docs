@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getpdotype"
 
 ## xPDO::getPDOType
 
-Returns the `PDO` parameter type constant that corresponds to a PHP value — for example `PDO::PARAM_INT` for integers, `PDO::PARAM_STR` for strings, and `PDO::PARAM_NULL` for `null`.
+Returns the `PDO` parameter type constant that corresponds to a PHP value — for example `PDO::PARAM_INT` for integers, `PDO::PARAM_STR` for strings, and `PDO::PARAM_NULL` for `null`. Returns `null` for non-scalar values such as arrays or objects.
 
 ## Syntax
 
 ``` php
-integer getPDOType (mixed $value)
+integer|null getPDOType (mixed $value)
 ```
 
 ## Example

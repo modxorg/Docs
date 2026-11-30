@@ -1,13 +1,13 @@
 ---
 title: "xPDO.getTableClass"
-description: "Get the database table name for a class."
+description: "Get the class that defines the table for a class."
 _old_id: "1832"
 _old_uri: "2.x/class-reference/xpdo/xpdo.gettableclass"
 ---
 
 ## xPDO::getTableClass
 
-Returns the name of the database table associated with a class. Returns `null` if the class has no table defined.
+Returns the name of the class that defines the database table for the given class: the class itself or an ancestor whose map has a `table` entry. Returns `null` if no such class is found. The table name itself comes from [xPDO.getTableName](extending-modx/xpdo/class-reference/xpdo/xpdo.gettablename "xPDO.getTableName").
 
 ## Syntax
 
@@ -18,8 +18,8 @@ string|null getTableClass (string $className)
 ## Example
 
 ``` php
-$table = $xpdo->getTableClass('modResource');
-// 'site_content'
+$tableClass = $xpdo->getTableClass('modResource');
+// 'MODX\Revolution\modResource'
 ```
 
 ## See Also

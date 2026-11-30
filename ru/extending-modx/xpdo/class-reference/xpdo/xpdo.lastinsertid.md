@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.lastinsertid"
 
 ## xPDO::lastInsertId
 
-Возвращает ID последней строки, вставленной в базу данных текущим соединением, или `false`, если вставок ещё не было. Для таблиц с последовательностью имя последовательности можно передать аргументом.
+Возвращает ID последней строки, вставленной текущим соединением, или `false`, если соединения нет. Метод не принимает аргументов.
 
 ## Синтаксис
 
 ``` php
-string|boolean lastInsertId ([string $name = null])
+string|boolean lastInsertId ()
 ```
 
 ## Пример

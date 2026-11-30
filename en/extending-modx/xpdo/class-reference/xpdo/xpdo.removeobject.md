@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.removeobject"
 
 ## xPDO::removeObject
 
-Instantiates the class named by `$className` and removes it using the given primary key criteria. Returns `true` on success, `false` on failure.
+Builds a `DELETE` query for `$className` and removes a row only when exactly one record matches the criteria. No object instance is created. Returns `true` on success, `false` on failure. After a successful removal, calls the `callback_on_remove` option if it is callable.
 
 ## Syntax
 

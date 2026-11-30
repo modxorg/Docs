@@ -9,10 +9,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getvalidationrules"
 
 Returns the validation rules defined for a class in its schema, keyed by field name. Each rule describes its `name`, `type`, and parameters.
 
+Rules are collected from ancestors first, then from the class itself. When `inherit` is `single`, rules of descendants that are missing on the parent are added too. Returns an empty array when no rules are found.
+
 ## Syntax
 
 ``` php
-array|null getValidationRules (string $className)
+array getValidationRules (string $className)
 ```
 
 ## Example
@@ -20,6 +22,7 @@ array|null getValidationRules (string $className)
 ``` php
 $rules = $xpdo->getValidationRules('modResource');
 ```
+
 
 ## See Also
 

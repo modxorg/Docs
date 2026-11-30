@@ -6,17 +6,15 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.gettablename"
 
 ## xPDO::getTableName
 
-Получает фактическое имя таблицы времени выполнения из указанного имени класса.
+Возвращает фактическое имя таблицы времени выполнения для указанного имени класса. Если определить таблицу не удалось, возвращается `null`.
 
 ## Синтаксис
 
 ```php
-string getTableName (string $className, [boolean $includeDb = false])
+string|null getTableName (string $className, [boolean $includeDb = false])
 ```
 
 ## Пример
-
-Выведите имя таблицы для объекта Box с именем таблицы "boxes":
 
 ```php
 echo $xpdo->getTableName('Box');
