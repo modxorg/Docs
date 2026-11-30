@@ -16,7 +16,7 @@ array getFieldMeta (string $className, [boolean $includeExtended = false])
 ```
 
 - `$className` — the class to look up.
-- `$includeExtended` — when true, fields inherited from parent classes are included.
+- `$includeExtended` — `true` adds fields defined by descendant classes for classes with `inherit='single'`; fields inherited from ancestors are always included.
 
 ## Example
 
@@ -24,6 +24,7 @@ array getFieldMeta (string $className, [boolean $includeExtended = false])
 $meta = $xpdo->getFieldMeta('modResource');
 print_r($meta['pagetitle']);
 ```
+
 
 ## See Also
 

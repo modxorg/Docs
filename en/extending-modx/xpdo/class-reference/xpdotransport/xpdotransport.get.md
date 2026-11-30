@@ -6,18 +6,18 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.get"
 
 ## xPDOTransport::get
 
-Retrieves an artifact from the transport archive. The artifact is identified by its file path inside the archive; the returned value is an array describing it and its contents.
+Loads a vehicle from an unpacked transport package. Includes the payload file and assigns its result to `$vehicle->payload`. The options `vehicle_class`, `vehicle_package` and `vehicle_package_path` select the vehicle class (see [Creating a Build Script](extending-modx/transport-packages/build-script "Creating a Build Script")). Returns the vehicle object, or `null` if it cannot be loaded.
 
 ## Syntax
 
 ``` php
-array|boolean get (string $objFile, [array $options = array()])
+xPDOTransportVehicle|null get (string $objFile, [array $options = array()])
 ```
 
 ## Example
 
 ``` php
-$artifact = $transport->get('my_package/model/my_package/myclass.class.php');
+$vehicle = $transport->get('my_package/model/my_package/myclass.class.php');
 ```
 
 ## See Also

@@ -15,7 +15,7 @@ array getFieldMeta (string $className, [boolean $includeExtended = false])
 ```
 
 -   `$className` — класс, для которого нужен ответ.
--   `$includeExtended` — при `true` включаются поля, унаследованные от родительских классов.
+-   `$includeExtended` — при `true` для классов с `inherit='single'` добавляются поля производных классов. Поля предков включаются всегда.
 
 ## Пример
 
@@ -23,6 +23,7 @@ array getFieldMeta (string $className, [boolean $includeExtended = false])
 $meta = $xpdo->getFieldMeta('modResource');
 print_r($meta['pagetitle']);
 ```
+
 
 ## Смотрите также
 

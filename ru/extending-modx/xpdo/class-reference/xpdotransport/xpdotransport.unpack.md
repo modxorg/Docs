@@ -5,12 +5,12 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.un
 
 ## xPDOTransport::unpack
 
-Распаковывает архив транспортного пакета из одного расположения в другое. Аргумент `$state` указывает, упакован ли архив или уже распакован.
+Распаковывает архив транспортного пакета в целевой каталог и возвращает манифест, прочитанный из `manifest.php`, или `null`, если прочитать манифест не удалось. Это манифест, а не флаг успеха. Аргумент `$state` указывает, упакован ли архив или уже распакован.
 
 ## Синтаксис
 
 ```php
-boolean unpack (xPDO &$xpdo, string $from, string $to, [integer $state = xPDOTransport::STATE_PACKED])
+array|null unpack (xPDO &$xpdo, string $from, string $to, [integer $state = xPDOTransport::STATE_PACKED])
 ```
 
 ## Пример

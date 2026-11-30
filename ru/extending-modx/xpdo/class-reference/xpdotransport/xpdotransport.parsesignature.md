@@ -5,19 +5,19 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.pa
 
 ## xPDOTransport::parseSignature
 
-Разбирает сигнатуру пакета на составляющие: вендор, имя пакета, версию и индекс релиза.
+Разбирает сигнатуру пакета на два элемента: имя и версию. Дефисы перед числовой версией входят в имя, суффикс релиза (например, `pl`) остаётся в версии. MODX выделяет релиз отдельно.
 
 ## Синтаксис
 
 ```php
-array|false parseSignature (string $signature)
+array parseSignature (string $signature)
 ```
 
 ## Пример
 
 ```php
 $parts = xPDOTransport::parseSignature('my_vendor-my_package-1.0.0-pl');
-// array('name' => 'my_package', 'version' => '1.0.0', 'release' => 'pl')
+// ['my_vendor-my_package', '1.0.0-pl']
 ```
 
 ## Смотрите также

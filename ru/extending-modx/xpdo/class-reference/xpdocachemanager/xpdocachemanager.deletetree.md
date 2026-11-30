@@ -6,20 +6,20 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::deleteTree
 
-Рекурсивно удаляет дерево каталогов файлов.
+Рекурсивно удаляет дерево каталогов файлов. Возвращает массив удалённых путей либо `false`, если `$dirname` не является каталогом.
 
-В массиве параметров доступны следующие параметры:
+Параметры:
 
--   `deleteTop` - если `true`, удалит указанную верхнюю директорию. По умолчанию `false`.
--   `skipDirs` - если `true`, не удалит каталоги, только файлы. По умолчанию `false`.
--   `extensions` - Массив расширений файлов для фильтрации - удалит только файлы с этими расширениями. Установите в `null` или `false`, чтобы удалить все файлы.
--   `delete_exclude_items` - массив имен файлов, которые нужно пропустить.
--   `delete_exclude_patterns` - массив или строка шаблонов, по которым нужно исключить.
+-   `deleteTop` - удалить указанную верхнюю директорию. По умолчанию `false`.
+-   `skipDirs` - удалить только файлы, оставив каталоги. По умолчанию `false`.
+-   `extensions` - удалять только файлы с этими расширениями. Установите `null` или `false`, чтобы удалить все файлы.
+-   `delete_exclude_items` - массив имён файлов, которые нужно пропустить.
+-   `delete_exclude_patterns` - массив или строка шаблонов, которые нужно исключить.
 
 ## Синтаксис
 
 ```php
-boolean deleteTree (string $dirname, [array $options = array(
+array|boolean deleteTree (string $dirname, [array $options = array(
    'deleteTop' => false,
    'skipDirs' => false,
    'extensions' => array('.cache.php')
@@ -28,7 +28,8 @@ boolean deleteTree (string $dirname, [array $options = array(
 
 ## Пример
 
-Удаление каталога `/modx/assets/videos/` (при условии, что установлена константа `MODX_ASSETS_PATH`) и все файлы в нем:
+
+Удалить `/modx/assets/videos/` и всё внутри (нужна константа `MODX_ASSETS_PATH`):
 
 ```php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
@@ -37,7 +38,7 @@ $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
 ));
 ```
 
-Удаление только файлов с форматом .flv в указанном выше каталоге:
+Только файлы `.flv` в том же каталоге:
 
 ```php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
@@ -46,7 +47,7 @@ $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
 ));
 ```
 
-Удаление всех фильмов в указанном выше каталоге, кроме george.mov, buddies.flv и любого имени файла, содержащего слово «fun».
+Всё в том же каталоге, кроме `george.mov`, `buddies.flv` и имён, содержащих `fun`:
 
 ```php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(

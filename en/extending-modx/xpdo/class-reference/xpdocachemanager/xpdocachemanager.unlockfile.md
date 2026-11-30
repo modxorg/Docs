@@ -11,7 +11,7 @@ Unlocks a cache file previously locked with [lockFile()](extending-modx/xpdo/cla
 ## Syntax
 
 ``` php
-boolean unlockFile (string $file, [array $options = array()])
+void unlockFile (string $file, [array $options = array()])
 ```
 
 ## Example

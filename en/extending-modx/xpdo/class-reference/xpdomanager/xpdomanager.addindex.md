@@ -6,7 +6,10 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.addindex"
 
 ## xPDOManager::addIndex
 
-Adds an index to the table of a class. The `$options` array describes the index, including its type and columns.
+Adds an index to a class's table.
+
+- The definition (`columns`, `type`, `unique`) is looked up by name in the class metadata via `getIndexMeta()`.
+- Passing `columns` or `unique` in `$options` has no effect.
 
 ## Syntax
 
@@ -18,10 +21,7 @@ boolean addIndex (string $class, string $name, [array $options = array()])
 
 ``` php
 $manager = $xpdo->getManager();
-$manager->addIndex('MyVendor\\MyPackage\\MyModel', 'name_idx', array(
-    'columns' => array('name' => array()),
-    'unique' => false,
-));
+$manager->addIndex('MyVendor\\MyPackage\\MyModel', 'name_idx');
 ```
 
 ## See Also

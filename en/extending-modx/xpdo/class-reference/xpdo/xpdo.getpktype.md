@@ -7,7 +7,11 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getpktype"
 
 ## xPDO::getPKType
 
-Returns the `phptype` of the primary key field for a class, or an array of types for a compound primary key. Returns `null` if no primary key is found.
+Returns the `phptype` of a class's primary key field:
+
+- A compound primary key yields an array of types keyed by the primary key column names.
+- A single primary key yields a string.
+- No primary key yields `null`.
 
 ## Syntax
 

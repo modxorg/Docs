@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.getattribute"
 
 ## xPDOTransport::getAttribute
 
-Gets an attribute of the transport, such as its signature or version.
+Gets an arbitrary manifest attribute by key, or `null` if there is no such key. The signature and version are separate public properties, not attributes.
 
 ## Syntax
 
@@ -17,7 +17,7 @@ mixed getAttribute (string $key)
 ## Example
 
 ``` php
-$signature = $transport->getAttribute('signature');
+$readme = $transport->getAttribute('readme');
 ```
 
 ## See Also

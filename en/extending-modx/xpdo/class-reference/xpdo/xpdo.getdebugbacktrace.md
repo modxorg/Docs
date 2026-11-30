@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getdebugbacktrace"
 
 ## xPDO::getDebugBacktrace
 
-Returns a backtrace of the current call stack, used by xPDO when logging at debug level. The format and depth of the trace depend on the debug settings of the instance.
+Returns a backtrace of the current call stack. xPDO logging does not call this method; it obtains traces directly through `debug_backtrace()` where needed.
 
 ## Syntax
 

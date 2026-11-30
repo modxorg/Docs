@@ -7,16 +7,16 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.quote"
 
 ## xPDO::quote
 
-Quotes a string for use in an SQL statement, escaping it according to the current driver. Prefer prepared statements with bound parameters; use this only when you must build raw SQL.
+Quotes a string for an SQL statement, escaping it according to the current driver. Prefer prepared statements with bound parameters; use this only for raw SQL you must build yourself.
 
 ## Syntax
 
 ``` php
-string|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR])
+string|integer|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR])
 ```
 
 - `$string` — the value to quote.
-- `$parameter_type` — the PDO parameter type, `PDO::PARAM_STR` by default or `PDO::PARAM_INT` for integers.
+- `$parameter_type` — the PDO parameter type, `PDO::PARAM_STR` by default or `PDO::PARAM_INT` for integers. With `PDO::PARAM_INT` the method returns an `integer`; `false` is returned only when there is no database connection.
 
 ## Example
 
@@ -24,6 +24,7 @@ string|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR]
 $username = $xpdo->quote($username);
 $sql = "SELECT * FROM users WHERE username = $username";
 ```
+
 
 ## See Also
 

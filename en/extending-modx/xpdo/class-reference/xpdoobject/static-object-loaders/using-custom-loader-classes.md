@@ -4,17 +4,20 @@ _old_id: "1221"
 _old_uri: "2.x/class-reference/xpdoobject/static-object-loaders/using-custom-loader-classes"
 ---
 
-You can provide any of the following static methods in your custom xPDOObject derivative classes to override their behavior, including in driver-specific classes:
+Define these static methods in an `xPDOObject` subclass, including a driver-specific class, to override how its rows load:
 
-- \_loadRows
-- \_loadInstance
-- \_loadCollectionInstance
-- load
-- loadCollection
-- loadCollectionGraph
+| Method | Reached via `xPDO::call()` | How to intercept |
+|---|---|---|
+| `load()` | Yes | Override the method |
+| `loadCollection()` | Yes | Override the method |
+| `loadCollectionGraph()` | Yes | Override the method |
+| `_loadInstance()` | Yes | Override the method; called when an iterator or `hydrateGraph()` hydrates objects |
+| `_loadRows()` | No | Called directly from `load()` inside `xPDOObject`; override `load()` and call your own `_loadRows()` |
+| `_loadCollectionInstance()` | No | Called directly from `loadCollection()` inside `xPDOObject`; override `loadCollection()` and call your own `_loadCollectionInstance()` |
 
-This is done with the help of the `xPDO::call()` method.
+In xPDO 3.x, `xPDO::call()` resolves the platform class and invokes the static method on it.
 
-Overriding these methods allows you to implement additional behavior or completely change the behavior of loading your table objects via the object and collection methods provided by [xPDO](extending-modx/xpdo "xPDO") and [xPDOObject](extending-modx/xpdo/class-reference/xpdoobject "xPDOObject"). For instance, it can be used to perform security checks or to add i18n processing before allowing a row to be loaded.
+Overrides add behavior to the object and collection methods of [xPDO](extending-modx/xpdo "xPDO") and [xPDOObject](extending-modx/xpdo/class-reference/xpdoobject "xPDOObject"): for example, a security check or i18n processing before a row loads.
 
-In xPDO 3.x, the `xPDO::call()` method is used to invoke these static methods on the appropriate class. You can override the behavior by defining these methods in your model classes.
+In MODX, `modAccessibleObject` overrides `_loadInstance()`, `_loadCollectionInstance()`, `load()` and `loadCollection()`: it checks the `load` policy and sets the instance to `null` when the check fails (`modAccessibleObject.php:35-70`).
+

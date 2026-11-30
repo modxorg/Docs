@@ -7,18 +7,21 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getconnection"
 
 ## xPDO::getConnection
 
-Returns the current connection to the database, selecting one from the pool if the `xPDO::OPT_CONNECTIONS` option is configured. Returns the underlying `PDO` instance, or `null` if no connection is available.
+Returns the current database connection, selecting one from the pool when `xPDO::OPT_CONNECTIONS` is configured. Returns an `xPDOConnection` instance or `null` if none is available. The underlying `PDO` object is at the connection's `->pdo` property.
 
 ## Syntax
 
 ``` php
-\PDO|null getConnection ([array $options = array()])
+xPDOConnection|null getConnection ([array $options = array()])
 ```
 
 ## Example
 
 ``` php
-$pdo = $xpdo->getConnection();
+$connection = $xpdo->getConnection();
+if ($connection) {
+    $pdo = $connection->pdo;
+}
 ```
 
 ## See Also

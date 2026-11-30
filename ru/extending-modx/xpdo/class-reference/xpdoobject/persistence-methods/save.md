@@ -6,89 +6,86 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/persistence-methods
 
 ## xPDOObject::save()
 
-Сохраняет новые или измененные объекты в контейнере базы данных. Также будет каскадно и сохранять любые объекты, которые были добавлены к нему с помощью методов добавления связанных объектов (addOne, addMany).
+`save()` записывает этот объект и его изменённые поля в базу данных. Он сохраняет присоединённые объекты до или после основной записи — в зависимости от атрибута `owner` отношения.
 
 ## Синтаксис
 
-```php
+``` php
 boolean save ([boolean|integer $cacheFlag = null])
 ```
 
-## Примеры
+`$cacheFlag` управляет кешированием объекта для этого вызова. Передайте `true`, чтобы использовать настроенный срок жизни, целое число — число секунд, или `false`, чтобы не кешировать объект. Значение по умолчанию `null` оставляет собственный флаг кеширования объекта и не записывает в него срок жизни.
 
-Спасите палочку вместе с ее владельцем и запчастями.
+## Внешние ключи заполняются владельцем отношения
 
-```php
-$owner = $xpdo->newObject('Wizard');
-$owner->set('name','Harry Potter');
-$parts = array();
-$parts[1] = $xpdo->newObject('WandPart');
-$parts[1]->set('name','Phoenix Feather');
-$parts[2] = $xpdo->newObject('WandPart');
-$parts[2]->set('name','Holly Branch');
-$wand = $xpdo->newObject('Wand');
-$wand->addOne($owner);
-$wand->addMany($parts);
-if ($wand->save() == false) {
-   echo 'Oh no, the wand failed to save!';
-}
+Связанные объекты попадают в базу через `addOne()` и `addMany()`, а атрибут `owner` определяет, кто записывает ключ:
+
+| `owner` | Что происходит при `save()` |
+| --- | --- |
+| `local` | Внешний ключ записывается в связанный объект из ключа этого объекта, затем связанный объект сохраняется. |
+| `foreign` | Сначала сохраняется связанный объект, затем его ключ записывается в локальное поле этого объекта. |
+
+Если `owner` не задан, `save()` считает `foreign` для отношений с `cardinality="many"`, а `local` — для остальных. Это позволяет прикрепить объект к новому родителю, пока ключ родителя ещё неизвестен:
+
+``` php
+$product = $modx->newObject('Product');
+$image = $modx->newObject('ProductImage');
+$image->fromArray(array('file' => 'case.jpg'));
+
+$product->addMany(array($image));
+$product->save(); // сначала image, затем product_image.product_id
 ```
 
-Это может быть немного сложнее при работе со связанными объектами, но вы можете пропустить несколько шагов (при условии, что вы правильно определили свое отношение). Например, обычно при работе с таблицами объединения вам необходимо знать первичный ключ из связанных таблиц, прежде чем вы сможете добавить туда строку. Однако с xPDO вы можете опустить первичный ключ из одной таблицы, когда ссылаетесь на связанную таблицу с помощью `addMany()` или `addOne()`.
+Значение `image_id` вы задаёте в самом объекте `ProductImage` через `fromArray()` или `set()`, а `product_id` xPDO подставляет из ключа `Product` при сохранении.
 
-```php
-$Product = $modx->newObject('Product');
-$ProductImage = $modx->newObject('ProductImage');
-$ProductImage->set('image_id', 123);
-//$ProductImage->set('product_id', $lastInsertId); // You can skip this
-$related = array();
-$related[] = $ProductImage;
-$Product->addMany($related);
-$Product->save();
+## Объекты с непрочитанными полями не сохраняются
+
+Когда xPDO гидратирует строку, он помещает все поля класса в список `_lazy`, а затем убирает оттуда поля, которые были в строке. Запрос, выбирающий все столбцы, оставляет список пустым; запрос на часть столбцов — нет.
+
+`save()` отказывается работать, пока `_lazy` не пуст. Он записывает `Attempt to save lazy object: ...` на уровне ERROR в лог MODX и возвращает `false`. Сначала прочитайте недостающие поля — `get()` загружает одно ленивое поле, `toArray()` — все — и только затем сохраняйте объект.
+
+## Сгенерированный ключ попадает в объект
+
+После INSERT в таблицу с автоинкрементным ключом xPDO записывает новое значение в поля объекта. Читайте его из объекта, а не из драйвера:
+
+``` php
+$page = $modx->newObject('modResource');
+$page->fromArray(array('pagetitle' => 'My Page'));
+$page->save();
+
+echo $page->getPrimaryKey(); // новый id
 ```
 
-Если операция создала новую запись (вместо обновления существующей), вы можете связать методом [PDO::lastInsertId()](http://php.net/manual/en/pdo.lastinsertid.php):
-
-```php
-$modx->lastInsertId();
-// OR
-$object->getPrimaryKey();
-// OR
-$object->get('id'); // <-- или как называется основное поле
-```
-
-_Успех может варьироваться в зависимости от основного драйвера._
+`$modx->lastInsertId()` возвращает то же число в MySQL, но только для последнего выполненного запроса. Другие драйверы используют свой механизм (PostgreSQL использует `currval`), поэтому ключ лучше читать из объекта.
 
 ## Сообщения проверки
 
-Вы можете сделать больше, чем просто реагировать на логическое yes/no, правильно ли сохранен ваш объект. Вы также можете вернуть некоторые сообщения о том, что именно было проблематично.
+`save()` сначала выполняет `validate()` и возвращает `false` без записи, если проверка не прошла. В MODX проверку включает параметр `xPDO::OPT_VALIDATE_ON_SAVE`, поэтому в процессоре она уже действует. Причину хранит валидатор:
 
-```php
-// сохранить объект и сообщить об ошибках проверки
+``` php
 if (!$object->save()) {
-    // @var modValidator $validator
     $validator = $object->getValidator();
     if ($validator->hasMessages()) {
         foreach ($validator->getMessages() as $message) {
-            $this->addFieldError($message['field'],$this->modx->lexicon($message['message']));
+            $this->addFieldError($message['field'], $this->modx->lexicon($message['message']));
         }
     }
 }
 ```
 
-В конечном итоге, добавление поля error добавляет каждое сообщение в единственный объект ошибок MODX — `$modx->error`. Каждое сообщение представляет собой ассоциативный массив с ключами `id` и `msg`. В процессоре более краткая запись делает то же самое через `modError::checkValidation()`:
+`addFieldError()` добавляет каждое сообщение в единственный объект ошибок MODX — `$modx->error`. Каждая запись — ассоциативный массив с ключами `id` и `msg`. В процессоре более короткая форма делает то же самое через `modError::checkValidation()`:
 
-```php
+``` php
 if (!$object->save()) {
     $modx->error->checkValidation($object);
     return $this->failure($modx->lexicon($objectType . '_err_save'));
 }
 ```
 
-Смотрите `addFieldError()` в **core/src/Revolution/Processors/Processor.php** и `checkValidation()` в **core/src/Revolution/error/modError.php**.
+Смотрите `addFieldError()` в `core/src/Revolution/Processors/Processor.php` и `checkValidation()` в `core/src/Revolution/Error/modError.php`.
 
 ## Смотрите также
 
--   [validate](extending-modx/xpdo/class-reference/xpdoobject/validation/validate)
--   [getValidator](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator)
--   [remove](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove)
+- [validate](extending-modx/xpdo/class-reference/xpdoobject/validation/validate)
+- [getValidator](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator)
+- [remove](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove)

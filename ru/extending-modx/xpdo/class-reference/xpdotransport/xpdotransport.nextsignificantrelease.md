@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ne
 
 ## xPDOTransport::nextSignificantRelease
 
-Возвращает следующий значимый релиз для указанной версии — например, следующую минорную или мажорную версию в зависимости от оператора. Используется при вычислении путей обновления между версиями транспортных пакетов.
+Возвращает следующий значимый релиз для указанной версии: последняя компонента отбрасывается, предыдущая увеличивается. `satisfies()` использует его внутренне для ограничений `~` и `.*`.
 
 ## Синтаксис
 
@@ -16,7 +16,7 @@ string nextSignificantRelease (string $version)
 ## Пример
 
 ```php
-$next = xPDOTransport::nextSignificantRelease('1.2.3');
+$next = xPDOTransport::nextSignificantRelease('1.2.3'); // '1.3'
 ```
 
 ## Смотрите также

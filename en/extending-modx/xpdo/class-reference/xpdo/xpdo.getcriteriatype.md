@@ -7,22 +7,30 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getcriteriatype"
 
 ## xPDO::getCriteriaType
 
-Returns the type of a given criteria value: `'object'` when the criteria resolves to a single object (a primary key value or a compound key array), and `'collection'` otherwise.
+Returns the type of the passed criteria value:
+
+- a PHP type name (`integer`, `string`, `array`, and so on) for scalars;
+- `xPDOCriteria` or `xPDOQuery` for the corresponding objects;
+- `null` when the object is not valid criteria.
 
 ## Syntax
 
 ``` php
-string getCriteriaType (mixed $criteria)
+string|null getCriteriaType (mixed $criteria)
 ```
 
 ## Example
 
 ``` php
 $type = $xpdo->getCriteriaType(42);
-// 'object'
+// 'integer'
 
 $type = $xpdo->getCriteriaType(array('name' => 'John'));
-// 'collection'
+// 'array'
+
+$criteria = $xpdo->newQuery('modResource');
+$type = $xpdo->getCriteriaType($criteria);
+// 'xPDOQuery'
 ```
 
 ## See Also

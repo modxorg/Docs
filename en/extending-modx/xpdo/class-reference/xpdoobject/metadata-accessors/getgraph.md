@@ -6,14 +6,15 @@ _old_uri: "2.x/class-reference/xpdoobject/metadata-accessors/getgraph"
 
 ## xPDOObject::getGraph
 
+
 Loads a graph of related objects onto the current object. The `$graph` argument controls how much is loaded:
 
-- `true` (default) — the entire relation graph, up to the maximum depth.
+- `true` (default) — the entire relation graph; the default depth is 3.
 - an integer — related objects up to that depth.
 - a JSON string — the graph definition, as used by `getCollectionGraph()`.
 - an array — the graph definition in array form.
 
-Returns the loaded graph, or `false` if nothing was loaded.
+Returns the resulting graph definition; `false` only for an unsupported argument type.
 
 ## Syntax
 

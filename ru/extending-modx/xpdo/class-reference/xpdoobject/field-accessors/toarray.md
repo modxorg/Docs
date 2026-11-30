@@ -15,22 +15,23 @@ array toArray(
    [string $keyPrefix = ''],
    [boolean $rawValues = false],
    [boolean $excludeLazy = false],
-   [boolean|integer|string|array $inludeRelated = false])
+   [boolean|integer|string|array $includeRelated = false])
 )
 ```
 
--   `keyPrefix`: необязательный префикс для добавления к ключам каждого поля.
--   `rawValues`: необязательный флаг для получения необработанного значения (true) или для использования `xPDOObject->get()`. Обычно захочет использовать `->get()`.
--   `excludeLazy`: флаг опции, указывающий, хотите ли вы исключить ленивые поля из результирующего массива. Поведение по умолчанию состоит в том, чтобы включить их, что означает, что объект будет запрашивать в базе данных ленивые поля перед предоставлением значения.
--   `includeRelated`: описывает, если и как включить загруженные поля связанных объектов.
-    -   В качестве целого числа будут включены все загруженные связанные объекты на графике до этого уровня глубины.
-    -   В качестве строки будут включены только загруженные связанные объекты, соответствующие представлению графа JSON.
-    -   В качестве массива будут включены только загруженные связанные объекты, соответствующие массиву графа.
-    -   Как логическое значение true, все загруженные в настоящий момент связанные объекты будут включены.
+
+-   `keyPrefix`: префикс ключей каждого поля.
+-   `rawValues`: `true` — вернуть необработанные значения, `false` — получить их через `xPDOObject->get()`. Обычно нужен `->get()`.
+-   `excludeLazy`: исключить ленивые поля из результата. По умолчанию xPDO включает их и запрашивает из базы перед возвратом значения.
+-   `includeRelated`: включает уже загруженные связанные объекты.
+    -   Целое число — все загруженные объекты до указанной глубины графа.
+    -   Строка — только загруженные объекты, соответствующие представлению графа JSON.
+    -   Массив — только загруженные объекты, соответствующие массиву графа.
+    -   `true` — все загруженные сейчас связанные объекты.
 
 ## Примеры
 
-Получить значения объекта в формате массива:
+Все поля и значения:
 
 ```php
 $object->set('name','John Lo');
@@ -40,7 +41,7 @@ print_r($a);
 // prints "Array ( [name] => John Lo [email] => jlo@gmail.com )"
 ```
 
-Получить значения объекта, но с их ключами с префиксом `dev_`
+Ключи с префиксом `dev_`:
 
 ```php
 $object->set('name','Mark');
@@ -53,6 +54,5 @@ print_r($a);
 ## Смотрите также
 
 -   [fromArray](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/fromarray "fromArray")
--   [toArray](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/toarray "toArray")
 -   [fromJSON](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/fromjson "fromJSON")
 -   [toJSON](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/tojson "toJSON")

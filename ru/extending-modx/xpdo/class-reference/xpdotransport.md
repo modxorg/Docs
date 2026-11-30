@@ -3,7 +3,7 @@ title: "xPDOTransport"
 translation: "extending-modx/xpdo/class-reference/xpdotransport"
 ---
 
-В разработке
+`xPDO\Transport\xPDOTransport` упаковывает модели xPDO и связанные файлы в транспортные архивы и устанавливает их. Транспорт определяют сигнатура (например, `my_package-1.0.0-pl`) и путь.
 
 1. [xPDOTransport.\_\_construct](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.construct)
 2. [xPDOTransport.checkDependencies](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.checkdependencies)
@@ -28,3 +28,8 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport"
 21. [xPDOTransport.unpack](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.unpack)
 22. [xPDOTransport.writeManifest](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.writemanifest)
 23. [xPDOTransport.writePreserved](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.writepreserved)
+
+## Смотрите также
+
+-   [xPDOManager.getTransport](extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.gettransport "xPDOManager.getTransport")
+-   [Transport Packages](extending-modx/xpdo/custom-models "Custom Models")

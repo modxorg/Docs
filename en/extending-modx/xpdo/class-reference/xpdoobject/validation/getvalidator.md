@@ -7,9 +7,14 @@ _old_uri: "2.x/class-reference/xpdoobject/validation/getvalidator"
 
 ## xPDOObject::getValidator()
 
-Get the validator configured for this instance. The class comes from the `xPDO::OPT_VALIDATOR_CLASS` option and defaults to `xPDO\Validation\xPDOValidator`; MODX 3 overrides it with `MODX\Revolution\modValidator`. The global name `xPDOValidator` is **not** available in 3.x — `core/include/deprecated.php` defines no alias for it, so the namespaced name is the only one that resolves.
+Returns the validator for this instance. Its class comes from `xPDO::OPT_VALIDATOR_CLASS`:
 
-The rules for the object's class are loaded on first use by [`_loadValidation()`](extending-modx/xpdo/class-reference/xpdoobject/validation/loadvalidation "_loadValidation").
+- default — `xPDO\Validation\xPDOValidator`;
+- in MODX 3 — `MODX\Revolution\Validation\modValidator`.
+
+The global name `xPDOValidator` is **not** available in 3.x: `core/include/deprecated.php` defines no alias for it, so use the namespaced name.
+
+In MODX, validation messages pass through the manager lexicon. The class's rules load on first use through [`_loadValidation()`](extending-modx/xpdo/class-reference/xpdoobject/validation/loadvalidation "_loadValidation").
 
 ## Syntax
 

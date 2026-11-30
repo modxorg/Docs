@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/
 
 ## xPDOObject::getFKClass()
 
-Получить имя класса, связанного внешним ключом с указанным ключом поля. Это обычно используется для поиска классов, участвующих в непосредственных отношениях с текущим объектом.
+Возвращает класс, связанный внешним ключом с полем `$k`. Используется для отношения «один к одному» с текущим объектом.
 
 ## Синтаксис
 
 ```php
-string|bool getFKClass (string $k)
+string|false|null getFKClass (string $k)
 ```
 
 ## Примеры

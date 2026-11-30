@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdocriteria/xpdocriteria.equa
 
 ## xPDOCriteria::equals
 
-Сравнивает эти критерии с другим объектом. Возвращает `true`, если другой объект является критериями с тем же SQL и теми же привязками, и `false` в противном случае.
+Сравнивает критерии с другим объектом. Возвращает `true`, если у него те же SQL и привязки, иначе `false`.
 
 ## Синтаксис
 
@@ -18,7 +18,7 @@ boolean equals (mixed $obj)
 
 ```php
 if ($criteriaA->equals($criteriaB)) {
-    // identical SQL and bindings
+    // одинаковые SQL и привязки
 }
 ```
 

@@ -7,12 +7,18 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.fromcache"
 
 ## xPDO::fromCache
 
-Retrieves a cached object or collection by its cache signature. Returns the cached value, or `null` if nothing is stored under that signature.
+Retrieves a cached object or collection by its cache signature. `$signature` may be a string or an `xPDO\Om\xPDOCriteria` instance.
+
+The method requires `xPDO::OPT_CACHE_DB`:
+
+- with database caching disabled it returns `null` immediately;
+- with no cache provider available it returns `false`.
+
 
 ## Syntax
 
 ``` php
-mixed fromCache (string $signature, [string $class = ''], [array $options = array()])
+mixed fromCache (string|xPDO\Om\xPDOCriteria $signature, [string $class = ''], [array $options = array()])
 ```
 
 ## Example

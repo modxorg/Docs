@@ -5,12 +5,12 @@ translation: "extending-modx/xpdo/class-reference/xpdogenerator/xpdogenerator.ge
 
 ## xPDOGenerator::getTableName
 
-Возвращает имя таблицы базы данных по имени класса, применяя префикс таблицы. Если `$prefixRequired` истинно, префикс должен присутствовать, чтобы имя было возвращено.
+Возвращает имя таблицы, полученное из `$string` путём снятия префикса `$prefix`, а не его применения. Если `$prefixRequired` истинно и префикс отсутствует, возвращается пустая строка.
 
 ## Синтаксис
 
 ```php
-string|null getTableName (string $string, [string $prefix = ''], [boolean $prefixRequired = false])
+string getTableName (string $string, [string $prefix = ''], [boolean $prefixRequired = false])
 ```
 
 ## Пример

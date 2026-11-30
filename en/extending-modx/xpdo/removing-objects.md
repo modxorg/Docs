@@ -6,7 +6,7 @@ _old_uri: "2.x/getting-started/using-your-xpdo-model/removing-objects"
 
 ## xPDOObject.remove()
 
-When you 'remove' an Object in xPDO, you delete its row from the database. xPDO abstracts this out into a [remove](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove "remove") function, seen here:
+Removing an object in xPDO deletes its row from the database with [remove](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove "remove")():
 
 ``` php
 $box = $xpdo->getObject('Box',134);
@@ -16,13 +16,13 @@ if ($box->remove() == false) {
 }
 ```
 
-The remove function will return either true or false, depending on the outcome of the deletion. Errors will also be logged via $xpdo->log.
+`remove()` returns `true` or `false`. Errors are also logged through `$xpdo->log`.
 
-This will also remove any **composite related objects** to this object. For example, if our Box had 4 "side" related objects that were mapped out as composites, they would be removed as well when $box->remove is called.
+It also removes the object's **composite related objects**.
 
 ## xPDO.removeCollection($class, $criteria)
 
-This method is used to delete multiple objects.
+`removeCollection()` deletes multiple objects.
 
 **Note:** The `removeCollection()` method is documented in the [xPDO class reference](extending-modx/xpdo/class-reference/xpdo/xpdo.removecollection).
 
@@ -31,11 +31,11 @@ This method is used to delete multiple objects.
 From modSessionHandler:
 
 ``` php
-public function gc($max) {
-    $max = (integer) $this->modx->getOption('session_gc_maxlifetime',null,$max);
-    $maxtime= time() - $max;
-    $result = $this->modx->removeCollection('modSession', array("`access` < {$maxtime}"));
-    return $result;
+public function gc($max)
+{
+    $maxtime = time() - $this->gcMaxLifetime;
+
+    return $this->modx->removeCollection(modSession::class, ["{$this->modx->escape('access')} < {$maxtime}"]);
 }
 ```
 
@@ -44,9 +44,7 @@ Careful! If you do not specify your criteria correctly, you can wipe out an enti
 
 ### Both parameters required
 
-Note that the both parameters (object type and the array of selectors) are required. If you want to delete everything in a table, pass 'array()' as the second parameter and this will match and delete all items.
-
-For example, to delete all objects of type 'objectName' from the database, do the following.
+Both parameters are required: the object type and the array of selectors. To delete everything in a table, pass `array()` as the second parameter — every item will match and be deleted.
 
 ``` php
 $modx->removeCollection('objectName', array());
@@ -54,4 +52,4 @@ $modx->removeCollection('objectName', array());
 
 ### Does not remove composites
 
-When using `removeCollection()`, composite related objects are not automatically removed, unlike the remove() function.
+Unlike `remove()`, `removeCollection()` does not remove composite related objects automatically.

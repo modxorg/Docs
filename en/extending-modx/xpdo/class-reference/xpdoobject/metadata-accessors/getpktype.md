@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdoobject/metadata-accessors/getpktype"
 
 ## xPDOObject::getPKType()
 
-Gets the type of the primary key field for the object.
+Returns the primary key field's type.
 
 ## Syntax
 
 ``` php
-string getPKType()
+string|array|null getPKType()
 ```
 
 ## Examples

@@ -7,7 +7,10 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.setpackagemeta"
 
 ## xPDO::setPackageMeta
 
-Reads the `metadata.{platform}.php` file of a package and registers its PSR-4 prefix with the Composer autoloader. The metadata envelope (`version`, `namespace`, `namespacePrefix`, `class_map`) is only used when the schema version is `3.0` or higher; for older versions the method falls back to the legacy class-map layout.
+Reads the `metadata.{platform}.php` file of a package and registers its PSR-4 prefix with the Composer autoloader.
+
+The metadata envelope has `version`, `namespace`, `namespacePrefix`, and `class_map`. It is used only when the schema version is `3.0` or higher; older versions fall back to the legacy class-map layout. `setPackageMeta()` does not read `namespace`: the PSR-4 prefix comes from `namespacePrefix`.
+
 
 ## Syntax
 

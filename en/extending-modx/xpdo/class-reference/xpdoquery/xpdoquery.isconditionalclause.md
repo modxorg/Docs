@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.isconditionalclause"
 
 ## xPDOQuery::isConditionalClause
 
-Determines whether a string represents a conditional clause — that is, whether it contains an operator and should be parsed into a condition rather than treated as a plain value or column.
+Checks whether a string is a conditional clause: whether it holds an operator and must be parsed as a condition, not a plain value or column name. A string that fails the SQL-clause check throws `xPDOException`.
 
 ## Syntax
 

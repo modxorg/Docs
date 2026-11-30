@@ -18,7 +18,7 @@ array getAncestry (string $className, [boolean $includeSelf = true])
 
 ```php
 $ancestry = $xpdo->getAncestry('MODX\\Revolution\\modResource');
-// array('MODX\\Revolution\\modResource', 'xPDO\\Om\\xPDOObject')
+// array('MODX\\Revolution\\modResource', 'MODX\\Revolution\\modAccessibleSimpleObject', 'MODX\\Revolution\\modAccessibleObject', 'xPDO\\Om\\xPDOObject')
 ```
 
 ## Смотрите также

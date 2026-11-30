@@ -5,7 +5,10 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.addfie
 
 ## xPDOManager::addField
 
-Добавляет столбец в таблицу класса. Массив `$options` описывает столбец; допустимые ключи смотрите в `getColumnDef()` в менеджере драйвера.
+Добавляет столбец в таблицу класса.
+
+- `dbtype`, `precision`, `phptype` и `null` берутся из схемы класса через `getFieldMeta()`.
+- Из `$options` используются только `first` и `after` — они задают положение столбца.
 
 ## Синтаксис
 
@@ -17,12 +20,7 @@ boolean addField (string $class, string $name, [array $options = array()])
 
 ```php
 $manager = $xpdo->getManager();
-$manager->addField('MyVendor\\MyPackage\\MyModel', 'subtitle', array(
-    'dbtype' => 'varchar',
-    'precision' => '255',
-    'phptype' => 'string',
-    'null' => true,
-));
+$manager->addField('MyVendor\\MyPackage\\MyModel', 'subtitle', array('after' => 'name'));
 ```
 
 ## Смотрите также

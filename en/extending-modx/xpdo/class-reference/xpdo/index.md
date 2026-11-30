@@ -4,8 +4,6 @@ _old_id: "1230"
 _old_uri: "2.x/class-reference/xpdo"
 ---
 
-The xPDO class is the base class for xPDO, and most functions are performed through its methods and accessors.
-
 1. [xPDO.addConnection](extending-modx/xpdo/class-reference/xpdo/xpdo.addconnection)
 2. [xPDO.addDerivativeCriteria](extending-modx/xpdo/class-reference/xpdo/xpdo.addderivativecriteria)
 3. [xPDO.addPackage](extending-modx/xpdo/class-reference/xpdo/xpdo.addpackage)
@@ -91,5 +89,6 @@ The xPDO class is the base class for xPDO, and most functions are performed thro
 83. [xPDO.toJSON](extending-modx/xpdo/class-reference/xpdo/xpdo.tojson)
 84. [xPDO.toCache](extending-modx/xpdo/class-reference/xpdo/xpdo.tocache)
 85. [xPDO.updateCollection](extending-modx/xpdo/class-reference/xpdo/xpdo.updatecollection)
+86. [xPDO.getInstance](extending-modx/xpdo/class-reference/xpdo/xpdo.getinstance)
 
 The `xPDO\Om\xPDOExpression` class wraps a raw SQL fragment so it can be inlined verbatim into a query. See [xPDOExpression](extending-modx/xpdo/class-reference/xpdoexpression) for details.

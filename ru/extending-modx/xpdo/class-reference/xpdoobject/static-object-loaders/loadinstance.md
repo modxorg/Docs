@@ -1,6 +1,6 @@
 ---
 title: "_loadInstance"
-description: "Эта функция отвечает за превращение строки набора результатов в экземпляр xPDOObject соответствующего класса."
+description: "Превращает строку набора результатов в экземпляр `xPDOObject` соответствующего класса."
 translation: "extending-modx/xpdo/class-reference/xpdoobject/static-object-loaders/loadinstance"
 ---
 
@@ -12,9 +12,10 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/static-object-loade
 
 ```php
 static xPDOObject|null _loadInstance(
-   xPDO &$xpdo,
+   &$xpdo,
    string $className,
    mixed $criteria,
    array $row
 )
 ```
+

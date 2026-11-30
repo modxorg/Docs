@@ -1,22 +1,22 @@
 ---
 title: "xPDO.getDebug"
-description: "Возвращает состояние отладки для соединения XPDO."
+description: "Возвращает состояние отладки для соединения xPDO."
 translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getdebug"
 ---
 
 ## xPDO::getDebug
 
-Возвращает состояние отладки для соединения XPDO.
+Возвращает состояние отладки для соединения xPDO.
 
 ## Синтаксис
 
 ```php
-boolean getDebug ()
+boolean|integer getDebug ()
 ```
 
 ## Пример
 
-Получите, включен ли режим отладки или нет.
+Узнать, включён ли режим отладки:
 
 ```php
 $isDebugOn = $xpdo->getDebug();

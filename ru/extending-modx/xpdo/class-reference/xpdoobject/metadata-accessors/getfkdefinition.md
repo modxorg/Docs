@@ -1,17 +1,17 @@
 ---
 title: "getFKDefinition"
-description: "Получить определение внешнего ключа для определенного имени класса."
+description: "Получить определение внешнего ключа для псевдонима отношения из схемы."
 translation: "extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getfkdefinition"
 ---
 
 ## xPDOObject::getFKDefinition()
 
-Получить определение внешнего ключа для определенного имени класса. Это обычно используется для поиска классов в отношении «один ко многим» с текущим объектом.
+Возвращает определение внешнего ключа для псевдонима отношения из схемы. Используется для поиска классов в отношении «один ко многим» с текущим объектом.
 
 ## Синтаксис
 
 ```php
-array getFKDefinition (string $alias)
+array|null getFKDefinition (string $alias)
 ```
 
 ## Примеры

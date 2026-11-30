@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdobjectcriteria/xpdobjectcriteria.bind"
 
 ## xPDOCriteria::bind
 
-Binds an array of values to the criteria, either by value or by reference. After binding, the criteria can be prepared and executed.
+Binds values to the criteria by value or by reference. The method changes the bindings in place and returns nothing. After that you can prepare and execute the criteria.
 
 ## Syntax
 
 ``` php
-xPDOCriteria bind ([array $bindings = array()], [boolean $byValue = true], [boolean $cacheFlag = false])
+void bind ([array $bindings = array()], [boolean $byValue = true], [boolean $cacheFlag = false])
 ```
 
 ## Example

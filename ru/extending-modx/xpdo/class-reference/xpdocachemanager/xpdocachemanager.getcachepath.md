@@ -6,17 +6,15 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::getCachePath
 
-Получает абсолютный путь к текущему каталогу для записи для хранения файлов кэша.
+Получает абсолютный путь к каталогу для записи файлов кеша. Возвращает `false`, если создать каталог кеша не удалось.
 
 ## Синтаксис
 
 ```php
-string getCachePath ()
+string|false getCachePath ()
 ```
 
 ## Пример
-
-Возвращает путь к кешу.
 
 ```php
 echo $xpdo->cacheManager->getCachePath();

@@ -7,9 +7,9 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.addpackage"
 
 ## xPDO::addPackage
 
-Loads the xPDO ORM mapping classes that define your package's objects. By MODX convention those classes live under your package's `model/` directory. After you call `addPackage`, xPDO can work with your custom objects and the database tables they map to.
+Loads the xPDO ORM mapping classes that define your package's objects. By MODX convention, those classes live under your package's `model/` directory.
 
-xPDO keys off `metadata.{dbtype}.php` inside the package directory (`$path` + `$pkg`), for example `metadata.mysql.php`. That file lists active class names and which classes extend core classes. The effect is similar to an autoloader for the package models.
+xPDO keys off `metadata.{dbtype}.php` inside the package directory (`$path` + `$pkg`), for example `metadata.mysql.php`. That file lists active class names and which classes extend core classes.
 
 ## Syntax
 
@@ -27,15 +27,14 @@ boolean addPackage (
 - `$prefix` — optional table prefix for this package only. Leave it out (`null`) in almost all MODX code so xPDO uses the connection default (`xPDO::OPT_TABLE_PREFIX`), which is the site’s table prefix from `config.inc.php`. A non-null string **overrides** that MODX prefix for every table in the package.
 - `$namespacePrefix` — optional PSR-4 namespace prefix for model classes (xPDO 3 / MODX 3).
 
+
 The function returns `true` on success and `false` on error. Check the logs when it fails.
 
 ### When to pass `$prefix`
 
-**Prefer omitting `$prefix`.** Packages that live in the same database as MODX should follow the site prefix. If you hard-code `mypkg_` (or any other string) while the install uses `modx_` or a custom hardened prefix, queries miss the real tables. Sites that [change the default database prefix](getting-started/maintenance/securing-modx#changing-default-database-prefixes) break first.
+**Prefer omitting `$prefix`.** Packages that live in the same database as MODX should follow the site prefix. If you hard-code `mypkg_` (or any other string) while the install uses `modx_` or a custom hardened prefix, queries miss the real tables. Sites that [change the default database prefix](getting-started/maintenance/securing-modx#change-the-default-database-prefixes) break first.
 
 Pass an explicit `$prefix` only when the package tables intentionally use a **different** prefix than the MODX connection (legacy import, shared third-party schema, or a second xPDO connection with its own prefix). In that case document the choice and keep the schema, maps, and call in sync.
-
-If the package was generated against the same prefix as MODX, call `addPackage` with two arguments (or pass `null`) and let the connection supply the prefix.
 
 ## Example
 
@@ -51,7 +50,7 @@ The screenshot shows a FormIt component tree. Sibling folders under `model/` are
 
 ![FormIt component tree with model packages](formit-model-structure.png)
 
-That `model/` layout still looks like this in FormIt:
+The `model/` layout in FormIt:
 
 ``` text
 core/components/formit/model/
@@ -88,8 +87,6 @@ if (!$xpdo->addPackage('my_package', '/path/to/docroot/core/components/my_packag
 ```
 
 The `$path` (2nd argument) must exist, or xPDO logs an error. If `$pkg` is not a subfolder of `$path`, you do not always get a hard failure; check the log for missing metadata warnings.
-
-On failure, `addPackage` writes verbose messages to the log.
 
 ## Adding Packages from other Databases
 

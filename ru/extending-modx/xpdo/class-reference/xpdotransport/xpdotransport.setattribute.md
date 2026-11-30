@@ -5,18 +5,18 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.se
 
 ## xPDOTransport::setAttribute
 
-Задаёт атрибут транспорта, например его сигнатуру или версию.
+Задаёт произвольный атрибут манифеста, например `readme`, `license` или `requires`.
 
 ## Синтаксис
 
 ``` php
-boolean setAttribute (string $key, mixed $value)
+void setAttribute (string $key, mixed $value)
 ```
 
 ## Пример
 
 ``` php
-$transport->setAttribute('signature', 'my_package-1.0.0-pl');
+$transport->setAttribute('readme', 'Прочитайте перед установкой.');
 ```
 
 ## Смотрите также

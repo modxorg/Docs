@@ -6,12 +6,14 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.tocache"
 
 ## xPDO::toCache
 
-Сохраняет объект или значение в кеше под заданной сигнатурой, с необязательным временем жизни в секундах (`0` означает отсутствие срока действия).
+Сохраняет объект или значение в кеше под заданной сигнатурой с необязательным временем жизни в секундах. Возвращает `false`, если менеджера кеша нет или `cache_db` отключён.
+
+Значение `true` в `$lifetime` трактуется как `0`. Если `$lifetime` нулевой, а включён `cache_db_expires`, используется его значение.
 
 ## Синтаксис
 
 ``` php
-boolean toCache (string $signature, mixed $object, [integer $lifetime = 0], [array $options = array()])
+boolean toCache (string|Om\xPDOCriteria $signature, mixed $object, [integer|boolean $lifetime = 0], [array $options = array()])
 ```
 
 ## Пример

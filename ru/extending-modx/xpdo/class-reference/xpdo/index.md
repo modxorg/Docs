@@ -3,8 +3,6 @@ title: "xPDO Class"
 translation: "extending-modx/xpdo/class-reference/xpdo"
 ---
 
-Класс xPDO является базовым классом для xPDO, и большинство функций выполняется с помощью его методов и средств доступа.
-
 1. [xPDO.addConnection](extending-modx/xpdo/class-reference/xpdo/xpdo.addconnection)
 2. [xPDO.addDerivativeCriteria](extending-modx/xpdo/class-reference/xpdo/xpdo.addderivativecriteria)
 3. [xPDO.addPackage](extending-modx/xpdo/class-reference/xpdo/xpdo.addpackage)
@@ -90,6 +88,7 @@ translation: "extending-modx/xpdo/class-reference/xpdo"
 83. [xPDO.toJSON](extending-modx/xpdo/class-reference/xpdo/xpdo.tojson)
 84. [xPDO.toCache](extending-modx/xpdo/class-reference/xpdo/xpdo.tocache)
 85. [xPDO.updateCollection](extending-modx/xpdo/class-reference/xpdo/xpdo.updatecollection)
+86. [xPDO.getInstance](extending-modx/xpdo/class-reference/xpdo/xpdo.getinstance)
 
 Класс `xPDO\Om\xPDOExpression` оборачивает сырой фрагмент SQL, чтобы его можно было подставить в запрос дословно. Подробнее — в разделе [xPDOExpression](extending-modx/xpdo/class-reference/xpdoexpression).
 

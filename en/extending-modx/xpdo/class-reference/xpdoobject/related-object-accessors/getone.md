@@ -7,23 +7,23 @@ _old_uri: "2.x/class-reference/xpdoobject/related-object-accessors/getone"
 
 ## xPDOObject::getOne()
 
-Gets an object related to this instance by a foreign key relationship.
+Gets the object related to this instance through a foreign key.
 
-Use this for 1:? (one:zero-or-one) or 1:1 relationships, which you can distinguish by setting the nullability of the field representing the foreign key.
+Use it for 1:? (one:zero-or-one) or 1:1 relationships. The difference is a schema convention: set the nullability of the foreign-key field accordingly. `getOne()` itself does not check that attribute.
 
 ## Syntax
 
 ``` php
 xPDOObject|null getOne (
    string $alias,
-   [object $criteria = null],
+   [mixed $criteria = null],
    [boolean|integer $cacheFlag = true]
 )
 ```
 
 ## Example
 
-Echo the email of a modUser with ID 1, which has a related object called modUserProfile, that has a field called "email" — set as `a@bc.com` for this user.
+Print a user's email from the related `modUserProfile`:
 
 ``` php
 $user = $modx->getObject('modUser',1);

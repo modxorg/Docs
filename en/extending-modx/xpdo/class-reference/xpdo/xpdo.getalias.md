@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getalias"
 
 ## xPDO::getAlias
 
-Returns the alias of a class: the last segment of its namespace, without the namespace prefix. For example, the alias of `MODX\Revolution\modResource` is `modResource`.
+Returns the alias of a class: the last segment of its namespace, without the namespace prefix.
 
 ## Syntax
 
 ``` php
-string|null getAlias (string $className)
+string getAlias (string $className)
 ```
 
 ## Example

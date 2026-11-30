@@ -7,12 +7,11 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.get"
 
 ## xPDOCacheManager::get
 
-Get a value from a cache provider by key.
+Gets a value from a cache provider by key. Options:
 
-Also allows for an array of options to be passed. The current available values are:
-
-- `cache_format` - If equals `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, will simply get the contents of the array. This is useful if you `set()` the cache with `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, to better handle JSON data.
-- `removeIfEmpty` - If set to true, will remove the cache file if it's empty. This is the default action.
+- `cache_format` - `\xPDO\Cache\xPDOCacheManager::CACHE_JSON` returns the array contents, so a value stored with the same constant is read back as JSON data. `\xPDO\Cache\xPDOCacheManager::CACHE_SERIALIZE` (`2`) reads values stored as a serialized PHP string. MODX lists three formats: PHP (`0`), JSON (`1`) and serialize (`2`).
+- `removeIfEmpty` - Remove the cache file if it is empty. This is the default.
+- `xPDO::OPT_CACHE_MULTIPLE_OBJECT_DELETE` (`multiple_object_delete`) - used by object cache lookups to handle several keys at once.
 
 ## Syntax
 
@@ -22,13 +21,11 @@ mixed get (string $key, [array $options = array()])
 
 ## Example
 
-Get the cache record 'test' into a string:
-
 ``` php
 $test = $xpdo->cacheManager->get('test');
 ```
 
-Get our JSON cache data called 'myjson':
+JSON data:
 
 ``` php
 $myJsonData = $xpdo->cacheManager->get('myjson',array('cache_format' => \xPDO\Cache\xPDOCacheManager::CACHE_JSON));

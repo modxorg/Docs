@@ -7,6 +7,9 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.remove
 
 Удаляет ограничение внешнего ключа из таблицы класса.
 
+> [!NOTE]
+> В xPDO 3.2.0 в драйверах mysql и sqlite метод остаётся пустой заглушкой с TODO и возвращает `null`. Реально его выполняет только драйвер pgsql, формируя `DROP CONSTRAINT`.
+
 ## Синтаксис
 
 ``` php

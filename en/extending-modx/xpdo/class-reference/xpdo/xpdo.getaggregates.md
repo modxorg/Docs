@@ -7,7 +7,9 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getaggregates"
 
 ## xPDO::getAggregates
 
-Returns the aggregate relationship definitions for a class, keyed by relation alias. An aggregate relationship points to a related object whose foreign key lives on the related object (a one-to-one or one-to-many relationship where the current class is the owner).
+Returns the aggregate relationship definitions for a class, keyed by relation alias.
+
+In an aggregate relationship, the foreign key lives on the current object (the `local` field), while the related object supplies the referenced value (`foreign`). In a composite relationship, on the contrary, the key lives on the related object.
 
 ## Syntax
 

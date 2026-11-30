@@ -6,25 +6,27 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.where"
 
 ## xPDOQuery::where
 
-Добавьте условие `WHERE` в запрос. Как правило, это работает, когда вы добавляете оператор к атрибуту после двоеточия.
+Добавляет условие `WHERE`. Оператор указывают в ключе после двоеточия:
 
 ```php
 array('attribute:operator' => 'value')
 ```
 
-| Operator                 | Symbol   | Example                                                       |
-| ------------------------ | -------- | ------------------------------------------------------------- |
-| Equals                   | _none_   | `$query->where(array('width' => 15));`                        |
-| Not Equals               | !=       | `$query->where(array('width:!=' => 15));`                     |
-| Greater Than             | >        | `$query->where(array('width:>' => 15));`                      |
-| Less Than                | <        | `$query->where(array('width:<' => 15));`                      |
-| Greater Than or Equal to | >=       | `$query->where(array('width:>=' => 15));`                     |
-| Less Than or Equal to    | <=       | `$query->where(array('width:<=' => 15));`                     |
-| Like                     | LIKE     | `$query->where(array('width:LIKE' => '%15%'));`               |
-| Not Like                 | NOT LIKE | `$query->where(array('width:NOT LIKE' => '%15%'));`           |
-| Exists in                | IN       | `$query->where(array('width:IN' => array(15,16,17,20)));`     |
-| Not Exists in            | NOT IN   | `$query->where(array('width:NOT IN' => array(15,16,17,20)));` |
-| Is Null                  | IS       | `$query->where(array('width:IS' => null));`                   |
+| Оператор                 | Обозначение | Пример                                                      |
+| ------------------------ | ----------- | ------------------------------------------------------------- |
+| Равно                    | —        | `$query->where(array('width' => 15));`                        |
+| Не равно                 | !=       | `$query->where(array('width:!=' => 15));`                     |
+| Больше                   | >        | `$query->where(array('width:>' => 15));`                      |
+| Меньше                   | <        | `$query->where(array('width:<' => 15));`                      |
+| Больше или равно         | >=       | `$query->where(array('width:>=' => 15));`                     |
+| Меньше или равно         | <=       | `$query->where(array('width:<=' => 15));`                     |
+| LIKE                     | LIKE     | `$query->where(array('width:LIKE' => '%15%'));`               |
+| NOT LIKE                 | NOT LIKE | `$query->where(array('width:NOT LIKE' => '%15%'));`           |
+| Входит в                 | IN       | `$query->where(array('width:IN' => array(15,16,17,20)));`     |
+| Не входит в              | NOT IN   | `$query->where(array('width:NOT IN' => array(15,16,17,20)));` |
+| IS NULL                  | IS       | `$query->where(array('width:IS' => null));`                   |
+
+Таблица приводит наиболее частые операторы, но не полный список. xPDO 3.2.0 также поддерживает `<=>`, `BETWEEN`, `NOT BETWEEN`, `IS NULL`, `IS NOT NULL`, `EXISTS`, `NOT EXISTS`, `MATCH`, `COALESCE`, `GREATEST`, `LEAST`, `MAX`, `MIN` и `AVG`. Четвёртый аргумент `$binding` в xPDO 3.2.0 игнорируется.
 
 ## Синтаксис
 
@@ -37,7 +39,7 @@ xPDOQuery where ([mixed $conditions = ''],
 
 ## Примеры
 
-Получить все коробки шириной 15.
+Все коробки шириной 15:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -47,7 +49,16 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Получите все коробки шириной 15 или 10.
+Значением может также быть [xPDOExpression](extending-modx/xpdo/class-reference/xpdoexpression "xPDOExpression") — он встраивается в SQL как сырой фрагмент, а не передаётся как параметр:
+
+```php
+$query = $xpdo->newQuery('modResource');
+$query->where(array(
+    'createdon:<=' => $xpdo->expression('NOW()'),
+));
+```
+
+Коробки шириной 15 или 10:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -56,7 +67,7 @@ $query->where(array('width' => 10),xPDOQuery::SQL_OR); // Вы можете ис
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Альтернативный способ получить коробки шириной 15 или 10.
+То же через `SQL_OR` во втором вызове:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -71,7 +82,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Следующий альтернативный способ - получить коробки шириной 15 или 10.
+То же с вложенными массивами:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -86,7 +97,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Возьмите все коробки шириной больше или равной 15, но не шириной 23.
+Коробки шириной от 15, кроме 23:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -97,7 +108,7 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Получите все коробки с именем с буквой 'q':
+Коробки с `q` в имени:
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -107,13 +118,14 @@ $query->where(array(
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Используйте и `&` или в одном запросе, чтобы получить все поля шириной 15 или 10 и высотой от 10 до 15.
+Совместите `AND` и `OR`: ширина 15 или 10, высота от 10 до 15:
+
 
 ```php
 $query = $xpdo->newQuery('Box');
 $query->where(array(
     array(
-        'width:=' => 15, // обратите внимание, что добавляя 'AND:' или 'OR:' перед атрибутом, необходимо использовать операторd ':='
+        'width:=' => 15, // обратите внимание, что добавляя 'AND:' или 'OR:' перед атрибутом, необходимо использовать оператор ':='
         'OR:width:=' => 10
     ),
     array(
@@ -126,7 +138,7 @@ $boxes = $xpdo->getCollection('Box',$query);
 
 ### Более сложные примеры
 
-Если у вас более сложная модель с множеством соединенных таблиц, метод `where` должен ссылаться _только_ на **_class alias_** (не имя класса), который содержит атрибут. Ниже приведен пример запроса, переданного методом [getCollectionGraph](extending-modx/xpdo/retrieving-objects/graphs "getCollectionGraph"), где вы можете видеть, что объект myTable присоединен к информации профиля пользователя.
+В модели с соединёнными таблицами `where()` должен ссылаться **только на псевдоним класса** (`class alias`), а не на имя класса. Запрос передаётся в [getCollectionGraph](extending-modx/xpdo/retrieving-objects/graphs "getCollectionGraph"); `myTable` соединён с профилем пользователя.
 
 ```php
 $query = $modx->newQuery('myTable');
@@ -134,7 +146,7 @@ $query->where(array('Profile.fullname:LIKE' => '%Company%'));
 $records = $this->ParentCMS->getCollectionGraph('myTable', '{"modUser": {"Profile":{} } }',$query);
 ```
 
-Другой метод заключается в немедленной передаче массива `$criteria` в качестве второго аргумента в `newQuery`. Обратите внимание, как используется псевдоним `Resource`, поскольку именно он указан в качестве псевдонима в определении схемы для объекта `modTemplateVarResource`:
+Можно передать массив `$criteria` вторым аргументом в `newQuery()`. `Resource` — псевдоним, объявленный для `modTemplateVarResource` в схеме:
 
 ```php
 $criteria = array();
@@ -145,7 +157,7 @@ $criteria = $modx->newQuery('modTemplateVarResource', $criteria);
 $tvrs = $modx->getCollectionGraph('modTemplateVarResource','{"Resource":{}}', $criteria);
 ```
 
-Вот несколько примеров выполнения подзапросов:
+Примеры подзапросов:
 
 <http://forums.modx.com/index.php?topic=60287.0>
 <https://github.com/netProphET/revolution/commit/464b8ff3d05f7114412ef19c3ec4729fa78ffeba>

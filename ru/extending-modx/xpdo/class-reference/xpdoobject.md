@@ -3,7 +3,7 @@ title: "xPDOObject"
 translation: "extending-modx/xpdo/class-reference/xpdoobject"
 ---
 
-Большая часть магии xPDO упакована в класс `xPDOObject`. Этот класс является базовым классом персистентности, из которого каждый класс домена и класс таблиц, которые вы создаете с помощью xPDO, будут получать свои свойства и поведение. `xPDOObject` - это класс домена и реализация шаблона Active Record, где каждый экземпляр представляет строку в определенной таблице базы данных.
+`xPDOObject` — базовый класс домена и персистентности в xPDO. От него наследуются создаваемые в xPDO классы домена и таблиц. Это реализация Active Record: каждый экземпляр представляет строку таблицы.
 
 -   [Static Object Loaders](extending-modx/xpdo/class-reference/xpdoobject/static-object-loaders)
     -   [\_loadRows](extending-modx/xpdo/class-reference/xpdoobject/static-object-loaders/loadrows)
@@ -23,9 +23,12 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject"
     -   [fromArray](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/fromarray)
     -   [toJSON](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/tojson)
     -   [fromJSON](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/fromjson)
+    -   [addFieldAlias](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/addfieldalias)
+    -   [encode](extending-modx/xpdo/class-reference/xpdoobject/field-accessors/encode)
 -   [Related Object Accessors](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors)
     -   [getOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getone)
     -   [getMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getmany)
+    -   [getIterator](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getiterator)
     -   [addOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addone)
     -   [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany)
 -   [Persistence Methods](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods)
@@ -35,10 +38,13 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject"
     -   [getSelectColumns](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getselectcolumns)
     -   [getPK](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getpk)
     -   [getPKType](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getpktype)
+    -   [getPrimaryKey](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getprimarykey)
     -   [getFKClass](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getfkclass)
     -   [getFKDefinition](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getfkdefinition)
     -   [getFieldName](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getfieldname)
-    -   [Validation](extending-modx/xpdo/class-reference/xpdoobject/validation)
+    -   [getGraph](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getgraph)
+    -   [getField](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getfield)
+-   [Validation](extending-modx/xpdo/class-reference/xpdoobject/validation)
     -   [addValidationRule](extending-modx/xpdo/class-reference/xpdoobject/validation/addvalidationrule)
     -   [removeValidationRules](extending-modx/xpdo/class-reference/xpdoobject/validation/removevalidationrules)
     -   [getValidator](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator)

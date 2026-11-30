@@ -6,14 +6,14 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::copyFile
 
-Копирует файл из исходного файла в целевой каталог. Принимает следующие параметры в качестве необязательного третьего параметра:
+Копирует исходный файл в целевой каталог. Параметры передаются необязательным третьим аргументом:
 
--   `copy_newer_only` - Если исходный файл старше целевого, он не будет копировать файл.
--   `copy_preserve_permissions` - xPDO попытается скопировать структуру разрешений из исходного файла в целевой объект. По умолчанию `false`.
--   `copy_preserve_filemtime` - xPDO попытается скопировать измененное время из исходного файла в целевой файл. По умолчанию true.
--   `copy_return_file_stat` - Значение `true` вернет информацию php [stat()](http://www.php.net/stat) в возвращаемом массиве. По умолчанию `false`.
--   `new_folder_permissions` - Разрешения для установки любых новых каталогов, которые были созданы в цели. (Также может быть 4-м параметром copyFile.) По умолчанию `0775`.
--   `new_file_permissions` - Разрешения для установки нового файла, если `copy_preserve_permissions` равно `false`. По умолчанию `0664`.
+-   `copy_newer_only` - не копировать, если исходный файл старше целевого.
+-   `copy_preserve_permissions` - если `true`, xPDO полностью пропускает `chmod`; разрешения исходного файла **не копируются**. По умолчанию `false`.
+-   `copy_preserve_filemtime` - скопировать время изменения исходного файла, если возможно. По умолчанию `true`.
+-   `copy_return_file_stat` - вернуть данные [stat()](http://www.php.net/stat) PHP в массиве результата. По умолчанию `false`.
+-   `new_folder_permissions` - разрешения для новых каталогов в цели; также передаётся четвёртым аргументом `copyFile()`. По умолчанию значение зависит от umask (`0755` при umask `022`), а не от жёстко заданной константы.
+-   `new_file_permissions` - разрешения для нового файла, если `copy_preserve_permissions` равно `false`. По умолчанию значение зависит от umask (`0644` при umask `022`).
 
 ## Синтаксис
 
@@ -22,8 +22,6 @@ boolean|array copyFile (string $source, string $target, [array $options = array(
 ```
 
 ## Пример
-
-Копирование файла:
 
 ```php
 $xpdo->cacheManager->copyFile('/my/path/to/file.txt','/my/new/path/dir/');

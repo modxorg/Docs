@@ -11,13 +11,13 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getloader"
 ## Синтаксис
 
 ```php
-\Composer\Autoload\ClassLoader getLoader ()
+static \Composer\Autoload\ClassLoader getLoader ()
 ```
 
 ## Пример
 
 ```php
-$loader = $xpdo->getLoader();
+$loader = xPDO::getLoader();
 $loader->addPsr4('MyVendor\\', MODX_CORE_PATH . 'components/myvendor/src/');
 ```
 

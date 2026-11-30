@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/validation/loadvali
 
 ## xPDOObject::_loadValidation
 
-Загружает правила валидации, определённые для класса объекта, в валидатор. Вызывается автоматически из [getValidator()](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator "getValidator") при первом обращении к валидации; передайте `true`, чтобы принудительно перезагрузить правила.
+Загружает в валидатор правила класса объекта. Его вызывает конструктор валидатора, а не тело `getValidator()`; `true` принудительно перезагружает правила.
 
 ## Синтаксис
 

@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdoobject/metadata-accessors/getfieldname"
 
 ## xPDOObject::getFieldName()
 
-Gets a field name as represented in the database container. This gets the name of the field, fully-qualified by either the object table name or a specified alias, and properly quoted.
+Returns the field's name as it appears in the database: qualified by the object's table name or by `$alias`, and properly quoted.
 
 ## Syntax
 
 ``` php
-string getFieldName (string $k, [string $alias = null])
+string|null getFieldName (string $k, [string $alias = null])
 ```
 
 ## Examples

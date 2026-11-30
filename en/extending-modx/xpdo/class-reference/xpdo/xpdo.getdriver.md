@@ -1,18 +1,18 @@
 ---
 title: "xPDO.getDriver"
-description: "Get the name of the current PDO driver."
+description: "Get the current database driver object."
 _old_id: "1838"
 _old_uri: "2.x/class-reference/xpdo/xpdo.getdriver"
 ---
 
 ## xPDO::getDriver
 
-Returns the name of the PDO driver currently in use by the xPDO instance, for example `mysql`.
+Returns the `xPDO\Om\xPDODriver` object used by the xPDO instance. To get the name of the driver (for example `mysql`), read `$xpdo->getOption('dbtype')`.
 
 ## Syntax
 
 ``` php
-string|null getDriver ()
+xPDO\Om\xPDODriver|null getDriver ()
 ```
 
 ## Example

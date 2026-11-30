@@ -6,19 +6,26 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::getCacheProvider
 
-Получает экземпляр поставщика, который реализует интерфейс `xPDOCache`. По умолчанию используется `xPDOFileCache`.
+Получает экземпляр провайдера, который реализует интерфейс `xPDOCache`. По умолчанию используется `xPDOFileCache`.
+
+Выбор класса обработчика:
+
+1. Опция `<key>_cache_handler`.
+2. Общая опция `cache_handler`.
+
+Если настроенный провайдер не удалось инициализировать, xPDO заменяет его на `xPDOFileCache`.
 
 ## Синтаксис
 
 ```php
-void &getCacheProvider ([ $key = ''], [ $options = array()])
+xPDOCache|null getCacheProvider ([ $key = ''], [ $options = array()])
 ```
 
 ## Пример
 
 ```php
 $cacheManager = $xpdo->getCacheManager();
-$provider = $cacheManager->getCacheProvider('xPDOMemCache');
+$provider = $cacheManager->getCacheProvider('default', array(xPDO::OPT_CACHE_HANDLER => 'xPDO\\Cache\\xPDOMemCached'));
 ```
 
 ## Смотрите также

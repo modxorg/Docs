@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdoobject/static-object-loaders/loadcollectionin
 
 ## xPDOObject::\_loadCollectionInstance()
 
-This function is responsible for loading an xPDOObject instance into a collection.
+Loads an `xPDOObject` instance into a collection.
 
 ## Syntax
 
@@ -22,3 +22,4 @@ static boolean _loadCollectionInstance(
    boolean|integer $cacheFlag = true
 )
 ```
+

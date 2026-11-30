@@ -5,12 +5,12 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::clean
 
-Очищает провайдеры кеша, удаляя просроченные записи, а в зависимости от опций — ещё и пустые файлы. Возвращает количество очищенных записей.
+Очищает провайдер кеша, полностью удаляя его содержимое. Стандартный `xPDOFileCache` удаляет из каталога кеша все файлы `.cache.php`, а не только просроченные записи. Возвращает `true` в случае успеха.
 
 ## Синтаксис
 
 ``` php
-integer clean ([array $options = array()])
+boolean clean ([array $options = array()])
 ```
 
 ## Пример

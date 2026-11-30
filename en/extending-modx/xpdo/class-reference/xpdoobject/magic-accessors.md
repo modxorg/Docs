@@ -6,15 +6,19 @@ _old_uri: "2.x/class-reference/xpdoobject/magic-accessors"
 
 ## xPDOObject magic accessors
 
-`xPDOObject` implements the magic methods `__get()`, `__set()` and `__isset()` so that fields and loaded related objects can be accessed as properties.
+`xPDOObject` implements `__get()`, `__set()` and `__isset()`, so you can read and write fields and loaded related objects as properties.
 
-These accessors are only active when the corresponding hydration options are enabled:
+These accessors work only when the matching hydration options are on:
 
 - `xPDO::OPT_HYDRATE_FIELDS` — exposes fields as readable properties via `__get()`.
-- `xPDO::OPT_HYDRATE_RELATED_OBJECTS` — exposes loaded related objects as readable properties via `__get()`.
-- `xPDO::OPT_HYDRATE_ADHOC_FIELDS` — exposes ad-hoc (not declared) fields.
+- `xPDO::OPT_HYDRATE_RELATED_OBJECTS` — exposes related objects as readable properties via `__get()`.
 
-When the options are disabled, `__get()` silently returns `null` and `__set()` returns `false`, so accessing `$object->somefield` appears to work but yields nothing.
+On a relation, the accessors call these methods:
+
+- Reading a relation through `__get()` calls `getOne()` or `getMany()` and can run a query.
+- Writing a relation through `__set()` calls `addOne()` or `addMany()` and adds the object to the relation.
+
+With those options off, `__get()` returns `null` and `__set()` returns `false` without warning. `$object->somefield` then looks like it works but yields nothing.
 
 ## Syntax
 
