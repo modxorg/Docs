@@ -19,29 +19,27 @@ Only a user with the permission `set_sudo` can give it away. The administrator o
 
 ## User Settings
 
-A user setting overrides a user group setting of the same key. A user group setting overrides a context setting. A context setting overrides the system setting. The order is:
+A User Setting overrides a User Group Setting of the same key. The order is:
 
 `System setting → Context setting → User group setting → User setting`
 
 To edit the settings of a user, open the lock icon → **Users**, right-click the user and choose **Edit**, then open the **Settings** tab.
 
-You can change those settings only after the user exists. The Settings tab is not on the create form, and only a sudo user sees it. Log in as sudo to edit the settings of a user.
+Settings can change only after the User exists: the Settings tab is absent from the create form and visible only to sudo. Log in as sudo to edit a User's settings.
 
 ## Users in the Front-End
 
-When a user is logged into the frontend of your site, their username and ID are available as [Properties](building-sites/properties-and-property-sets "Properties and Property Sets"):
+On the front end, a logged-in User's ID and username are available as [Properties](building-sites/properties-and-property-sets "Properties and Property Sets"):
 
 ``` php
 [[+modx.user.id]] - Prints the ID
 [[+modx.user.username]] - Prints the username
 ```
 
-If a user is not logged in, the ID is 0 and the username is `anonymous`.
-
-The default Username is set with the `default_username` setting.
+If a user is not logged in, the ID is 0 and the username is `(anonymous)` — the value of the `default_username` setting.
 
 **Remember**
-Logging into the _manager_ does not log you into the _web_ front end. If you are not logged in on the site, the chain **system setting → context setting → user group setting → user setting** cannot fully apply. [Code that reads a setting](extending-modx/xpdo/class-reference/xpdoobject/configuration-accessors/getoption "getOption") follows the same split.
+Logging into the _manager_ does not log you into the _web_ front end. Without a site login, the chain **system setting → context setting → user group setting → user setting** does not fully apply. [Code that reads a setting](extending-modx/xpdo/class-reference/xpdoobject/configuration-accessors/getoption "getOption") follows the same split.
 
 ## The Fields of a User
 
@@ -81,7 +79,7 @@ Users also have a Profile attached to them. It contains the following fields:
 | lastlogin        | The last time the user logged in.                                                                                                                                                                                                                 |
 | thislogin        | The time the user logged in in their current session.                                                                                                                                                                                             |
 | failedlogincount | The number of times the user has failed to log in since last logging in.                                                                                                                                                                          |
-| sessionid        | The User's session ID that maps to the session table. Deprecated, to be removed in 3.2.                                                                                                                                                           |
+| sessionid        | The User's session ID that maps to the session table. Deprecated.                                                                                                                                                                              |
 | dob              | The date of birth.                                                                                                                                                                                                                                |
 | gender           | 0 for neither, 1 for male and 2 for female.                                                                                                                                                                                                       |
 | address          | The physical address.                                                                                                                                                                                                                             |
@@ -111,22 +109,7 @@ Users also have a Profile attached to them. It contains the following fields:
 | `access_context_enabled`        | Whether the access to a context is checked at all.                    |
 | `access_resource_group_enabled` | Whether the access to a resource group is checked at all.             |
 
-## Grabbing the User via the API
-
-The current user is available in the API as `$modx->user`. This snippet outputs the username:
-
-``` php
-return $modx->user->get('username');
-```
-
-To read Profile fields, get the `modUserProfile` object through the Profile alias first. This snippet returns the user's email:
-
-``` php
-$profile = $modx->user->getOne('Profile');
-return $profile ? $profile->get('email') : '';
-```
-
-If the user is not logged in, `$modx->user` is still available as an object. It returns 0 as the ID and `anonymous` as the username.
+## Custom User Fields
 
 To write your own User class, see [Extending modUser](extending-modx/custom-users "Extending modUser").
 

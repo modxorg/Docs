@@ -16,7 +16,7 @@ An Access Policy is a list of [Permissions](building-sites/client-proofing/secur
 | Context | A standard Context policy that you can apply when creating Context ACLs for basic read/write and view\_unpublished access within a Context. | ContextTemplate |
 | Developer | Context administration policy with all permissions of the administrator, except the administrative and the security ones. | AdministratorTemplate |
 | Element | MODX Element policy with all attributes. | ElementTemplate |
-| Hidden Namespace | Hides a namespace from the lists. It grants `load` and `view`, and denies `list`. | NamespaceTemplate |
+| Hidden Namespace | Hides a namespace from the lists. It grants only `view` and denies `load` and `list`. | NamespaceTemplate |
 | Load Only | A minimal policy with permission to load an object. | ObjectTemplate |
 | Load, List and View | Provides load, list and view permissions only. | ObjectTemplate |
 | Media Source Admin | Media Source administration policy. | MediaSourceTemplate |
@@ -24,64 +24,63 @@ An Access Policy is a list of [Permissions](building-sites/client-proofing/secur
 | Object | An Object policy with all permissions. | ObjectTemplate |
 | Resource | MODX Resource Policy with all attributes. | ResourceTemplate |
 
-The Policy Template of a policy decides which permissions it can hold at all. It is the list of checkboxes you get when you create the policy. See [Policy Templates](building-sites/client-proofing/security/policies/policytemplates "Policy Templates").
+A policy's Policy Template decides which Permissions it can hold: it's the checkbox list you see when creating the policy. See [Policy Templates](building-sites/client-proofing/security/policies/policytemplates "Policy Templates").
 
 **Duplicate a default policy before you change it**
-The setup script recreates the policies of the core on every update, so your changes to them can be lost.
+The 3.x upgrade changes only the description of core policies; it does not recreate them.
 
 ## The Permissions of the Page
 
-The page of the policies needs the permission `policy_view` to see the list, `policy_new` and `policy_save` to create a policy, `policy_edit` to change one, and `policy_delete` to delete one. The templates need `policy_template_view`, `policy_template_new`, `policy_template_save`, `policy_template_edit` and `policy_template_delete`.
+
+The policies page needs `policy_view` to see the list, `policy_new` and `policy_save` to create a policy, `policy_edit` to change one, and `policy_delete` to delete one. Templates need `policy_template_view`, `policy_template_new`, `policy_template_save`, `policy_template_edit` and `policy_template_delete`.
 
 ## Creating and Editing
 
 To create an Access Policy in the manager, navigate to
 
-> the lock icon in the user menu → **Access Control Lists** → the tab **Policies**
+> the lock icon in the user menu → **Access Control Lists** → the tab **Access Policies**
 
-From there you can add new policies. To edit an Access Policy in the manager, simply right-click the Policy you want to edit.
+Add new policies there. Right-click a policy to edit it.
 
 ## Usage
 
-Policies can be used in a myriad of different ways. Here are 3 example usages that come by default in MODX:
+Three default uses:
 
 ### Context Access
 
-Access Policies can be assigned as [Access Control Lists](building-sites/client-proofing/security/policies/acls "ACLs") (ACLs) to a Context and User Group, with a specified Minimum [Role](building-sites/client-proofing/security/roles "Roles"). When done, all the Users in that User Group with at least the Minimum Role can use the Permissions in the Policy. This applies to the Context specified in the [ACL](building-sites/client-proofing/security/policies/acls "ACLs").
+Assign an Access Policy as an [ACL](building-sites/client-proofing/security/policies/acls "ACLs") to a Context and User Group with a Minimum [Role](building-sites/client-proofing/security/roles "Roles"). Every User in that group with at least the Minimum Role can use the Policy's Permissions in that Context.
 
-MODX comes with a default ["Administrator" Policy](building-sites/client-proofing/security/policies/permissions/administrator-policy "Permissions - Administrator Policy") that contains all the [Permissions](building-sites/client-proofing/security/policies/permissions "Permissions") one would use in a Context ACL. It's best to duplicate this policy when creating a custom access policy for restricting manager users.
+The default ["Administrator" Policy](building-sites/client-proofing/security/policies/permissions/administrator-policy "Permissions - Administrator Policy") contains all the [Permissions](building-sites/client-proofing/security/policies/permissions "Permissions") used in a Context ACL. Duplicate it when creating a custom policy to restrict manager users.
 
 Manager publish controls require `publish_document` on a Context Access ACL for the **`mgr`** context. Policies attached only to another context do not unlock those controls. Details: [ACLs: Manager publishing and multiple groups](building-sites/client-proofing/security/policies/acls#manager-publishing-and-multiple-groups).
 
 ### Resource Group Access
 
-They can also be Resource ACLs, that limit access to Resources based on Roles and Resource Groups. MODX comes packaged with a default ["Resource" Policy](building-sites/client-proofing/security/policies/permissions/resource-policy "Resource Policy") that contains all the basic Permissions one would use in a Resource Group ACL.
+Policies can also form Resource ACLs, limiting access to Resources by Role and Resource Group. The default ["Resource" Policy](building-sites/client-proofing/security/policies/permissions/resource-policy "Resource Policy") contains the basic Permissions used in a Resource Group ACL.
 
-An example would be to assign the "Resource" policy to a Resource Group called 'HR Documents'. Then, you would give a User Group called "HR Department" access to this Resource Group via the Resource ACL:
+Assign the "Resource" policy to a Resource Group such as 'HR Documents', then give the "HR Department" User Group access to it through a Resource ACL:
 
 ![](acl-rg1.png)
 
-This would restrict all Resources in the "HR Documents" Resource Group to Users only in the "HR Department" group.
+Only Users in "HR Department" can access Resources in "HR Documents".
 
-### Element Category Access
+### Element Categories
 
-Elements can be restricted from view by ACLs on Categories. For example, say you have a User Group called 'Developers' and want its Users to be the only ones who see the Elements in the Category 'Gallery'. Create an ACL like this, in the "Element Category Access" tab of the group:
+An ACL on a Category restricts which Users see its Elements. To let only the 'Developers' User Group see Elements in the 'Gallery' Category, add an ACL on the group's **Element Categories** tab:
 
 ![](acl-ecat1.png)
 
-This would allow only Users in the "Developers" User Group access to see Elements in the "Gallery" Category.
-
 ## Examples
 
-Here's an example custom policy:
+A custom policy:
 
 ![](policy1.png)
 
-and its permissions:
+Its permissions:
 
 ![](policy1-perm.png)
 
-Any User that had access to this Policy would have the permissions `view_accounts` and `save_accounts`.
+The Permissions you check here are the ones the Policy grants to Users.
 
 ## See Also
 

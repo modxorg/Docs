@@ -11,10 +11,11 @@ _old_uri: "2.x/administering-your-site/security/security-tutorials/restricting-a
 2. Place the Element you want to protect into your Category
 3. Create a User Group or select an existing User Group
 4. Add the users you want to see the Element to the User Group with the role of Member.
-5. Add an Element Category ACL on the Element Category Access tab (context: mgr, minimum role: Member (9999), access policy: Element)
+5. Add an Element Category ACL on the **Element Categories** tab (context: mgr, minimum role: Member (9999), access policy: Element)
 6. Flush permissions and reload
 
 ## Step-by-step Explanation
+
 
 ### 1. Create a Category
 
@@ -22,68 +23,63 @@ Click the Elements tab in the left tree, then the Category icon in the toolbar. 
 
 ### 2. Place the Element into the Category
 
-Edit the Element and set its Category to be the new Category created in step 1.
+Edit the Element and set its Category to the one from step 1.
 
 ### 3. Create a User Group
 
 Go to the lock icon → **Access Control Lists** and open the **User Groups & Users** tab. Create a user group or select an existing one. Right-click it and select **Edit User Group**.
 
-On the Access Wizard form, give the group "mgr" in the Context field and set the Category in the Element Categories field. The Users field can list users to add to this group. If you are not using the Wizard, right-click the new User Group and update it.
+In the Access Wizard, set Context to "mgr" and pick the Category in Element Categories. The Users field lists Users to add to the group. Without the Wizard, right-click the new User Group and update it.
 
 ### 4. Add the Users to the User Group
 
-With the new User Group open, open the Users tab and add the users who should see the Element. Give them a role of **at least** Member. Or add a user from that user's editing page, on the Access Permission tab.
+With the group open, add the Users who should see the Element on the Users tab, with a role of **at least** Member. Or add a User from their editing page, on the Access Permission tab.
 
 ### 5. Add the Element Category ACL
 
-Open the "Element Category Access" tab. It sits in the group panel, next to the other access tabs.
+Open the **Element Categories** tab in the group panel.
 
-Click "Add Category" on the button above the grid. Select:
+Click "Add Category" above the grid. Select:
 
-- Category: your Category you made/selected earlier
+- Category: the Category from step 1
 - Minimum Role: Member
 - Access Policy: Element
 - Context: mgr
-- Click on the "Save" button in the dialog
-- Click on the "Save" button at the upper right
+
+Save in the dialog, then save at the upper right.
 
 ### 6. Flush Permissions
 
 Open the lock icon → **Flush Your Permissions**, then **Logout All Users**.
 
-This forces everyone to log in again. The Element Category is then protected from users outside the Editors User Group.
+This forces everyone to log in again. The Element Category is then protected from Users outside the User Group you created.
 
 ## Hiding Specific Elements from Certain Users
 
-Sometimes, you want to hide elements from all users who are not in the Administrator group. To do that, put the elements in a category as we did above, but connect it to the Administrator user group:
+To hide Elements from everyone outside the Administrator group, put them in a Category as above, then link it to Administrator. Open the group: the lock icon → **Access Control Lists** → **User Groups & Users** → right-click "Administrator" → **Edit User Group**. On the **Element Categories** tab, click "Add Category" and set:
 
-- Go to the Administrator User Group edit page: the lock icon in the user menu → **Access Control Lists** → the tab **User Groups & Users** -> right click "Administrator" and pick **Edit User Group**
-- Find the Element Category Access tab
-- Add the following ACL entry, by clicking on "Add Category":
-    - Category: your Category you made/selected earlier
-    - Minimum Role: Super User
-    - Access Policy: Element
-    - Context: mgr
-    - Click on the "Save" button in the dialog
-- Click on the "Save" button at the upper right
-- Click the lock icon in the user menu → **Logout All Users**.
+- Category: the Category from step 1
+- Minimum Role: Super User
+- Access Policy: Element
+- Context: mgr
 
-Now, only the admin Super User can see the elements.
+Save in the dialog and at the upper right. Then use the lock icon → **Logout All Users**.
+
+Now only the admin Super User sees the Elements.
 
 ## Special Case for Templates
 
-You restricted a Template with the method above. Another User Group should edit Resources that use that Template, but not create them. It should see the Template's TVs, though it has no access to the Template. That group (call them Editors) would see the Resource. The Template combobox would show the Template ID, and they would not see the TVs. Add another ACL on that group so it loads the Template and its TVs.
 
-- Go to the Editors User Group edit page: the lock icon in the user menu → **Access Control Lists** → the tab **User Groups & Users** -> right click "Editors" and pick **Edit User Group**
-- Find the Element Category Access tab
-- Add the following ACL entry, by clicking on "Add Category":
-    - Category: your Category you made/selected earlier
-    - Minimum Role: Member
-    - Access Policy: Load Only
-    - Context: mgr
-    - Click on the "Save" button in the dialog
-- Click on the "Save" button at the upper right
-- Have the users in the Editors User Group logout and log back in, or alternatively click **Logout All Users** in the top menu
+You restricted a Template as above. Another User Group should edit Resources using it but not create them. It should see the Template's TVs, but has no access to the Template: the combobox shows the Template ID and no TVs. Add an ACL on that group (call it Editors) so it loads the Template and its TVs.
+
+Open the Editors group: the lock icon → **Access Control Lists** → **User Groups & Users** → right-click "Editors" → **Edit User Group**. On the **Element Categories** tab, click "Add Category" and set:
+
+- Category: the Category from step 1
+- Minimum Role: Member
+- Access Policy: Load Only
+- Context: mgr
+
+Save in the dialog and at the upper right. Have Editors log out and back in, or click **Logout All Users** in the top menu.
 
 Editors will now see and edit the TVs for the Template in the protected Category. The Template stays hidden from users who are not in the Editors User Group.
 

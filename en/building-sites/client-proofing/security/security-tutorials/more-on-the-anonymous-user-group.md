@@ -10,9 +10,9 @@ _old_uri: "2.x/administering-your-site/security/security-tutorials/more-on-the-a
 Anyone who visits the site and is not logged in is the anonymous user.
 
 **The anonymous user is not a User Group**
-There is no group named Anonymous. In the group tree the visitor shows up as `(anonymous)`. You can edit that entry like any other group. What you change is the anonymous user's access.
+There is no group named Anonymous. In the group tree the visitor shows up as `(anonymous)`. You can edit that entry like any other group — you are changing the anonymous user's access.
 
-You reach it from the lock icon → **Access Control Lists**, the tab **User Groups & Users**. Right-click `(anonymous)` and select **Edit User Group**. ![](access+controls.png)
+Open the lock icon → **Access Control Lists**, the **User Groups & Users** tab. Right-click `(anonymous)` → **Edit User Group**. ![](access+controls.png)
 
 ## What Can Anonymous Users Do?
 
@@ -22,17 +22,17 @@ By default, the anonymous user is granted Load Only in every [Context](building-
 
 Load Only does not necessarily mean they can View the Resource.
 
-If you create a [Resource Group](building-sites/client-proofing/security/resource-groups "Resource Groups") and grant it to a specific User Group, the anonymous user cannot access it. That is the basis of [Making Member-Only Pages](building-sites/client-proofing/security/security-tutorials/making-member-only-pages "Making Member-Only Pages").
+A [Resource Group](building-sites/client-proofing/security/resource-groups "Resource Groups") granted to a specific User Group is closed to the anonymous user. That is how [Making Member-Only Pages](building-sites/client-proofing/security/security-tutorials/making-member-only-pages "Making Member-Only Pages") works.
 
 ### 401 vs 404 Response on Protected Pages
 
 On a protected Resource Group, the anonymous user has no Load permission by default and gets 404 Page Not Found. To return 401 Unauthorized instead, grant that user access to the Resource Group with the Load Only policy.
 
-Do this on the Resource Group Access tab of the anonymous user's editing page.
+Do this on the **Resource Groups** tab of the anonymous user's editing page.
 
 ![](screen+shot+2012-10-19+at+11.43.46+pm.png)
 
-Click "Add Resource Group", select the protected Resource Group, and select the Context (don't select the "mgr" context). Choose Load Only as the Access Policy and click "Save".
+Click "Add Resource Group", select the protected Resource Group and its Context (not "mgr"). Choose Load Only as the Access Policy and click "Save".
 
 They still cannot view the Resources in that Resource Group. They can only Load it, and the response is 401. Set a Resource ID as the Unauthorized page with the [Unauthorized Page](building-sites/settings/unauthorized_page "unauthorized_page") system setting.
 
