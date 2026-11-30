@@ -9,7 +9,7 @@ translation: "extending-modx/xpdo/retrieving-objects/related-objects"
 
 ### [getOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getone "getOne")
 
-У `Car` один владелец `Owner`: в таблице есть идентификатор, имя и адрес электронной почты. Получим владельца по объекту `Car`:
+У `Car` один владелец `Owner` с полями `id`, `name` и `email`. Получим его:
 
 ```php
 $car = $xpdo->getObject('Car',123);
@@ -18,7 +18,7 @@ $owner = $car->getOne('Owner');
 echo 'The owner of this car is: '.$owner->get('name');
 ```
 
-[getOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getone "getOne") принимает `$criteria` и `$cacheFlag`, как `getObject()` и `getCollection()`: это даёт дополнительную фильтрацию.
+Метод также принимает `$criteria` и `$cacheFlag`, как `getObject()` и `getCollection()`.
 
 ### [getMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getmany "getMany")
 
@@ -39,9 +39,11 @@ Got the Back Left wheel!
 Got the Back Right wheel! */
 ```
 
+Методы `getOne()` и `getMany()` сохраняют загруженные связанные объекты во внутреннем кэше `_relatedObjects` родительского объекта. Повторные вызовы с тем же псевдонимом возвращают уже загруженный объект или коллекцию из `_relatedObjects` без нового запроса, поэтому изменения этих связей в базе данных не отразятся, пока родительский объект не будет загружен заново.
+
 ## Добавление связанных объектов
 
-Чтобы добавить связанный объект к существующему и сохранить связь:
+Связанные объекты добавляют до сохранения — `save()` запишет связь.
 
 ### [addOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addone "addOne")
 
@@ -56,7 +58,7 @@ $car->save();
 
 После `save()` в поле `owner` строки `Car` появится идентификатор владельца — согласно определению отношения.
 
-[save()](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/save "save") работает и с новыми объектами: он сохранит оба каскадно. Пример с новым владельцем:
+[save()](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/save "save") работает и с новыми объектами: сохраняет оба каскадно. Здесь `Owner` новый:
 
 ```php
 $car = $xpdo->getObject('Car',324);
@@ -69,18 +71,18 @@ $car->addOne($owner);
 $car->save();
 ```
 
-Второй параметр [addOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addone "addOne") и [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany") — `alias`. Он нужен, когда объект имеет несколько отношений с одним классом. Например, `Owner` и `Seller` — оба объекта `User`:
+[addOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addone "addOne") и [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany") принимают второй параметр `alias`. Он нужен, когда у класса несколько отношений с одним и тем же классом: например, `Owner` и `Seller` — оба объекта `User`:
 
 ```php
 $car->addOne($ownerUser,'Owner');
 $car->addOne($sellerUser,'Seller');
 ```
 
-Это помогает xPDO различать, какой объект принадлежит к какому отношению.
+Псевдоним показывает xPDO, к какому отношению относится каждый объект.
 
 ### [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany")
 
-Отношения «один ко многим» можно добавить пакетно через [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany"). Пример: все `Wheel` с `position = front`:
+Для отношений «один ко многим» [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany") добавляет всю коллекцию сразу. Пример: все `Wheel` с `position = front`:
 
 ```php
 $wheels = $xpdo->getCollection('Wheel',array(
@@ -97,4 +99,4 @@ $car->save();
 -   [getMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getmany "getMany")
 -   [addOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addone "addOne")
 -   [addMany](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany "addMany")
--   [Defining Relationships](extending-modx/xpdo/custom-models/defining-a-schema/relationships "Defining Relationships")
+-   [Определение отношений](extending-modx/xpdo/custom-models/defining-a-schema/relationships "Defining Relationships")

@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.begintransaction"
 
 ## xPDO::beginTransaction
 
-Смотри <http://php.net/manual/en/function.pdo-begintransaction.php>
+Возвращает `false`, если не удалось установить соединение. Подробнее — в описании [`PDO::beginTransaction()`](http://php.net/manual/en/function.pdo-begintransaction.php).
 
 ## Синтаксис
 
 ```php
-void beginTransaction ()
+boolean beginTransaction ()
 ```
 
 ## Пример

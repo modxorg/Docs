@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getalias"
 
 ## xPDO::getAlias
 
-Возвращает псевдоним класса: последний сегмент его пространства имён без префикса пространства имён. Например, псевдоним `MODX\Revolution\modResource` — это `modResource`.
+Возвращает псевдоним класса: последний сегмент пространства имён без префикса.
 
 ## Синтаксис
 
 ```php
-string|null getAlias (string $className)
+string getAlias (string $className)
 ```
 
 ## Пример

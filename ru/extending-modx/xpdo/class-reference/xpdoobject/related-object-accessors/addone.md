@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/related-object-acce
 
 ## xPDOObject::addOne()
 
-Добавляет объект, связанный с этим экземпляром посредством отношения внешнего ключа.
+Добавляет объект, связанный с этим экземпляром внешним ключом.
 
 ## Синтаксис
 
@@ -19,7 +19,7 @@ boolean addOne (
 
 ## Пример
 
-Добавьте ранг вновь созданного персонажа, затем сохраните оба с помощью каскадирования.
+Добавьте `Rank` к новому `Person`, затем сохраните оба каскадно.
 
 ```php
 $person = $xpdo->newObject('Person',1);
@@ -29,26 +29,27 @@ $rank = $xpdo->newObject('Rank');
 $rank->set('title','CEO');
 $rank->set('level',1);
 $person->addOne($rank);
-$person->save(); // will save both person and rank
+$person->save(); // сохранит и person, и rank
 ```
 
 ## Исправление проблем
 
-Если у вас возникли проблемы с использованием этой функции, полезно повысить уровень ведения журнала:
+Если вызов не работает, повысьте уровень ведения журнала:
 
 ```php
-$modx->setLogLevel(4); // show all debugging info
+$modx->setLogLevel(4); // показать всю отладочную информацию
 ```
 
-Если вы получаете ошибки, подобные следующим:
+Если вы получаете эту ошибку:
 
 ```php
 Foreign key definition for class , alias XXXXX not found, or cardinality is not 'one'.
 ```
 
-тогда вы, вероятно, должны использовать [addMany()](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany). Проверьте файл XML-схемы для объекта, который пытается запустить addOne, и убедитесь, что отношение к объекту, который вы пытаетесь добавить, определено с помощью cardinality="one".
+- Возможно, вместо `addOne()` нужен [addMany()](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany).
+- Проверьте XML-схему класса, который вызывает `addOne()`: отношение к добавляемому объекту должно быть определено с `cardinality="one"`.
 
 ## Смотрите также
 
--   [Working with Related Objects](extending-modx/xpdo/retrieving-objects/related-objects "Working with Related Objects")
+-   [Работа со связанными объектами](extending-modx/xpdo/retrieving-objects/related-objects "Working with Related Objects")
 -   [addMany()](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany)

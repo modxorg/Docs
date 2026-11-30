@@ -16,10 +16,10 @@ mixed fromJSON (string $src, [boolean $asArray = true])
 
 ## Пример
 
-Преобразовать код JSON в массив:
+Преобразовать строку JSON в массив:
 
 ```php
-$str = '{name:"John"}';
+$str = '{"name":"John"}';
 $ar = $xpdo->fromJSON($str);
 print_r($ar); // prints: Array ( 'name' => 'John' )
 ```

@@ -1,17 +1,12 @@
 ---
 title: "xPDO.getCriteria"
-description: "Получает предопределённый объект критериев для класса."
+description: "Создаёт объект xPDOQuery для класса."
 translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getcriteria"
 ---
 
 ## xPDO::getCriteria
 
-Преобразует объявленное в классе определение критериев в экземпляр `xPDO\Om\xPDOCriteria`.
-
-`$type` выбирает определение. По соглашению:
-
-- `'object'` — один экземпляр;
-- `'collection'` — несколько экземпляров.
+Создаёт `xPDO\Om\xPDOQuery`, вызывая `newQuery($className, $type, $cacheFlag)`. Если `$type` — не объект, критерии считаются условием и уходят в `where()`; поиска предопределённых определений `'object'` и `'collection'` не происходит.
 
 ## Синтаксис
 
@@ -22,7 +17,7 @@ xPDO\Om\xPDOQuery getCriteria (string $className, [string $type = null], [boolea
 ## Пример
 
 ``` php
-$criteria = $xpdo->getCriteria('modResource', 'collection');
+$criteria = $xpdo->getCriteria('modResource', array('published' => 1));
 ```
 
 ## Смотрите также

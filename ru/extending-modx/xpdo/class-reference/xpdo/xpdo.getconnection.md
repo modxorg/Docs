@@ -6,18 +6,21 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getconnection"
 
 ## xPDO::getConnection
 
-Возвращает текущее соединение с базой данных, выбирая одно из пула, если настроена опция `xPDO::OPT_CONNECTIONS`. Возвращает базовый экземпляр `PDO` или `null`, если соединение недоступно.
+Возвращает текущее соединение с базой данных, выбирая его из пула, если настроена опция `xPDO::OPT_CONNECTIONS`. Возвращает экземпляр `xPDOConnection` или `null`, если соединение недоступно. Объект `PDO` доступен через свойство соединения `->pdo`.
 
 ## Синтаксис
 
 ``` php
-\PDO|null getConnection ([array $options = array()])
+xPDOConnection|null getConnection ([array $options = array()])
 ```
 
 ## Пример
 
 ``` php
-$pdo = $xpdo->getConnection();
+$connection = $xpdo->getConnection();
+if ($connection) {
+    $pdo = $connection->pdo;
+}
 ```
 
 ## Смотрите также

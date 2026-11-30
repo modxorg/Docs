@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.call"
 
 ## xPDO::call
 
-Calls a static or instance method on a class, loading the class first if necessary. This is the mechanism used to dispatch to custom loader classes and other model methods.
+Calls a static method on a class, loading the class first if necessary. This is the mechanism used to dispatch to custom loader classes and other model methods.
 
 ## Syntax
 
@@ -18,7 +18,8 @@ mixed call (string $class, string $method, [array $args = array()], [boolean $tr
 - `$class` — the class to call the method on.
 - `$method` — the method name.
 - `$args` — arguments passed to the method.
-- `$transient` — when true, the class is not loaded permanently.
+- `$transient` — when true, the class is loaded as given, without resolving its platform-specific derivative via `getPlatformClass()`.
+
 
 ## Example
 

@@ -7,14 +7,14 @@ _old_uri: "2.x/class-reference/xpdoobject/related-object-accessors/getmany"
 
 ## xPDOObject::getMany()
 
-Gets a collection of objects related by aggregate or composite relations.
+Gets the collection of objects linked by aggregate or composite relations.
 
 ## Syntax
 
 ``` php
 array getMany (
    string $alias,
-   [object $criteria = null],
+   [mixed $criteria = null],
    [boolean|integer $cacheFlag = true]
 )
 ```
