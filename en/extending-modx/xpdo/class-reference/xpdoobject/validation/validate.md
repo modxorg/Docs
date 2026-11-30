@@ -7,7 +7,13 @@ _old_uri: "2.x/class-reference/xpdoobject/validation/validate"
 
 ## xPDOObject::validate()
 
-Validate the field values using the validator returned by [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator "getValidator"), which is `xPDO\Validation\xPDOValidator` by default.
+Checks field values with the validator from [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator "getValidator"), `xPDO\Validation\xPDOValidator` by default. If no validator loads, the method returns `true` and writes a debug message.
+
+`$options` accepts:
+
+- `stopOnFail` — stop after the first failing column;
+- `stopOnRuleFail` — stop after the first failing rule.
+
 
 ## Syntax
 

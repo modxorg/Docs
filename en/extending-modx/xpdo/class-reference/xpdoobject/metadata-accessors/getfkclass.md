@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdoobject/metadata-accessors/getfkclass"
 
 ## xPDOObject::getFKClass()
 
-Get the name of a class related by foreign key to a specified field key. This is generally used to lookup classes involved in one-to-one relationships with the current object.
+Returns the class linked to field `$k` by a foreign key. Use it for one-to-one relations with the current object.
 
 ## Syntax
 
 ``` php
-string|bool getFKClass (string $k)
+string|false|null getFKClass (string $k)
 ```
 
 ## Examples

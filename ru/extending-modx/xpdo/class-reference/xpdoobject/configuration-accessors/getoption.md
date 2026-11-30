@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/configuration-acces
 
 ## xPDOObject::getOption()
 
-Получает значение параметра для этого экземпляра `xPDOObject`, используя параметры xPDO, если не существует конкретного параметра.
+Возвращает значение параметра; если у объекта его нет, используется конфигурация xPDO.
 
 ## Синтаксис
 
@@ -14,38 +14,39 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/configuration-acces
 mixed getOption (string $key [, array|null $options [, mixed $default]] )
 ```
 
+
 -   `$key`: ключ настройки или опции для загрузки.
--   `$options`: источник настройки или опции. Либо null (который пытается найти ключ в основной конфигурации), либо массив параметров.
+-   `$options`: источник параметра — `null` для поиска в конфигурации xPDO или массив параметров.
 -   `$default`: значение, возвращаемое, когда ключ не найден.
 
 ## Примеры
 
-### Simple Option Retrieval
+### Получение параметра
 
-Получает параметр конфигурации для `xPDO::OPT_HYDRATE_FIELDS`.
-
-```php
-$hydrateFields = $xpdo->getOption(xPDO::OPT_HYDRATE_FIELDS);
-```
-
-Получает параметр конфигурации для 'test' и, если не установлен, возвращает «123».
+Возвращает параметр `xPDO::OPT_HYDRATE_FIELDS`.
 
 ```php
-$test = $xpdo->getOption('test',null,'123');
+$hydrateFields = $object->getOption(xPDO::OPT_HYDRATE_FIELDS);
 ```
 
-Проверяет массив `$props` на наличие ключа 'depth', и, если он не существует, то проверяет `$xpdo->config` и, если он все еще не существует, устанавливает 10.
+Возвращает параметр `test`; если он не задан — «123».
+
+```php
+$test = $object->getOption('test',null,'123');
+```
+
+Ищет `depth` в `$props`, затем в конфигурации объекта; если ключ не найден, возвращает 10.
 
 ```php
 $props = array();
-$depth = $xpdo->getOption('depth',$props,10);
+$depth = $object->getOption('depth',$props,10);
 echo $depth; // prints 10
 
-$xpdo->setOption('depth',20);
-$depth = $xpdo->getOption('depth',$props,10);
+$object->setOption('depth',20);
+$depth = $object->getOption('depth',$props,10);
 echo $depth; // prints 20
 
 $props['depth'] = 30;
-$depth = $xpdo->getOption('depth',$props,10);
+$depth = $object->getOption('depth',$props,10);
 echo $depth; // prints 30
 ```

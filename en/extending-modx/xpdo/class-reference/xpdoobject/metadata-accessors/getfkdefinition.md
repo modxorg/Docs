@@ -1,18 +1,18 @@
 ---
 title: "getFKDefinition"
-description: "Get a foreign key definition for a specific classname."
+description: "Get a foreign key definition for a relation alias from the schema."
 _old_id: "1174"
 _old_uri: "2.x/class-reference/xpdoobject/metadata-accessors/getfkdefinition"
 ---
 
 ## xPDOObject::getFKDefinition()
 
-Get a foreign key definition for a specific classname. This is generally used to lookup classes in a one-to-many relationship with the current object.
+Returns the foreign-key definition for relation alias `$alias` from the schema. Use it to resolve classes in one-to-many relations with the current object.
 
 ## Syntax
 
 ``` php
-array getFKDefinition (string $alias)
+array|null getFKDefinition (string $alias)
 ```
 
 ## Examples
