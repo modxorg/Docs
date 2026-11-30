@@ -6,20 +6,20 @@ _old_uri: "2.x/getting-started/introduction-to-the-xpdo-object-model/understandi
 
 ## Overview
 
-`xPDOCriteria` and `xPDOQuery` are the primary tools for building **complex** queries against the MODX database. They provide a fluent, object‑oriented API that abstracts raw SQL while still allowing fine‑grained control. The classes live in the `xPDO\Om` namespace and are instantiated via `$modx->newQuery('ClassName')`.
+`xPDOCriteria` and `xPDOQuery` are the primary tools for building **complex** queries against the MODX database. They live in the `xPDO\Om` namespace; create a query with `$modx->newQuery('ClassName')`.
 
 ## Three‑Part Key Syntax (`CONJ:FIELD:OPERATOR`)
 
-When building a criteria array you can use the **three‑part key** syntax to declare a **conjunction** (AND/OR), the **field** name and an **operator** in a single string:
+A criteria key can pack three parts into one string: a **conjunction** (AND/OR), the **field** name and an **operator**:
 
 ```php
 $query->where([
     // AND conjunction (default)
     'name:LIKE' => "%example%",            // name LIKE "%example%"
     // Explicit AND – same as default
-    'price:>='   => 10,                     // price >= 10
+    'menuindex:>=' => 10,                   // menuindex >= 10
     // OR conjunction – query will be (condition1 OR condition2)
-    'OR:status:IN' => ['draft', 'pending'],
+    'OR:context_key:IN' => ['web', 'mgr'],
 ]);
 ```
 
@@ -40,11 +40,11 @@ $query->where([
 ]);
 ```
 
-If you omit the wildcard, the statement becomes an exact match (`name LIKE 'car'`). The docs previously suggested automatic wildcards – this has been corrected.
+Without a wildcard, the condition is an exact match (`name LIKE 'car'`).
 
 ## IN Behaviour
 
-When using the `IN` operator, the value must be an **array** of items. xPDO will **inline** the values into the generated SQL and will **type‑cast** each element based on the field’s metadata. Empty arrays are ignored and a **warning** is logged:
+The `IN` value must be an **array**. xPDO inlines the values into SQL and type‑casts each element from the field’s metadata. Empty arrays are ignored and a **warning** is logged:
 
 ```php
 // Safe usage – array of integers
@@ -62,27 +62,25 @@ If the array contains mixed types, each element is cast to the column’s PHP ty
 
 ## Condition Grouping (`$condGroup` and `$conjunction`)
 
-xPDO supports **nested condition groups** via the `$condGroup` parameter of `where()`. Pass an array of groups or use the `orWhere()` helper for OR logic:
+`where()` supports **nested condition groups** through `$condGroup`. Pass an array of groups, or use `orWhere()` for OR logic:
 
 ```php
 $query->where([
     // Group 1 – ANDed together (default)
-    'price:>' => 5,
-    'price:<=' => 20,
+    'menuindex:>' => 5,
+    'menuindex:<=' => 20,
 ], xPDO::CONJUNCTION_AND);
 
 // OR group – any of the conditions may match
 $query->orWhere([
-    'status' => 'draft',
-    'status' => 'pending',
+    'class_key' => 'MODX\\Revolution\\modResource',
+    'context_key' => 'mgr',
 ]);
 ```
 
-Internally, `xPDOQuery::where()` builds a tree where each node can have its own conjunction (`AND`/`OR`). The `$condGroup` argument lets you supply a pre‑built group.
-
 ## `addDerivativeCriteria` – Automatic Filter for Single‑Table Inheritance
 
-When a class participates in **single‑table inheritance (STI)**, xPDO adds a hidden column (often `class_key`) to differentiate child types. The method `addDerivativeCriteria()` is called automatically by `newQuery()` for such classes, injecting an additional `WHERE` clause that restricts results to the concrete class:
+In **single‑table inheritance (STI)**, xPDO adds a hidden column (often `class_key`) to distinguish child types. For such classes, `newQuery()` calls `addDerivativeCriteria()` automatically and adds a `WHERE` clause that limits results to the concrete class:
 
 ```php
 // Assuming `MyBase` is an STI parent and `MyChild` extends it
@@ -90,18 +88,15 @@ $q = $modx->newQuery('MyChild');
 // The generated SQL will contain: "class_key = 'MyChild'"
 ```
 
-You normally do not need to add this manually; the method ensures that queries against a subclass never return rows belonging to a sibling subclass.
+Normally you do not need to add it manually: the method keeps subclass queries from returning rows of a sibling subclass.
 
 ## Full Example
 
 ```php
 $query = $modx->newQuery('modResource');
 $query->where([
-    // Find published resources that have a TV called "price" >= 10
     'published' => 1,
-    'price:>=' => 10,
-    // OR group – either status is draft OR pending
-    'OR:status:IN' => ['draft', 'pending'],
+    'context_key:IN' => ['web', 'mgr'],
     // LIKE with explicit wildcards
     'pagetitle:LIKE' => "%car%",
 ]);

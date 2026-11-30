@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/removing-objects"
 
 ## xPDOObject.remove()
 
-Когда вы «удаляете» объект в xPDO, вы удаляете его строку из базы данных. xPDO абстрагирует это в функции [удаление](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove "удаление"):
+При удалении объекта xPDO удаляет его строку из базы данных — см. [удаление](extending-modx/xpdo/class-reference/xpdoobject/persistence-methods/remove "удаление"):
 
 ```php
 $box = $xpdo->getObject('Box',134);
@@ -15,42 +15,40 @@ if ($box->remove() == false) {
 }
 ```
 
-Функция удаления вернет либо `true`, либо `false`, в зависимости от результата удаления. Ошибки также будут регистрироваться через `$xpdo->log`.
+`remove()` возвращает `true` или `false`. Ошибки пишутся в `$xpdo->log`.
 
-Это также удалит любые **сложные связанные объекты** с этим объектом. Например, если бы у нашего `Box` было 4 «боковых» связанных объекта, которые были отображены как составные, они также будут удалены при вызове `$box->remove`.
+Также удаляются **составные связанные объекты** этого объекта.
 
 ## xPDO.removeCollection($class, $criteria)
 
-Этот метод используется для удаления нескольких объектов.
+`removeCollection()` удаляет несколько объектов.
 
-<https://api.modx.com/revolution/2.2/db_core_xpdo_xpdo.class.html#\xPDO::removeCollection()>
+[xPDO class reference](extending-modx/xpdo/class-reference/xpdo/xpdo.removecollection)
 
 ## Примеры
 
 Из modSessionHandler:
 
 ```php
-public function gc($max) {
-    $max = (integer) $this->modx->getOption('session_gc_maxlifetime',null,$max);
-    $maxtime= time() - $max;
-    $result = $this->modx->removeCollection('modSession', array("`access` < {$maxtime}"));
-    return $result;
+public function gc($max)
+{
+    $maxtime = time() - $this->gcMaxLifetime;
+
+    return $this->modx->removeCollection(modSession::class, ["{$this->modx->escape('access')} < {$maxtime}"]);
 }
 ```
 
 **Внимание**
-Осторожно! Если вы не указали свои критерии правильно, вы можете уничтожить всю таблицу базы данных!
+Осторожно! Если вы не указали критерии правильно, можно удалить всю таблицу базы данных!
 
 ### Оба параметра обязательны
 
-Обратите внимание, что оба параметра (тип объекта и массив селекторов) являются обязательными. Если вы хотите удалить все в таблице, передайте `array()` в качестве второго параметра, и все совпадения будут удалены.
-
-Например, чтобы удалить все объекты типа `objectName` из базы данных, выполните следующие действия.
+Оба параметра обязательны: тип объекта и массив селекторов. Чтобы удалить всё из таблицы, передайте `array()` вторым параметром — совпадут и будут удалены все записи.
 
 ```php
 $modx->removeCollection('objectName', array());
 ```
 
-### Не удаляет композиты
+### Не удаляет составные объекты
 
-Когда используешь `removeCollection()` - составные связанные объекты не удаляются автоматически, в отличие от функции `remove()`.
+`removeCollection()`, в отличие от `remove()`, не удаляет составные связанные объекты автоматически.
