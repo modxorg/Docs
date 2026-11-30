@@ -9,13 +9,14 @@ Every domain here has its own virtual host and its own directory on the same mac
 
 ## Creating the Context
 
-Create the context in the manager: **Admin** → **Contexts** → **Create**. The **Context Key** is `dev`. The keys `mgr`, `web` and `root` are reserved. A key starts with a letter. After that it may contain letters, digits, a hyphen, a dot and a slash. An underscore is rejected.
+Create the context in the manager: **Admin** → **Contexts** → **Create**, with the **Context Key** `dev`. The rules for keys are in [Creating a Context](building-sites/contexts#creating-a-context).
 
 Then create the domain's resources in the context's branch. The tree looks like this:
 
 ![](subctx1.png)
 
 ## Context Settings
+
 
 Four settings on the context's **Context Settings** tab decide how the domain's URLs are built:
 
@@ -26,7 +27,12 @@ Four settings on the context's **Context Settings** tab decide how the domain's 
 | `site_start` | the ID of the resource that opens the domain |
 | `site_url` | `http://dev.example.com/` — scheme, host and path, with a trailing slash |
 
-You can override any other setting here too. `cultureKey` sets the domain's language. `session_handler_class` sets the session handler for this gateway. The value is the class name you enter. Changing a setting clears the context's cache. You do not need to clear the cache by hand.
+You can override any other setting here too — see [Context Settings](building-sites/contexts#context-settings).
+
+- `cultureKey` sets the domain's language.
+- `session_handler_class` sets the session handler for this gateway; enter the class name.
+
+Changing a setting clears the context's cache. You do not need to clear the cache by hand.
 
 ## The Gateway Directory
 
