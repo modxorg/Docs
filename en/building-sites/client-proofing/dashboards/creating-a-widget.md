@@ -1,67 +1,69 @@
 ---
 title: "Creating a Dashboard Widget"
-_old_id: "69"
-_old_uri: "2.x/administering-your-site/dashboards/creating-a-dashboard-widget"
+description: "Create a Dashboard Widget in MODX: the fields of a widget, the sizes it takes, and how to put it on a Dashboard."
 ---
-
-This article describes how to create a custom Dashboard Widget, including a short description of the different Dashboard Widget types and how they work.
 
 ## Creating a Basic Widget
 
-Go to the Dashboards page (Dashboard -> Dashboards in the top menu), and click on the "Widgets" tab. Then, click on "Create New Widget", and this will load the Widget creation screen. You'll see a few new fields:
+On the Dashboards page (**Admin → Dashboards**), open the **Widgets** tab and click **Create**. The creation screen has these fields:
 
-- **Name** - The name of your new widget. Let's call ours "Hello World".
-- **Description** - A short description of your widget, used internally.
-- **Widget Type** - The type of Widget. We'll get into this more later, but for now, just select "HTML".
-- **Size** - Widgets come in 3 sizes - half, full, and double. A half-sized widget takes up half of one row. A full takes up one whole row. A double takes up 2 rows.
-- **Namespace** - The Namespace to associate the widget with. Useful for Extras developers; but for us, let's keep it at "core".
-- **Lexicon** - Adds an ability to load a lexicon with this widget. Let's go ahead and leave ours at "core:dashboards", the default setting.
+| Field | What it holds |
+| --- | --- |
+| **Name** | The name of the widget. It must be unique. |
+| **Description** | A short description of the widget, used internally. |
+| **Widget Type** | Select **HTML** for a first widget. |
+| **Size** | One of seven sizes: Quarter, One Third, Half, Two Third, Three Quarters, Full Size and Double Size. |
+| **Permission** | The manager permission a user needs for the widget to appear. Empty means the widget is shown to everyone. |
+| **Namespace** | The Namespace to associate the widget with. Leave it at "core" unless you build an Extra. |
+| **Lexicon** | The lexicon to load with the widget. The default is "core:dashboards". |
+| **Properties** | Arbitrary properties of the widget, stored as JSON. A file widget reads them from `$scriptProperties['properties']`. A snippet widget does not receive them; use the snippet's own parameters. |
 
-You'll note that as you type the name of the widget, text appears below it following what you type. This is the automatic translation tool for Widget names; if you were to type a Lexicon Entry key, it would translate it (try typing "widget\_create" for kicks to see what it does).
+As you type the name, its translation from the widget's lexicon appears below the field — for example, `w_configcheck`.
 
-Now, in your dashboard widget content, go ahead and put this:
+Put this in the widget's content:
 
 ``` php
 <p>Hello, world!</p>
 ```
 
-Our widget should look like this:
-
 ![](dashboard-create1.png)
 
-Go ahead and save the Widget.
+Save the widget.
 
 ### Assigning the Widget to the Default Dashboard
 
-Now that we've got our widget, let's assign it to the Default Dashboard, by going back to the main Dashboards page, clicking on the "Dashboards" tab, and finding the default Dashboard. Right-click on it, and click "Update Dashboard". This will load the Default Dashboard editing page.
+Back on the Dashboards page, open the **Dashboards** tab, right-click **Default** and choose **Edit**.
 
-From here, click the "Place Widget" button above the Widgets grid on this page. Select our "Hello World" widget from the dropdown, and click save. Now our Widget is on the Dashboard! Let's go ahead and place it in position #2 by dragging it between the "Configuration Check" widget and the "MODX News Feed" widget:
+Click **Place Widget** above the widgets grid and select **Hello World** from the dropdown. To put it in position #2, drag it between **Configuration Check** and **MODX News Feed**:
 
 ![](dashboard-create2.png)
 
-Save your Dashboard.
+Save the Dashboard.
 
-> **Note:** Adding a widget through the Dashboards manager page (as described above) places it on the dashboard **template**. If the dashboard is [customizable](building-sites/client-proofing/dashboards "Dashboards"), the widget will automatically appear for all existing users of that dashboard, as well as any new users.
+> [!NOTE]
+> Adding a widget through the Dashboards manager page places it on the dashboard **template**. If the dashboard is [customizable](building-sites/client-proofing/dashboards "Dashboards"), the widget appears for all existing users of that dashboard and for new users.
 >
-> Adding a widget directly on the dashboard page (via the dashboard view itself) only adds it for the currently logged-in user. Other users will not see it unless it is also added to the template.
+> Adding a widget on the dashboard itself affects only the current user. Other users will not see it unless it is added to the template.
 >
-> On large sites with many users, adding a widget to the template will create a placement record for each user who already has a personal copy of that dashboard. Keep this in mind if performance is a concern.
+> A widget added to the template arrives at its default size and may appear first. Drag it into place.
+>
+> On large sites with many users, adding a widget to the template creates a placement record for every user with a personal copy of that dashboard, which can affect performance.
 
 ### Viewing the Widget
 
-Now, if you click the "Dashboard" top menu item on the page, you can see your new dashboard widget in place!
+Click the MODX logo in the top left to see the widget on your Dashboard.
 
 ![](dashboard-create3.png)
 
-## Other Widget Types
+## Removing a Widget
 
-Obviously, there are more widget types to create. See the [Dashboard Widget Types](building-sites/client-proofing/dashboards/widget-types "Dashboard Widget Types") section for more information on creating different types of widgets.
+Remove a widget on the **Widgets** tab; this removes it from every Dashboard it was placed on. Widgets that ship with MODX cannot be removed.
 
 ## See Also
 
-1. [Managing Your Dashboard](building-sites/client-proofing/dashboards/managing)
-2. [Assigning a Dashboard to a User Group](building-sites/client-proofing/dashboards/usergroups)
-3. [Creating a Dashboard Widget](building-sites/client-proofing/dashboards/creating-a-widget)
+1. [Dashboards](building-sites/client-proofing/dashboards)
+2. [Managing Your Dashboard](building-sites/client-proofing/dashboards/managing)
+3. [Assigning a Dashboard to a User Group](building-sites/client-proofing/dashboards/usergroups)
 4. [Dashboard Widget Types](building-sites/client-proofing/dashboards/widget-types)
     1. [Dashboard Widget Type - File](building-sites/client-proofing/dashboards/widget-types/file)
     2. [Dashboard Widget Type - HTML](building-sites/client-proofing/dashboards/widget-types/html)

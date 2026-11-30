@@ -1,42 +1,51 @@
 ---
 title: "Customizing Tabs"
+description: "The regions of the form of a resource in MODX that Form Customization can hide or rename, and how to add a region of your own."
 _old_id: "82"
 _old_uri: "2.x/administering-your-site/customizing-the-manager/form-customization-sets/customizing-tabs-via-form-customization"
 ---
 
- When you use Form Customization to customize the forms in the MODX manager, you can either allow/disallow access to specific fields, or you can allow/disallow access to entire tabs or _parts_ of tabs.
+Form Customization hides or renames tabs of the Resource form and parts of them.
 
- **When a Tab is not a Tab**
- When setting up Form Customization rules under **Security --> Form Customization**, then editing a behavior set, there is a list of "Tabs", but the list doesn't correspond directly to the familiar "Document", "Settings", "Template Variables", and "Resource Groups". Rather, the tab ids listed here refer to entire tabs or _parts_ of tabs.
+**When a Tab is not a Tab**
+The **Regions** list in a Set (**Admin → Form Customization**) doesn't match the familiar "Document", "Settings", "Template Variables", and "Resource Groups" tabs one to one. Region ids refer to whole tabs or _parts_ of tabs.
 
 ## Tab Regions
 
- These are the various tab regions whose visibility can be toggled.
+| ID | Default Tab Title | Description |
+| --- | --- | --- |
+| modx-resource-settings | Document | A primary tab |
+| modx-resource-main-left | | |
+| modx-resource-content-above | | |
+| modx-resource-content-below | | |
+| modx-resource-main-right | | |
+| modx-resource-main-right-top | | |
+| modx-resource-main-right-middle | | |
+| modx-resource-main-right-bottom | | |
+| modx-page-settings | Settings | A primary tab |
+| modx-page-settings-left | | |
+| modx-page-settings-right | | |
+| modx-page-settings-box-left | | |
+| modx-page-settings-box-right | | |
+| modx-panel-resource-tv | Template Variables | A primary tab |
+| modx-resource-access-permissions | Resource Groups | A primary tab |
 
-| ID                                 | Default Tab Title  | Description   |
-| ---------------------------------- | ------------------ | ------------- |
-| modx-resource-settings             | Document           | A primary tab |
-| modx-resource-main-left            |                    |               |
-| modx-resource-main-right           |                    |               |
-| modx-page-settings                 | Settings           | A primary tab |
-| modx-page-settings-left            |                    |               |
-| modx-page-settings-right           |                    |               |
-| modx-page-settings-right-box-left  |                    |               |
-| modx-page-settings-right-box-right |                    |               |
-| modx-panel-resource-tv             | Template Variables | A primary tab |
-| modx-resource-access-permissions   | Resource Groups    | A primary tab |
+A Set bound to **Create Resource** offers two fewer Regions: `modx-resource-content-above` and `modx-resource-content-below`.
 
 ## Adding New Tabs
 
- Adding a new tab is quite simple. Edit your Set, and open the Regions tab. Click the Create New Tab button, give it an ID like "my-new-tab" and a description.
+To add a tab, open the **Regions** tab of the Set and press **Create**. Give the Region an ID such as `my-new-tab` and a **Title**.
 
 ![](fc_new_tab.jpg)
 
-Any time you need to refer to the tab region, for example if moving Template Variables into the new tab, use the ID you gave it.
+Use that ID when referring to the Region — for example, when moving Template Variables into the new tab.
+
+The id must be unique within the Set. Delete a Region you created with **Delete** in its context menu; the form's own Regions cannot be deleted.
 
 ## See Also
 
-1. [Form Customization Profiles](building-sites/client-proofing/form-customization/profiles)
-2. [Form Customization Sets](building-sites/client-proofing/form-customization/sets)
-   1. [Customizing Tabs via Form Customization](building-sites/client-proofing/form-customization/tabs)
-3. [Manager Templates and Themes](building-sites/client-proofing/custom-manager-themes)
+1. [Customizing the Manager](building-sites/client-proofing/form-customization)
+2. [Form Customization Profiles](building-sites/client-proofing/form-customization/profiles)
+3. [Form Customization Sets](building-sites/client-proofing/form-customization/sets)
+   1. [Form Customization Rules](building-sites/client-proofing/form-customization/rules)
+4. [Custom Manager Themes](building-sites/client-proofing/custom-manager-themes)

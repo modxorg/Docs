@@ -1,33 +1,44 @@
 ---
 title: "Managing Your Dashboard"
-_old_id: "196"
-_old_uri: "2.x/administering-your-site/dashboards/managing-your-dashboard"
+description: "Edit a Dashboard in MODX: assign and arrange the widgets, create a Dashboard of your own, and keep the template of a customizable Dashboard in order."
 ---
 
-This article describes how to edit a Dashboard, including on how to assign and arrange Widgets for that Dashboard.
+## Editing a Dashboard
 
-## Editing Your Dashboard
+On the Dashboards page (**Admin → Dashboards**), the first tab lists the Dashboards — usually only **Default**. Right-click a row and choose **Edit**.
 
-Go to the main Dashboards page, which can be found in the top menu via "Dashboard" -> "Dashboards". Once loaded, you'll notice a grid in the first tab that holds (most likely) one dashboard, the "Default" dashboard. Right-click the row, and click "Update Dashboard". This will load the editing page for the Dashboard.
-
-You will see a name and description field, and below, a grid of Widgets assigned to the dashboard. You can drag the widgets around to rearrange them, add widgets by clicking the "Place Widget" button, or remove widgets by right-clicking on a widget:
+Below the name and description fields is the widget grid. Drag widgets to reorder them, add them with **Place Widget**, or remove them with a right-click:
 
 ![](dashboard-edit.png)
 
+You cannot rename **Default** in the form, but you can edit its description. It is the Dashboard a user gets when no group assigns another one.
+
+## Creating and Removing a Dashboard
+
+Use **Create** to make a Dashboard of your own. A Dashboard's context menu also has **Duplicate** and **Delete** next to **Edit**. **Duplicate** copies the widgets and their placement; you can change the copy.
+
+**Default** cannot be deleted.
+
+Filter the grid by User Group to find the Dashboard a group uses.
+
 ## Template vs Personal Changes
 
-Changes made on this page update the dashboard **template**. For [customizable dashboards](building-sites/client-proofing/dashboards "Dashboards"), template changes are propagated to all users who have a personal copy of that dashboard:
+Changes on this page update the Dashboard **template**. On [customizable Dashboards](building-sites/client-proofing/dashboards "Dashboards"), they reach every user with a personal copy:
 
-- When you **add a widget** here, it will appear on the dashboard for all existing users of that dashboard.
-- When you **remove a widget** here, it will be removed from all users' personal dashboards.
+- **Adding a widget** here shows it to all existing users of that Dashboard.
+- **Removing a widget** here removes it from all personal Dashboards.
 
-This is different from changes made directly on the dashboard page itself (for example, using the close button on a widget or adding a widget from the dashboard view). Those changes only affect the currently logged-in user.
+On the dashboard page itself, a widget's close button or adding a widget affects only the current user.
 
-If you want to enforce a widget change across all users, make it from this management page. If you only want to adjust your own dashboard, make the change directly on the dashboard page instead.
+A widget added to the template arrives at its default size and may appear first. Users drag it into place.
+
+## Permissions
+
+Every action on this page requires the permission `dashboards`.
 
 ## See Also
 
-1. [Managing Your Dashboard](building-sites/client-proofing/dashboards/managing)
+1. [Dashboards](building-sites/client-proofing/dashboards)
 2. [Assigning a Dashboard to a User Group](building-sites/client-proofing/dashboards/usergroups)
 3. [Creating a Dashboard Widget](building-sites/client-proofing/dashboards/creating-a-widget)
 4. [Dashboard Widget Types](building-sites/client-proofing/dashboards/widget-types)
