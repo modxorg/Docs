@@ -12,13 +12,13 @@ Have the user try the Forgot Password link on the login form. If the account is 
 **The shipped hasher cannot be calculated in the database**
 MODX 3 stores the password with `MODX\Revolution\Hashing\modNative`. A database statement cannot produce that hash.
 
-Set the user's `hash_class` to `MODX\Revolution\Hashing\modMD5` and write the password as an MD5 hash. The database has an `MD5()` function for that. Run this statement. The table name carries your installation's prefix:
+Set the user's `hash_class` to `MODX\Revolution\Hashing\modMD5` and store the password as an MD5 hash using the database's `MD5()` function. Run this statement; the table name carries your installation's prefix:
 
 ``` sql
 UPDATE modx_users SET hash_class = 'MODX\\Revolution\\Hashing\\modMD5', password = MD5('the-new-password') WHERE username = 'theusername';
 ```
 
-The user can then log in with it. The next password change keeps hashing with `MODX\Revolution\Hashing\modMD5`. To return to the shipped hasher, set `hash_class` to `MODX\Revolution\Hashing\modNative` and then save a new password in the manager. The name of the class has to be given with its namespace. The older name without it works only through a deprecated alias that prints a warning.
+The user can then log in. The next password change still hashes with `MODX\Revolution\Hashing\modMD5`. To return to the shipped hasher, set `hash_class` to `MODX\Revolution\Hashing\modNative` and save a new password in the manager. Give the full class name with its namespace: the short name does not resolve to this class.
 
 ## Resetting a Password via the API
 
@@ -48,7 +48,7 @@ if (!$user->save()) {
 echo 'SUCCESS: password updated.';
 ```
 
-Put the script anywhere on the server, and update the path to the main **index.php**. Run it in a browser or from the command line.
+Put the script anywhere on the server and update the path to the main **index.php**. Run it in a browser or from the command line.
 
 > [!WARNING]
 > Be extremely careful with a script like this. If possible, do not put it inside your document root. Put it outside the document root and run it from the command line.

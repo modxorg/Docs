@@ -7,20 +7,19 @@ _old_uri: "2.x/administering-your-site/security"
 
 ## The Security Model
 
-Security in MODX is list-based. The rights are granted to User Groups and are tied to an object with a minimum role.
+Security in MODX is list-based: rights are granted to User Groups and tied to an object with a minimum role. A user can belong to any number of User Groups. Each group gets its attributes from Access Control Lists (ACLs), which hold the Permissions that open up areas and actions of MODX.
 
-Every user can be a member of any number of User Groups. Each User Group gets its attributes from Access Control Lists (ACLs), which contain a list of Permissions. The permissions open up the different areas and actions of MODX.
+An ACL usually has:
 
-An ACL usually has the following:
 
 - **Principal** - The object that is getting the access permissions. In MODX, by default, a User Group.
 - **Target** - The object they apply to, for example a Context or Resource Group.
 - **Access Policy** - The list of Permissions that is gained by this ACL.
 - **Authority** - The minimum Authority level required to use this ACL (see [Roles](building-sites/client-proofing/security/roles "Roles")).
 
-A user passes the check of an ACL when the authority of their role in the group is **not greater** than the authority of that ACL. The policies are given to the group; the role is only the number that is compared with it.
+A user passes an ACL check when their role's authority in the group is **not greater** than the ACL's authority. Policies go to the group; the role is only the number compared with it.
 
-Access is **allow/deny** in MODX, meaning that access is "open" by default. Once an ACL is applied to an object, such as a Context or Resource Group, only the objects with appropriate Permissions can reach it.
+Access is **allow/deny** in MODX, meaning that access is "open" by default. Once an ACL is applied to an object, such as a Context or Resource Group, only Users in a group with the right Permissions can reach it.
 
 ### The Permissions of the Page
 
@@ -35,7 +34,7 @@ MODX 3 creates the following when it is installed:
 | The anonymous user | The policy **Load Only** on the context `web`, with the authority 9999. |
 | The group `Administrator` | The policy **Administrator** on the contexts `web` and `mgr`, with the authority 0 — the role Super User. |
 
-The anonymous user is not a group: it is an ACL with the principal `0`. There is no group "Anonymous" in the database, and the tree of the groups shows a pseudo entry "(Anonymous)".
+The anonymous user is not a group: it is an ACL with the principal `0`. There is no group "Anonymous" in the database, and the tree of the groups shows a pseudo entry `(anonymous)`.
 
 The role **Member** has the authority 9999, so it does not pass the check of an ACL with the authority 0. A user with the role **Super User** does.
 
@@ -60,7 +59,7 @@ This will restrict the 'test' Context to users who are a Member (or [Role](build
 
 ## Events
 
-The behaviour of the authentication and of the accounts can be changed with a plugin. The events of the section:
+If you write plugins, you can react to these moments; see [System Events](extending-modx/plugins/system-events). The events of this section:
 
 | Event | When it fires |
 | --- | --- |
@@ -80,7 +79,7 @@ The behaviour of the authentication and of the accounts can be changed with a pl
 | OnUserGroupBeforeSave, OnUserGroupSave | Before and after a group is saved. |
 | OnUserGroupBeforeRemove, OnUserGroupRemove | Before and after a group is removed. |
 | OnResourceGroupBeforeSave, OnResourceGroupSave | Before and after a resource group is saved. |
-| OnBeforeResourceGroupRemove, OnResourceGroupRemove | Before and after a resource group is removed. |
+| OnResourceGroupRemove | After a resource group is removed. |
 | OnResourceAddToResourceGroup, OnResourceRemoveFromResourceGroup | When a resource is added to or removed from a resource group. |
 
 ## See Also
