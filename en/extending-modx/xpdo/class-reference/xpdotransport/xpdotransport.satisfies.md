@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.satisfies"
 
 ## xPDOTransport::satisfies
 
-Checks whether a version satisfies a version constraint, using semantic-versioning style operators such as `>=`, `<`, `~` and `*`.
+Checks whether a version satisfies a version constraint, using semantic-versioning style operators such as `>=`, `<`, `~` and `*`. Multiple constraints are separated by a comma: `1.*` is equivalent to `>=1,<2`.
 
 ## Syntax
 

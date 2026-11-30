@@ -6,11 +6,11 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::copyTree
 
-Рекурсивно копирует дерево каталогов из исходного каталога в целевой каталог. Принимает следующие параметры:
+Рекурсивно копирует дерево каталогов в целевой каталог. Параметры:
 
--   `new_folder_permissions` - разрешения для установки любых новых каталогов, которые были созданы в цели. (Также может быть 4-м параметром copyFile.) По умолчанию `0775`.
--   `new_file_permissions` - разрешения для установки нового файла, если`copy_preserve_permissions` ложно. По умолчанию `0664`.
--   `copy_exclude_items` - Массив имен файлов, которые нужно пропустить.
+-   `new_folder_permissions` - разрешения для новых каталогов в цели. По умолчанию значение зависит от umask (`0755` при umask `022`).
+-   `new_file_permissions` - разрешения для новых файлов, если `copy_preserve_permissions` равно `false`. По умолчанию значение зависит от umask (`0644` при umask `022`). Также передаётся четвёртым аргументом `copyTree()` — в `copyFile()` четвёртый аргумент задаёт `new_folder_permissions`.
+-   `copy_exclude_items` - массив имён файлов, которые нужно пропустить.
 -   `copy_exclude_patterns` - массив или строка шаблонов, которые нужно исключить.
 
 ## Синтаксис
@@ -20,8 +20,6 @@ array|boolean copyTree (string $source, string $target, [array $options = array(
 ```
 
 ## Пример
-
-Копирование директории:
 
 ```php
 $xpdo->cacheManager->copyTree('/my/old/dir/','/my/new/dir/');

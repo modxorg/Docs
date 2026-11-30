@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.remove
 
 ## xPDOManager::removeSourceContainer()
 
-Удаляет физический контейнер данных, если он существует.
+Удаляет физический контейнер данных, если он существует. Аргумент `$dsnArray` — массив параметров соединения, полученный из строки DSN через `xPDO::parseDSN()`.
 
 ## Синтаксис
 
 ```php
-int removeSourceContainer (string $dsn, string $username, string $password)
+boolean removeSourceContainer ($dsnArray = null, $username = null, $password = null)
 ```
 
 ## Примеры
@@ -22,5 +22,5 @@ int removeSourceContainer (string $dsn, string $username, string $password)
 $newDatabaseName = 'MyDatabase';
 $dsn = 'mysql:host=localhost;dbname='.$newDatabaseName.';charset=utf8';
 $manager = $xpdo->getManager();
-$manager->removeSourceContainer($dsn,'myusername','mypassword');
+$manager->removeSourceContainer(xPDO::parseDSN($dsn),'myusername','mypassword');
 ```

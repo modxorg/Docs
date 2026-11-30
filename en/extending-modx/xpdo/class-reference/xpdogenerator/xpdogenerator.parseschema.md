@@ -15,6 +15,13 @@ Parses an XPDO XML schema and generates classes and map files from it.
 boolean parseSchema (string $schemaFile, [string $outputDir = ''], [array $options = array()])
 ```
 
+`$options` keys:
+
+-   `compile` _(boolean)_ — compile the generated classes after output.
+-   `update` _(integer)_ — which existing class files to update; **defaults to `2` here** (all), while `outputClasses()` defaults to `1` (platform classes only).
+-   `regenerate` _(integer)_ — which class files to regenerate (`1` = platform classes, `2` = all).
+-   `namespacePrefix` _(string)_ — prefix stripped from generated PSR-4 paths.
+
 ## Example
 
 Generate the map and class files for an XML schema:

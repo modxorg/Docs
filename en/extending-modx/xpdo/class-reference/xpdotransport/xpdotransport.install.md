@@ -7,9 +7,9 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.install"
 
 ## xPDOTransport::install
 
-Install vehicles in the package into the sponsor xPDO instance.
+Installs vehicles from the package into the sponsor xPDO instance.
 
-Returns true if successful.
+Returns `true` if at least one vehicle was installed. A vehicle that fails does not stop the process unless `ABORT_INSTALL_ON_VEHICLE_FAIL` (`abort_install_on_vehicle_fail`) is set. `writePreserved()` runs before the method returns. Options include `PACKAGE_ACTION`, which defaults to `ACTION_INSTALL`; see [Creating a Build Script](extending-modx/transport-packages/build-script "Creating a Build Script").
 
 ## Syntax
 

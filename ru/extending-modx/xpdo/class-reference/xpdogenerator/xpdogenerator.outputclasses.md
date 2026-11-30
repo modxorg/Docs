@@ -5,12 +5,15 @@ translation: "extending-modx/xpdo/class-reference/xpdogenerator/xpdogenerator.ou
 
 ## xPDOGenerator::outputClasses
 
-Записывает сгенерированные PSR-4 PHP-файлы классов для разобранной схемы в указанный каталог. `$update` управляет тем, какие файлы перезаписываются (0 — никакие, 1 — только классы платформы, 2 — все), а `$regenerate` принудительно пересобирает их.
+Записывает сгенерированные PSR-4 PHP-файлы классов для разобранной схемы в указанный каталог. Ничего не возвращает.
+
+- `$update` — существующие файлы, которые нужно перезаписать: `0` никакие, `1` только классы платформы, `2` все.
+- `$regenerate` — файлы, которые нужно пересобрать: `1` только классы платформы, `2` все, включая доменные классы.
 
 ## Синтаксис
 
 ```php
-boolean outputClasses (string $path, [integer $update = 1], [integer $regenerate = 0], [string $namespacePrefix = ''])
+void outputClasses (string $path, [integer $update = 1], [integer $regenerate = 0], [string $namespacePrefix = ''])
 ```
 
 ## Пример

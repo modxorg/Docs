@@ -11,8 +11,15 @@ translation: "extending-modx/xpdo/class-reference/xpdogenerator/xpdogenerator.pa
 ## Синтаксис
 
 ```php
-boolean parseSchema (string $schemaFile, [string $outputDir = ''], [boolean $compile = false])
+boolean parseSchema (string $schemaFile, [string $outputDir = ''], [array $options = array()])
 ```
+
+Ключи `$options`:
+
+-   `compile` _(boolean)_ — компилировать сгенерированные классы после вывода.
+-   `update` _(integer)_ — какие существующие файлы классов обновлять; здесь значение по умолчанию **`2`** (все), тогда как у `outputClasses()` по умолчанию `1` (только классы платформы).
+-   `regenerate` _(integer)_ — какие файлы классов пересобирать (`1` — классы платформы, `2` — все).
+-   `namespacePrefix` _(string)_ — префикс, который убирается из сгенерированных путей PSR-4.
 
 ## Пример
 

@@ -6,12 +6,15 @@ _old_uri: "2.x/class-reference/xpdogenerator/xpdogenerator.outputclasses"
 
 ## xPDOGenerator::outputClasses
 
-Writes the generated PSR-4 PHP class files for the parsed schema into the given directory. `$update` controls which files are rewritten (0 = none, 1 = platform classes only, 2 = all), and `$regenerate` forces regeneration.
+Writes the generated PSR-4 PHP class files for the parsed schema into the given directory. Returns nothing.
+
+- `$update` — existing files to rewrite: `0` none, `1` platform classes only, `2` all.
+- `$regenerate` — files to rebuild: `1` platform classes only, `2` all, including domain classes.
 
 ## Syntax
 
 ``` php
-boolean outputClasses (string $path, [integer $update = 1], [integer $regenerate = 0], [string $namespacePrefix = ''])
+void outputClasses (string $path, [integer $update = 1], [integer $regenerate = 0], [string $namespacePrefix = ''])
 ```
 
 ## Example

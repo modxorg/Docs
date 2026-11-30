@@ -5,12 +5,12 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ch
 
 ## xPDOTransport::checkPlatformDependencies
 
-Проверяет, доступны ли версия PHP и требуемые расширения, перечисленные в зависимостях. Возвращает `true`, если требования платформы выполнены, иначе — массив с описанием того, чего не хватает.
+Проверяет требования платформы в `$dependencies` и возвращает неудовлетворённые из них. Обрабатывается только ключ `php`; все остальные ключи (включая `extensions`) возвращаются как неудовлетворённые. Пустой массив означает, что все требования выполнены.
 
 ## Синтаксис
 
 ```php
-boolean|array checkPlatformDependencies (array $dependencies)
+array checkPlatformDependencies (array $dependencies)
 ```
 
 ## Пример
@@ -18,7 +18,6 @@ boolean|array checkPlatformDependencies (array $dependencies)
 ```php
 $missing = xPDOTransport::checkPlatformDependencies(array(
     'php' => '>=8.1',
-    'extensions' => array('pdo_mysql', 'json'),
 ));
 ```
 

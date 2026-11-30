@@ -6,12 +6,12 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.checkplatformdependen
 
 ## xPDOTransport::checkPlatformDependencies
 
-Checks whether the PHP version and required extensions listed in the dependencies are available. Returns `true` when the platform requirements are met, otherwise an array describing what is missing.
+Checks the platform requirements in `$dependencies` and returns the unsatisfied ones. Only the `php` key is evaluated; every other key (including `extensions`) is returned as unsatisfied. An empty array means all requirements are met.
 
 ## Syntax
 
 ``` php
-boolean|array checkPlatformDependencies (array $dependencies)
+array checkPlatformDependencies (array $dependencies)
 ```
 
 ## Example
@@ -19,7 +19,6 @@ boolean|array checkPlatformDependencies (array $dependencies)
 ``` php
 $missing = xPDOTransport::checkPlatformDependencies(array(
     'php' => '>=8.1',
-    'extensions' => array('pdo_mysql', 'json'),
 ));
 ```
 

@@ -6,12 +6,11 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::get
 
-Получает значение от поставщика кеша по ключу.
+Получает значение от провайдера кеша по ключу. Параметры:
 
-Также позволяет передавать массив опций. Текущие доступные значения:
-
--   `cache_format` - если равно `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, просто получит содержимое массива. Это полезно, если вы `set()` кешировали с помощью `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, чтобы лучше обрабатывать данные JSON.
--   `removeIfEmpty` - если установлено значение `true`, файл кэша будет удален, если он пуст. Это действие по умолчанию.
+-   `cache_format` - `\xPDO\Cache\xPDOCacheManager::CACHE_JSON` возвращает содержимое массива: так удобнее обрабатывать данные JSON, если запись сделана с тем же форматом. `\xPDO\Cache\xPDOCacheManager::CACHE_SERIALIZE` (`2`) читает значения, сохранённые в виде сериализованной PHP-строки. В MODX перечислены три формата: PHP (`0`), JSON (`1`) и serialize (`2`).
+-   `removeIfEmpty` - удалить файл кеша, если он пуст. По умолчанию именно так.
+-   `xPDO::OPT_CACHE_MULTIPLE_OBJECT_DELETE` (`multiple_object_delete`) - используется при чтении кеша объектов для работы с несколькими ключами сразу.
 
 ## Синтаксис
 
@@ -21,13 +20,11 @@ mixed get (string $key, [array $options = array()])
 
 ## Пример
 
-Получить запись кэша 'test' в строку:
-
 ```php
 $test = $xpdo->cacheManager->get('test');
 ```
 
-Получите данные нашего JSON-кэша под названием «myjson»:
+Данные JSON:
 
 ```php
 $myJsonData = $xpdo->cacheManager->get('myjson',array('cache_format' => \xPDO\Cache\xPDOCacheManager::CACHE_JSON));

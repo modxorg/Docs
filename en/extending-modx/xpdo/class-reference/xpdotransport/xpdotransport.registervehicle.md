@@ -11,14 +11,17 @@ Registers a vehicle with the transport. A vehicle defines how an artifact is ins
 ## Syntax
 
 ``` php
-boolean registerVehicle (xPDO\Transport\xPDOTransportVehicle &$vehicle)
+void registerVehicle (xPDO\Transport\xPDOTransportVehicle &$vehicle)
 ```
 
 ## Example
 
+Vehicles are usually created by `put()`; a vehicle is not a database object:
+
 ``` php
-$vehicle = $xpdo->newObject('xPDOFileVehicle');
-$transport->registerVehicle($vehicle);
+$transport->put($artifact, array(
+    'vehicle_class' => \xPDO\Transport\xPDOFileVehicle::class,
+));
 ```
 
 ## See Also

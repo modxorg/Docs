@@ -5,15 +5,16 @@ translation: "extending-modx/xpdo/class-reference/xpdogenerator/xpdogenerator.ge
 
 ## xPDOGenerator::getDefault
 
-Возвращает значение по умолчанию, которое нужно использовать для определения поля, согласно настройкам генератора. Используется при создании файлов классов и карт.
+Возвращает готовый XML-атрибут для значения по умолчанию поля — ` default="…"` — или пустую строку, если значение равно `null`. Используется при создании файлов классов и карт.
 
 ## Синтаксис
 
 ```php
-mixed getDefault (mixed $value)
+string getDefault (mixed $value)
 ```
 
 ## Пример
+
 
 ```php
 $generator = $manager->getGenerator();

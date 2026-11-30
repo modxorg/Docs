@@ -5,7 +5,11 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::generateObject
 
-Генерирует файл кеша для объекта, по желанию включая его объектные переменные и связанные объекты. Используется кеш-провайдерами для сериализации объекта перед записью.
+Генерирует PHP-представление объекта `xPDOObject` — строку с вызовами `newObject()` и `fromArray()`.
+
+- В xPDO 3.2.0 метод вызывает сборочный скрипт транспорта (`_build/transport.data.php`), а не кеш-провайдеры для сериализации.
+- Аргумент `$format` игнорируется.
+- `$generateRelated` не реализован: его цикл — пустая заглушка с TODO.
 
 ## Синтаксис
 

@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.nextsignificantreleas
 
 ## xPDOTransport::nextSignificantRelease
 
-Given a version, returns the next significant release — for example, the next minor or major version depending on the operator. Used when computing upgrade paths between transport versions.
+Given a version, returns the next significant release: the last component is dropped and the preceding one is incremented. `satisfies()` uses it internally for `~` and `.*` constraints.
 
 ## Syntax
 
@@ -17,7 +17,7 @@ string nextSignificantRelease (string $version)
 ## Example
 
 ``` php
-$next = xPDOTransport::nextSignificantRelease('1.2.3');
+$next = xPDOTransport::nextSignificantRelease('1.2.3'); // '1.3'
 ```
 
 ## See Also

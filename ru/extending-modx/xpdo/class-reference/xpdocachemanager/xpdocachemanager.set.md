@@ -6,11 +6,9 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::set
 
-Устанавливает пару ключ-значение в поставщике кэша.
+Устанавливает пару ключ-значение в провайдере кеша. Параметры:
 
-Также позволяет передавать массив опций. Текущие доступные значения:
-
--   `format` - если равно `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, будет указывать строку как единственные данные в файле (а не как возвращение строки). Это полезно, если вы хотите более правильный синтаксический анализ данных JSON.
+-   `cache_format` - `\xPDO\Cache\xPDOCacheManager::CACHE_JSON` записывает строку как единственные данные в файле (а не как возвращаемую строку), что позволяет корректнее разбирать данные JSON. `\xPDO\Cache\xPDOCacheManager::CACHE_SERIALIZE` (`2`) сохраняет значение в виде сериализованной PHP-строки. В MODX перечислены три формата: PHP (`0`), JSON (`1`) и serialize (`2`).
 
 ## Синтаксис
 
@@ -20,7 +18,7 @@ boolean set (string $key, mixed &$var, [integer $lifetime = 0], [array $options 
 
 ## Пример
 
-Задайте для файла кэша указанную строку, срок действия которой истекает через 2 часа.
+Кэшируем строку на два часа:
 
 ```php
 $str = 'This will be cached.';

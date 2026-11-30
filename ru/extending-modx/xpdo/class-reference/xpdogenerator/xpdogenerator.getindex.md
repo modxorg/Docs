@@ -5,15 +5,16 @@ translation: "extending-modx/xpdo/class-reference/xpdogenerator/xpdogenerator.ge
 
 ## xPDOGenerator::getIndex
 
-Возвращает определение индекса для разобранной схемы, которое генератор использует при обратном проектировании или выводе метаданных индексов.
+Возвращает определение индекса в виде строки XML-атрибута. В генераторе MySQL `PRI` превращается в `pk`, `UNI` — в `unique`, `MUL` — в `index`; для неизвестного значения возвращается пустая строка.
 
 ## Синтаксис
 
 ```php
-array|null getIndex (mixed $index)
+string getIndex (mixed $index)
 ```
 
 ## Пример
+
 
 ```php
 $generator = $manager->getGenerator();

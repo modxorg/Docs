@@ -7,7 +7,14 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.getcacheprovide
 
 ## xPDOCacheManager::getCacheProvider
 
-Get an instance of a provider which implements the `xPDOCache` interface. Defaults to xPDOFileCache.
+Returns a provider that implements `xPDOCache`. Defaults to `xPDOFileCache`.
+
+Handler selection:
+
+1. The `<key>_cache_handler` option.
+2. The common `cache_handler` option.
+
+If the configured provider fails to initialize, xPDO replaces it with `xPDOFileCache`.
 
 ## Syntax
 

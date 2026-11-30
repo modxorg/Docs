@@ -6,15 +6,16 @@ _old_uri: "2.x/class-reference/xpdogenerator/xpdogenerator.getdefault"
 
 ## xPDOGenerator::getDefault
 
-Returns the default value to use for a field definition, as configured in the generator. Used when emitting class and map files.
+Returns a ready XML attribute for a field's default value — ` default="…"` — or an empty string when the value is `null`. Used when emitting class and map files.
 
 ## Syntax
 
 ``` php
-mixed getDefault (mixed $value)
+string getDefault (mixed $value)
 ```
 
 ## Example
+
 
 ``` php
 $generator = $manager->getGenerator();

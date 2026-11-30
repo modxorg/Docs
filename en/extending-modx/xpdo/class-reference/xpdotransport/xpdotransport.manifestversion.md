@@ -6,15 +6,21 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.manifestversion"
 
 ## xPDOTransport::manifestVersion
 
-Reads the version recorded in a transport manifest array. Returns the version string, or `null` if the manifest does not contain one.
+Returns the structure version of a transport manifest array:
+
+- the version key, when present;
+- `0.2` — an array with vehicles but no version key;
+- `0.1` — other arrays;
+- `false` — the argument is not an array.
 
 ## Syntax
 
 ``` php
-string|null manifestVersion (array $manifest)
+string|false manifestVersion (array $manifest)
 ```
 
 ## Example
+
 
 ``` php
 $version = xPDOTransport::manifestVersion($manifest);

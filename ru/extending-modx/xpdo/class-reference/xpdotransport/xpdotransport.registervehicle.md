@@ -5,19 +5,22 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.re
 
 ## xPDOTransport::registerVehicle
 
-Регистрирует vehicle в транспорте. Vehicle определяет, как артефакт устанавливается или удаляется — например, копирование файла, запуск PHP-скрипта или сохранение уже существующего файла.
+Регистрирует контейнер в транспорте. Контейнер определяет, как устанавливается или удаляется артефакт: копирование файла, запуск PHP-скрипта или сохранение существующего файла.
 
 ## Синтаксис
 
 ``` php
-boolean registerVehicle (xPDO\Transport\xPDOTransportVehicle &$vehicle)
+void registerVehicle (xPDO\Transport\xPDOTransportVehicle &$vehicle)
 ```
 
 ## Пример
 
+Обычно контейнер создаётся методом `put()`; он не является объектом базы данных:
+
 ``` php
-$vehicle = $xpdo->newObject('xPDOFileVehicle');
-$transport->registerVehicle($vehicle);
+$transport->put($artifact, array(
+    'vehicle_class' => \xPDO\Transport\xPDOFileVehicle::class,
+));
 ```
 
 ## Смотрите также

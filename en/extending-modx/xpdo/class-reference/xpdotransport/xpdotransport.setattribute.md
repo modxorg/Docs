@@ -6,18 +6,18 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.setattribute"
 
 ## xPDOTransport::setAttribute
 
-Sets an attribute of the transport, such as its signature or version.
+Sets an arbitrary manifest attribute, such as `readme`, `license` or `requires`.
 
 ## Syntax
 
 ``` php
-boolean setAttribute (string $key, mixed $value)
+void setAttribute (string $key, mixed $value)
 ```
 
 ## Example
 
 ``` php
-$transport->setAttribute('signature', 'my_package-1.0.0-pl');
+$transport->setAttribute('readme', 'Read this before installing.');
 ```
 
 ## See Also

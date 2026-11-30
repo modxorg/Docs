@@ -5,23 +5,24 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ch
 
 ## xPDOTransport::checkDependencies
 
-Проверяет, удовлетворены ли зависимости, объявленные транспортом. Возвращает `true`, когда все требуемые пакеты присутствуют, иначе — массив с описанием отсутствующих.
+Проверяет требования платформы, объявленные транспортом, и возвращает массив неудовлетворённых зависимостей. Пустой массив означает, что все требования выполнены. Зависимости от пакетов здесь не проверяются — их обрабатывает `modTransportPackage::checkDependencies()`.
 
 ## Синтаксис
 
 ``` php
-boolean|array checkDependencies ([array $options = array()])
+array checkDependencies ([array $options = array()])
 ```
 
 ## Пример
 
 ``` php
-if ($transport->checkDependencies() !== true) {
-    // missing dependencies
+if (empty($transport->checkDependencies())) {
+    // все требования выполнены
 }
 ```
 
 ## Смотрите также
 
+-   [xPDOTransport.checkPlatformDependencies](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.checkplatformdependencies "xPDOTransport.checkPlatformDependencies")
 -   [xPDOTransport.getDependencies](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.getdependencies "xPDOTransport.getDependencies")
 -   [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport")

@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.st
 
 ## xPDOTransport::store
 
-Сохраняет транспорт в указанном месте, записывая его манифест и все сохранённые файлы. Возвращает `true` при успехе и `false` при ошибке.
+В xPDO 3.2.0 это заглушка: аргумент `$location` игнорируется, ничего не записывается и всегда возвращается `false`. Чтобы действительно сохранить пакет, вызовите `writeManifest()` и `pack()`.
 
 ## Синтаксис
 
@@ -16,10 +16,13 @@ boolean store (string $location)
 ## Пример
 
 ``` php
-$transport->store(MODX_CORE_PATH . 'packages/');
+// store() ничего не сохраняет; используйте вместо него:
+$transport->writeManifest();
+$transport->pack();
 ```
 
 ## Смотрите также
 
+-   [xPDOTransport.writeManifest](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.writemanifest "xPDOTransport.writeManifest")
 -   [xPDOTransport.pack](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.pack "xPDOTransport.pack")
 -   [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport")

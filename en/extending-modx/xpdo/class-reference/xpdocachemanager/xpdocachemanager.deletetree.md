@@ -7,20 +7,20 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.deletetree"
 
 ## xPDOCacheManager::deleteTree
 
-Recursively deletes a directory tree of files.
+Recursively deletes a directory tree of files. Returns an array of the deleted paths, or `false` if `$dirname` is not a directory.
 
-The options array has the following parameters available:
+Options:
 
-- `deleteTop` - If true, will delete the top directory that is specified. Defaults to false.
-- `skipDirs` - If true, will not delete the directories; just the files. Defaults to false.
-- `extensions` - An array of file extensions to filter by - will only delete files with those extensions. Set to null or false to delete all files.
-- `delete_exclude_items` - An array of names of files to skip.
-- `delete_exclude_patterns` - An array or string of patterns to exclude by.
+- `deleteTop` - Delete the specified top directory. Defaults to `false`.
+- `skipDirs` - Delete only files, leaving directories. Defaults to `false`.
+- `extensions` - Delete only files with these extensions. Set to `null` or `false` to delete all files.
+- `delete_exclude_items` - An array of file names to skip.
+- `delete_exclude_patterns` - An array or string of patterns to exclude.
 
 ## Syntax
 
 ``` php
-boolean deleteTree (string $dirname, [array $options = array(
+array|boolean deleteTree (string $dirname, [array $options = array(
    'deleteTop' => false,
    'skipDirs' => false,
    'extensions' => array('.cache.php')
@@ -29,7 +29,8 @@ boolean deleteTree (string $dirname, [array $options = array(
 
 ## Example
 
-Delete the `/modx/assets/videos/` directory (assuming the constant `MODX_ASSETS_PATH` is set) and all the files in it:
+
+Delete `/modx/assets/videos/` and everything in it (`MODX_ASSETS_PATH` must be set):
 
 ``` php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
@@ -38,7 +39,7 @@ $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
 ));
 ```
 
-Delete only .flv files in the above directory:
+Only `.flv` files in that directory:
 
 ``` php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
@@ -47,7 +48,7 @@ $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(
 ));
 ```
 
-Delete all movies in above directory, except george.mov, buddies.flv, and any file name containing the word 'fun'.
+Everything in that directory except `george.mov`, `buddies.flv` and names containing `fun`:
 
 ``` php
 $xpdo->cacheManager->deleteTree(MODX_ASSETS_PATH.'videos/',array(

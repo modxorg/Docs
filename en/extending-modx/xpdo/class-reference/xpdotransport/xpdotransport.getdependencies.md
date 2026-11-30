@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.getdependencies"
 
 ## xPDOTransport::getDependencies
 
-Returns the list of packages and PHP versions this transport requires. Use this to check that a package can be installed before calling [install()](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.install "xPDOTransport.install").
+Returns the requirements array from the manifest's `requires` attribute, merged with the optional `$requires` argument. The code does not guarantee which keys are present in that array.
 
 ## Syntax
 
