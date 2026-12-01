@@ -4,25 +4,22 @@ sortorder: "1"
 translation: "building-sites/elements/template-variables/step-by-step"
 ---
 
-На этой странице описано, как создать переменную шаблона (TV) в MODX Revolution. TV это пользовательское поле. Подробнее о TV см. страницу [Переменные шаблона](building-sites/elements/template-variables "Template Variables").
+Эта страница определяет переменную шаблона. Что такое TV: [Переменные шаблона](building-sites/elements/template-variables "Template Variables").
 
 ## Объяснение
 
-Фраза «создать переменную шаблона» может означать два разных действия:
+«Создать переменную шаблона» может значить две вещи:
 
-- добавить текст или содержимое в одно из существующих пользовательских полей при редактировании страницы MODX (ресурса),
-- или определить само поле, чтобы оно стало доступно ресурсам MODX.
+- вписать значение в своё поле, пока вы правите ресурс;
+- определить это поле, чтобы ресурсы могли его использовать.
 
-Эта страница посвящена второму случаю. В первом вы создаёте _экземпляр_ TV. Во втором вы определяете _шаблон_ TV, который задаёт поведение каждого экземпляра.
-
-**Класс поля**
-Когда вы создаёте TV, вы определяете _класс_ пользовательского поля. Он служит чертежом для всех экземпляров этого поля.
+Здесь второе. Определение служит чертежом. Своё значение потом хранит каждый ресурс.
 
 ## Создание переменной шаблона
 
 ### 1. Войдите в менеджер MODX
 
-Вы должны войти в менеджер MODX как администратор (или с аналогичными правами).
+Войдите в менеджер как администратор или как пользователь с тем же доступом.
 
 ### 2. Добавьте переменную шаблона
 
@@ -32,21 +29,22 @@ translation: "building-sites/elements/template-variables/step-by-step"
 
 ### 3. Заполните общую информацию
 
-При определении TV нужно задать много параметров поведения поля. Вкладка **General Information** содержит базовые настройки.
+Вкладка **General Information** содержит базовые настройки TV.
 
 ![](create-tv-general1.png)
 
-- **Variable Name**: плейсхолдер в шаблонах, например **bio** = `[[*bio]]`. _Имя должно быть **уникальным**_!
-- **Caption**: основная подпись TV при редактировании ресурса
-- **Description**: дополнительная подпись
-- **Category**: вкладка, на которой TV появится в редакторе
-- **Sort Order**: порядок среди нескольких TV (1 сверху, большие числа опускаются ниже)
+- **Название**: плейсхолдер в шаблонах, например **bio** = `[[*bio]]`. Имя должно быть уникальным.
+- **Caption**: основная подпись TV при редактировании ресурса.
+- **Description**: дополнительная подпись.
+- **Category**: вкладка, на которой TV появится в редакторе.
+- **Sort Order**: порядок среди нескольких TV (1 сверху, большие числа опускаются ниже).
 
 ![](modx_template_variable_bio_1.png)
 
-На рисунке видно, как настройки соответствуют полям редактора страницы.
+Имя должно быть уникальным. На рисунке те же поля видны у ресурса.
 
-Имя должно быть уникальным!
+> [!WARNING]
+> **Название** не может совпадать с полем ресурса. MODX отклонит `id`, `type`, `pagetitle`, `longtitle`, `description`, `alias`, `alias_visible`, `link_attributes`, `published`, `pub_date`, `unpub_date`, `parent`, `isfolder`, `introtext`, `content`, `richtext`, `template`, `menuindex`, `searchable`, `cacheable`, `createdby`, `createdon`, `editedby`, `editedon`, `deleted`, `deletedby`, `deletedon`, `publishedon`, `publishedby`, `menutitle`, `content_dispo`, `hidemenu`, `class_key`, `context_key`, `content_type`, `uri`, `uri_override`, `hide_children_in_tree`, `show_in_tree` и `properties`.
 
 ### 4. Настройте параметры ввода
 
@@ -70,35 +68,29 @@ translation: "building-sites/elements/template-variables/step-by-step"
 
 ### 7. Используйте TV: создайте ресурс
 
-После определения TV и привязки к шаблону создайте ресурс MODX (например, ПКМ в дереве документов → **Create → Create Resource Here**). Выберите шаблон, использующий эту TV.
+После определения TV и привязки к шаблону создайте ресурс. В дереве ресурсов щёлкните правой кнопкой и выберите **Создать** → **Документ**. Выберите шаблон, к которому привязана эта TV.
 
 ### 8. Измените значение
 
 Когда ресурс использует шаблон с вашей TV, откройте вкладку **Template Variables** на странице редактирования и заполните поле.
 
-## Расширенное использование
-
-В РАЗРАБОТКЕ ...
-
-В первом проходе мы пропустили несколько вкладок. TV поддерживает более сложные сценарии, которые не нужны для простых задач.
-
 ## Параметры вывода
 
-Далее выберите параметры вывода. Выберите **Date**. Под полем (в зависимости от выбранного Output Render) появятся дополнительные поля:
+Выберите тип вывода, например Date. Под выбором появляются дополнительные поля. Набор полей зависит от типа вывода:
 
 ![](create-tv-outtype1.png)
 
-Они позволяют настроить Output Render точнее.
+Эти поля задают параметры выбранного типа вывода.
 
 ## Свойства
 
-Здесь можно задать свойства по умолчанию для TV. «Как использовать свойства TV?», спросите вы. Допустим, у нас textarea TV с именем `viewingSS`. В контенте:
+У TV могут быть свойства по умолчанию. Textarea TV с именем `viewingSS` может содержать:
 
 ``` php
 Viewing: [[+subsection]]
 ```
 
-Добавьте свойство списка `subsection` в таблицу, затем разрешите переопределение через наборы свойств. Создайте набор свойств `CarsSectionTVPS` (PS, Property Set). В нём установите `subsection` в «Cars». Подключите его к TV в ресурсе, шаблоне или там, где вы её используете:
+Добавьте свойство `subsection` в таблицу. Набор свойств может его перекрыть. Создайте набор `CarsSectionTVPS`, поставьте `subsection` равным `Cars` и подключите набор там, где используется TV:
 
 ``` php
 [[*viewingSS@CarsSectionTVPS]]
@@ -110,27 +102,27 @@ TV выведет:
 
 ## Доступ к шаблонам и группам ресурсов
 
-TV можно назначать [шаблонам](building-sites/elements/templates "Templates"). Тогда ресурсы с этими [шаблонами](building-sites/elements/templates "Templates") смогут редактировать TV.
+Назначьте TV [шаблону](building-sites/elements/templates "Templates"). Ресурсы с этим шаблоном смогут править TV.
 
-TV также можно ограничить определёнными группами ресурсов в таблице **Access Permissions**.
+Ограничьте TV группами ресурсов в таблице **Access Permissions**.
 
 ## Смотрите также
 
 1. [Создание переменной шаблона](building-sites/elements/template-variables/step-by-step)
 2. [Привязки](building-sites/elements/template-variables/bindings)
-   1. [CHUNK Binding](building-sites/elements/template-variables/bindings/chunk-binding)
-   2. [DIRECTORY Binding](building-sites/elements/template-variables/bindings/directory-binding)
-   3. [FILE Binding](building-sites/elements/template-variables/bindings/file-binding)
-   4. [INHERIT Binding](building-sites/elements/template-variables/bindings/inherit-binding)
-   5. [RESOURCE Binding](building-sites/elements/template-variables/bindings/resource-binding)
-   6. [SELECT Binding](building-sites/elements/template-variables/bindings/select-binding)
+   1. [CHUNK привязка](building-sites/elements/template-variables/bindings/chunk-binding)
+   2. [DIRECTORY привязка](building-sites/elements/template-variables/bindings/directory-binding)
+   3. [FILE привязка](building-sites/elements/template-variables/bindings/file-binding)
+   4. [INHERIT привязка](building-sites/elements/template-variables/bindings/inherit-binding)
+   5. [RESOURCE привязка](building-sites/elements/template-variables/bindings/resource-binding)
+   6. [SELECT привязка](building-sites/elements/template-variables/bindings/select-binding)
+   7. [SNIPPET привязка](building-sites/elements/template-variables/bindings/snippet-binding)
 3. [Типы ввода переменных шаблона](building-sites/elements/template-variables/input-types)
 4. [Типы вывода переменных шаблона](building-sites/elements/template-variables/output-types)
-   1. [Date TV Output Type](building-sites/elements/template-variables/output-types/date)
-   2. [Delimiter TV Output Type](building-sites/elements/template-variables/output-types/delimiter)
-   3. [HTML Tag TV Output Type](building-sites/elements/template-variables/output-types/html)
-   4. [Image TV Output Type](building-sites/elements/template-variables/output-types/image)
-   5. [URL TV Output Type](building-sites/elements/template-variables/output-types/url)
-5. [Добавление пользовательского типа TV - MODX 2.2](extending-modx/custom-tvs)
-6. [Multi-select для связанных страниц в шаблоне](building-sites/tutorials/multiselect-related-pages)
-7. [Доступ к значениям TV через API](extending-modx/snippets/accessing-tvs)
+   1. [Тип вывода TV - Дата](building-sites/elements/template-variables/output-types/date)
+   2. [Тип вывода TV - Разделитель](building-sites/elements/template-variables/output-types/delimiter)
+   3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
+   4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
+   5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
+5. [Multi-select для связанных страниц в шаблоне](building-sites/tutorials/multiselect-related-pages)
+6. [Доступ к значениям TV через API](extending-modx/snippets/accessing-tvs)

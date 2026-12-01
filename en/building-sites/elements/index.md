@@ -2,7 +2,7 @@
 title: "Elements"
 ---
 
-In MODX, an "Element" is considered a catch-all term for the following:
+An Element is one of:
 
 - Template
 - Template Variables
@@ -10,6 +10,6 @@ In MODX, an "Element" is considered a catch-all term for the following:
 - Snippets
 - Plugins
 
-Each of these are managed via the Elements tab in the manager sidebar.
+Manage all of them on the **Elements** tab in the manager sidebar.
 
-While not technically an element, Categories are also related.
+Categories are related, but are not Elements.
