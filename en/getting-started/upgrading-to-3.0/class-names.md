@@ -11,9 +11,9 @@ To implement namespaces, 3.0 renamed and moved many files and classes. You may s
 
 ## Model & Service Classes
 
-Most model and service classes loaded through `$modx->loadClass` (including the xPDO Query builder) or `$modx->getService` still work: `loadClass` translates the old names internally. `$modx->getIterator('modResource')` still resolves — and logs a deprecation. Prefer `$modx->getIterator(\MODX\Revolution\modResource::class)`.
+Most model and service classes loaded through `$modx->loadClass` (including the xPDO Query builder) or `$modx->getService` still work: `loadClass` translates the old names internally. `$modx->getIterator('modResource')` still resolves and logs a deprecation. Prefer `$modx->getIterator(\MODX\Revolution\modResource::class)`.
 
-`$modx->getService()` itself is **deprecated** in 3.x but was **not** removed in 3.1; the core still uses it. For new code, register and fetch objects on `$modx->services`. See [modX.getService](extending-modx/modx-class/reference/modx.getservice) and the [DI container](extending-modx/di-container).
+`$modx->getService()` itself is **deprecated** in 3.x but was **not** removed in 3.1. The core still uses it. For new code, register and fetch objects on `$modx->services`. See [modX.getService](extending-modx/modx-class/reference/modx.getservice) and the [DI container](extending-modx/di-container).
 
 ### Type checks against old names
 
@@ -35,7 +35,7 @@ This works whether or not the aliases are loaded.
 These commonly used classes are aliased to their new names. The aliases load in `modX::loadConfig` when `load_deprecated_global_class_aliases` is `true` (the default). To disable them, add the key with a value of `false` to `$config_options` in `core/config/config.inc.php`.
 
 
-**Automatic loading of these aliases will stop in a future 3.x release — the source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4".** If you still need the aliases after that, you can manually require `core/include/deprecated.php` as a stopgap, but update your code to the new classes anyway. The backwards-compatibility layer itself (including manual loading) will likely be removed in MODX 4.0.
+**Automatic loading of these aliases will stop in a future 3.x release.** The source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4". If you still need the aliases after that, manually require `core/include/deprecated.php` as a stopgap, but update your code to the new classes anyway. The backwards-compatibility layer itself, including manual loading, will likely be removed in MODX 4.0.
 
 ### xPDO
 
@@ -83,11 +83,11 @@ How Composer, PSR-4, `metadata.mysql.php`, and Extra `addPackage` calls fit toge
 
 ### Processors
 
-All processors, including the base classes (`\modProcessor`, `\modObjectProcessor`, `\modObject*Processor`, `\modProcessorResponse`, `\modProcessorResponseError`), have been renamed and moved. Old names have aliases for now; flat-file processors are gone. See the [processors page](getting-started/upgrading-to-3.0/processors).
+All processors, including the base classes (`\modProcessor`, `\modObjectProcessor`, `\modObject*Processor`, `\modProcessorResponse`, `\modProcessorResponseError`), have been renamed and moved. Old names have aliases for now. Flat-file processors are gone. See the [processors page](getting-started/upgrading-to-3.0/processors).
 
 ## Changed classes, without upgrade path
 
-Every other model and service class has no alias. This includes the everyday objects from `getObject`/`getCollection`, such as `\MODX\Revolution\modContext`, `\MODX\Revolution\modUser`, `\MODX\Revolution\modChunk`, `\MODX\Revolution\modSnippet`, `\MODX\Revolution\modPlugin` and `\MODX\Revolution\modTemplate`.
+Every other model and service class has no alias. This includes the everyday objects from `getObject`/`getCollection`: `\MODX\Revolution\modContext`, `\MODX\Revolution\modUser`, `\MODX\Revolution\modChunk`, `\MODX\Revolution\modSnippet`, `\MODX\Revolution\modPlugin`, and `\MODX\Revolution\modTemplate`.
 
 ## Removed classes
 
@@ -105,5 +105,5 @@ Flash clipboard helpers used by ExtJS for copy-to-clipboard are gone; use the br
 
 ## Signature changes
 
-- `modResponse::_construct` (and inherited `modManagerResponse`/`modConnectorResponse`) is now `public` and no longer uses the ampersand: objects are always passed by reference.
+- `modResponse::_construct` (and inherited `modManagerResponse`/`modConnectorResponse`) is now `public`. It no longer uses the ampersand: objects are always passed by reference.
 - `Processor::getInstance` and `modManagerController::getInstance` no longer pass modX by reference with the ampersand.

@@ -11,16 +11,16 @@ If you have a custom core directory, or the core sits outside the webroot, rever
 1. Move the core directory back to /core/ in the root of the installation.
 2. Edit `config.core.php`, `/manager/config.core.php`, and `/connectors/config.core.php` to use the updated core path.
 
-The `MODX_CORE_PATH` definition in `core/config/config.inc.php` is only a fallback that never runs once `config.core.php` already defines the constant, so it does not need changing — keep the two in sync if you edit it anyway.
+The `MODX_CORE_PATH` definition in `core/config/config.inc.php` is only a fallback. It never runs once `config.core.php` already defines the constant, so it does not need changing. Keep the two in sync if you edit it anyway.
 
 After those steps, run the MODX installer to verify the path was updated correctly.
 
 
 ## But what about security?
 
-From a security point of view, there is zero difference between physically moving the core out of the webroot to prevent direct access, and blocking access to it in a different way.
+From a security point of view, physically moving the core out of the webroot and blocking access to it another way are equivalent.
 
-Here's how you could block access to the core (and various other common sensitive directories or files, including any dotfiles except the .well-known directory) on Apache:
+Block access to the core on Apache, along with other sensitive directories and files, including dotfiles except `.well-known`:
 
 ```` 
 RewriteRule ^(\.(?!well-known)|_build|_gitify|_backup|core|config.core.php)  /index.php?q=doesnotexist [L,R=404]
@@ -34,9 +34,9 @@ location ~ ^/(\.(?!well-known)|_build|_gitify|_backup|core|config.core.php) {
 }
 ````
 
-These examples pass the request on to MODX with a non-existent alias, which has the benefit of ensuring it looks like the rest of your site. 
+These examples pass the request to MODX with a non-existent alias. The result matches the rest of your site.
 
-On high-traffic sites you can prevent such requests from hitting MODX by immediately returning a 404. That response then differs from a regular error, which lets an attacker conclude the requested files probably do exist.
+On high-traffic sites, return 404 immediately instead of letting the request reach MODX. That response differs from a regular error, so an attacker can infer the requested files probably exist.
 
 For nginx, that would look like this:
 

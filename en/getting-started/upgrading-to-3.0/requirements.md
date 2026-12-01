@@ -14,9 +14,8 @@ That floor was raised again later:
 
 If you are upgrading from 2.x all the way to a current 3.x release, plan for PHP 8.1+ — not only the original 3.0 requirement of 7.2.5.
 
-> Note: the installer's own PHP check still expects PHP 7.4.0 (recommended 8.0.0), while `composer.json` requires 8.1. On PHP 7.4 the Setup passes but `composer install` fails during the upgrade — run Setup on PHP 8.1+.
-
+> Note: the installer's own PHP check still expects PHP 7.4.0 (recommended 8.0.0), while `composer.json` requires 8.1. On PHP 7.4 Setup passes, but `composer install` fails during the upgrade. Run Setup on PHP 8.1+.
 
 Web server and database version requirements are covered on the main [Server Requirements](getting-started/server-requirements) page.
 
-Support for sqlsrv databases has been removed, and will [need to be migrated to MySQL](getting-started/upgrading-to-3.0/sqlsrv).
+Support for sqlsrv databases has been removed; [migrate to MySQL](getting-started/upgrading-to-3.0/sqlsrv).

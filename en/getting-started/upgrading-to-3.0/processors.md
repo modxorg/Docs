@@ -14,7 +14,7 @@ For third-party extras, this means:
 
 Any processor that previously inherited from a base processor (`modProcessor`, `modObjectProcessor`, `modDriverSpecificProcessor`, any `modObject*Processor`) must be updated. Practically, that means every processor.
 
-The old class names are available as aliases for now, but **automatic loading of those aliases will stop in a future 3.x release (the source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4")**.
+The old class names are available as aliases for now. Automatic loading of those aliases will stop in a future 3.x release. The source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4".
 
 - To support both 2.x and 3.x, you can keep using the `modObject...Processor` classes for now, but plan for MODX 3.3+. Tell your users which versions you support and until when.
 - To support 3.0+ without another round of changes when the aliases stop loading, change the class name you extend.
@@ -38,7 +38,7 @@ The old class names are available as aliases for now, but **automatic loading of
 
 ## Calling core processors with runProcessor
 
-Review every call to a core processor. The old action names in [modX::runProcessor](extending-modx/modx-class/reference/modx.runprocessor) (e.g. `resource/create`) are still supported, but the internal logic of some processors has changed. `runProcessor` also accepts a full processor class name as `$action`, e.g. `$modx->runProcessor(\MODX\Revolution\Processors\Resource\Create::class, $props)`.
+Review every call to a core processor. The old action names in [modX::runProcessor](extending-modx/modx-class/reference/modx.runprocessor) (e.g. `resource/create`) are still supported, but the internal logic of some processors has changed. `runProcessor` also accepts a full processor class name as `$action`: `$modx->runProcessor(\MODX\Revolution\Processors\Resource\Create::class, $props)`.
 
 ## Custom resource types (CRC)
 
