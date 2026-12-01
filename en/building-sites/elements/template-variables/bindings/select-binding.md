@@ -14,7 +14,9 @@ The @SELECT binding calls a database query based on the provided value and retur
 @SELECT `pagetitle` AS `name`,`id` FROM `[[+PREFIX]]site_content` WHERE `published` = 1 AND `deleted` = 0
 ```
 
-Write the query in [MySQL](http://dev.mysql.com/doc/refman/5.1/en/) and run it in the MySQL command line first. The pitfalls are listed under Errors. When the query runs, turn it into a binding:
+Write the query in SQL and test it in your database tool first.
+
+When the query runs, turn it into a binding:
 
 - add an `@` in front of your SELECT
 - leave off the final semicolon
@@ -25,6 +27,8 @@ Put the binding in either place:
 - The **Default Value** box on the Template Variable. If you replace the default of a TV that Resources already use, those pages may expect the output shape this binding returns.
 
 Select two columns. MODX adds `SELECT ` in front of what you write. The first column is the label and the second is the stored value, joined as `label==value`. Each row is joined with `||`. A query that returns one column is used as it is. A line break in the query does not stop the binding.
+
+Four tokens are replaced in the query before it runs: `[[+PREFIX]]` and `[[+table_prefix]]` (the table prefix), `[[+DBASE]]` and `[[+dbname]]` (the database name). Use them instead of hard-coding the prefix or database.
 
 For example, to grab a list of active users in a SELECT box:
 

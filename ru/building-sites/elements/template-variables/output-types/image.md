@@ -19,7 +19,7 @@ translation: "building-sites/elements/template-variables/output-types/image"
 
 Если сохранённое значение выглядит как `подпись==путь`, адресом картинки становится подпись, часть до `==`. Путь после `==` в `src` не попадает. Храните путь отдельно, если именно он должен быть адресом картинки.
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)

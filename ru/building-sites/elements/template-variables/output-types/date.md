@@ -24,7 +24,7 @@ translation: "building-sites/elements/template-variables/output-types/date"
 | `%Y-%m-%d` | 2011-04-01 |
 | `%b %e, %Y` | Apr 1, 2011 |
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)

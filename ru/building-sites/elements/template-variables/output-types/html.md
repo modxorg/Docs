@@ -22,7 +22,7 @@ translation: "building-sites/elements/template-variables/output-types/html"
 > [!WARNING]
 > **ID** и **Атрибуты** до тега не доходят. **Название тега**, **Класс** и **Стиль** доходят. Соберите нужный атрибут сниппетом или фильтром вывода.
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)

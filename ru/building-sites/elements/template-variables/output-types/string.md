@@ -7,7 +7,7 @@ _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables/tem
 
 ## Тип вывода TV - String
 
-Этот тип вывода позволяет изменять регистр строки, например, верхний регистр, нижний регистр, предложение или капитализацию.
+Этот тип вывода позволяет изменять регистр строки, например верхний регистр, нижний регистр, предложение или капитализацию.
 
 ## Свойства вывода
 
@@ -26,10 +26,9 @@ _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables/tem
 
 ## Смотрите также
 
-1. [Тип вывода TV - Дата](building-sites/elements/template-variables/output-types/date)
-2. [Тип вывода TV - Разделитель](building-sites/elements/template-variables/output-types/delimiter)
-3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
-4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
-5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
-6. [Тип вывода TV - Текст](building-sites/elements/template-variables/output-types/text)
-7. [Тип вывода TV - Rich Text](building-sites/elements/template-variables/output-types/richtext)
+1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
+2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)
+3. [Тип вывода HTML Tag](building-sites/elements/template-variables/output-types/html)
+4. [Тип вывода Image](building-sites/elements/template-variables/output-types/image)
+5. [Тип вывода URL](building-sites/elements/template-variables/output-types/url)
+6. [Тип вывода Text](building-sites/elements/template-variables/output-types/text)

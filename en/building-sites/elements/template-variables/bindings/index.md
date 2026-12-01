@@ -4,7 +4,7 @@ _old_id: "33"
 _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables/bindings"
 ---
 
-An @ binding sets the data source for a Template Variable. Editors usually meet it on a list or checkbox TV: the choices are loaded when the Resource is edited.
+An @ binding sets the data source for a Template Variable. You usually meet it on a list or checkbox TV: the choices load when you edit the Resource.
 
 Sources include:
 
@@ -46,7 +46,7 @@ A binding in **Input Option Values** builds the choices while you edit the Resou
 - [@DIRECTORY](building-sites/elements/template-variables/bindings/directory-binding "DIRECTORY Binding")
 - [@INHERIT](building-sites/elements/template-variables/bindings/inherit-binding "INHERIT Binding")
 - [@DOCUMENT](building-sites/elements/template-variables/bindings/document-binding "DOCUMENT Binding")
-- [@INLINE](building-sites/elements/template-variables/bindings/inline-binding "INLINE Binding")
+- `@INLINE` — available in some Extras (e.g. getResources); it specifies a formatting chunk in-line as a string. (No dedicated page: `@INLINE` is provided by Extras, not by core.)
 
 Certain extras, such as [getResources](/extras/getresources "getResources"), support `@INLINE` or `@FILE` bindings for their chunks.
 

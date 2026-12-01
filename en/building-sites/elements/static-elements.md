@@ -37,7 +37,7 @@ The Manager can mark the element static and fill in **Static File** for you.
 Open **Admin** → **System Settings** and filter by **Static Elements**.
 
 1. Turn on `static_elements_automate_templates`, `static_elements_automate_tvs`, `static_elements_automate_chunks`, `static_elements_automate_snippets`, or `static_elements_automate_plugins` for the types you want.
-2. Set `static_elements_default_mediasource` to the media source id you want on new elements.
+2. Set `static_elements_default_mediasource` to the media source id you want on new elements. Do not leave it at `0`: that value is treated as "not set" and the Manager uses the site's default media source instead.
 3. Set `static_elements_basepath` to the prefix inside that media source, for example `components/static/elements/`. With **(None)**, do not start this prefix with `components/` or the new file is created under `core/components/components/`.
 4. Optionally set `static_elements_default_category`.
 
@@ -45,7 +45,7 @@ Open **Admin** → **System Settings** and filter by **Static Elements**.
 
 The path is `{basepath}/{type}/{category}/{name}{suffix}`.
 
-The name and the category are lowercased, and spaces become `-`. A `--` in the category becomes `/`.
+The name and the category are lowercased, and spaces become `-`. A `--` in the category becomes `/`. Any other character that is not a letter, digit, `_`, `-`, or space is removed (so `My Footer!` becomes `my-footer`).
 
 | Type | Suffix |
 | --- | --- |
@@ -74,7 +74,7 @@ After you drag the element to another category, the file can land in a different
 | `static_elements_automate_chunks` | `false` | Fill in a static file for new Chunks. |
 | `static_elements_automate_snippets` | `false` | Fill in a static file for new Snippets. |
 | `static_elements_automate_plugins` | `false` | Fill in a static file for new Plugins. |
-| `static_elements_default_mediasource` | `0` | Media source id written on a new automatic element. |
+| `static_elements_default_mediasource` | `0` | Media source id written on a new automatic element. A value of `0` is treated as "not set": the Manager falls back to the site's default media source (by default `1`, Filesystem), so a new automatic element does not get **(None)**. Put a real media source id greater than zero, or change the source on the element afterwards. |
 | `static_elements_default_category` | `0` | Category id written on a new automatic element. |
 | `static_elements_basepath` | `''` | Prefix written into **Static File**, inside the chosen media source. |
 | `static_elements_html_extension` | `.tpl` | Extension after `.template`, `.tv`, and `.chunk`. |

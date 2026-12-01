@@ -40,11 +40,10 @@ MenuTitle: [[*menutitle]]
 
 `[[*content]]` is where MODX puts the Resource content.
 
-MODX stores Templates in the database. A Template can also be a static file on a Media Source.
+MODX stores Templates in the database; a Template can also be a static file on a Media Source.
 
 Creating a Template does not assign it. Edit each [Resource](building-sites/resources "Resources") and choose the Template it uses. Each Resource has one Template.
 
-After you've created one or more Templates, you can edit any Resource and choose a Template for it by selecting one from the "Uses Template" drop-down list.
 
 Templates can contain any tags, including [Template Variables](building-sites/elements/template-variables "Template Variables"), [Chunks](building-sites/elements/chunks "Chunks"), [Snippets](extending-modx/snippets "Snippets"), and others.
 
@@ -53,6 +52,10 @@ Templates can contain any tags, including [Template Variables](building-sites/el
 When you create or edit a Template, **Manager Icon Class** sets a CSS class on Resources that use that Template. Classes such as `icon-home` and `fa-home` exist in the Manager stylesheet.
 
 If you fill the field in, both that class and the Content Type icon class stay on the tree node. Which icon you see depends on the stylesheet. An empty field keeps the Content Type icon, or the default resource icon. A folder with no template icon also gets the folder icon.
+
+### Preview Image
+
+When you create or edit a Template, **Preview Image** holds a picture shown as a preview of that Template's layout when a new Resource is created. The minimum size is 335 × 236. **Preview Image Media Source** sets the base path for that image; choose **(None)** for an absolute or custom path.
 
 ### Using Resource Fields in the Template
 

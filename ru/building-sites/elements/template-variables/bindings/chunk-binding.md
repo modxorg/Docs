@@ -5,7 +5,7 @@ translation: "building-sites/elements/template-variables/bindings/chunk-binding"
 
 ## Что такое @CHUNK привязка?
 
-Привязка @CHUNK возвращает разобранное содержимое указанного чанка, когда @CHUNK используется в переменной шаблона (TV).
+Привязка @CHUNK возвращает разобранное содержимое указанного чанка, когда @CHUNK используют в переменной шаблона (TV).
 
 Если у TV `MyChunk` стоит `@CHUNK Hello`, этот тег в шаблоне или в содержимом ресурса заменяется содержимым чанка Hello:
 
@@ -43,4 +43,3 @@ translation: "building-sites/elements/template-variables/bindings/chunk-binding"
 
 - [Переменные шаблона](building-sites/elements/template-variables "Переменные шаблона")
 - [Привязки](building-sites/elements/template-variables/bindings "Привязки")
-- [Привязка SNIPPET](building-sites/elements/template-variables/bindings/snippet-binding "SNIPPET привязка")

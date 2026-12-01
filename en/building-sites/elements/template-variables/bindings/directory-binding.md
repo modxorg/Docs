@@ -18,7 +18,7 @@ When you create a Template Variable, place the following text into the **Input O
 
 Pair it with the input type **Listbox (Single-Select)** so the editor can pick one file from the list.
 
-In MODX Revolution, the path used for the @DIRECTORY binding is relative to the site's root. It is **not** an absolute file path. If you want to list files above your site's root, you must use the ".." syntax, e.g. **@DIRECTORY /../dir\_above\_root** This binding will work with or without a trailing slash in the directory name.
+In MODX Revolution, the path is relative to the site root, not an absolute file path. If you want to list files above your site's root, you must use the ".." syntax, e.g. **@DIRECTORY /../dir\_above\_root** This binding will work with or without a trailing slash in the directory name.
 
 A Template can print the chosen path:
 

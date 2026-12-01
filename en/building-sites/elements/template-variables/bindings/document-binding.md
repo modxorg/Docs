@@ -12,7 +12,7 @@ _old_uri: "..."
 @DOCUMENT resource_id
 ```
 
-`resource_id` is the numeric id of the Resource. The binding returns that Resource's content. It does not read `pagetitle`, `introtext`, or any other field. To use another field, call a Snippet with [`@SNIPPET`](building-sites/elements/template-variables/bindings/snippet-binding).
+`resource_id` is the Resource's numeric id. The binding returns that Resource's content. It does not read `pagetitle`, `introtext`, or any other field. To use another field, call a Snippet with [`@SNIPPET`](building-sites/elements/template-variables/bindings/snippet-binding).
 
 ```
 @DOCUMENT 12

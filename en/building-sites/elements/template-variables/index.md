@@ -9,7 +9,7 @@ _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables"
 
 A Template Variable (TV) is a custom field on a Resource. A Resource already has fields such as `pagetitle`, `content`, and `description`. Add a TV when you need another field, for example a second content area or a list of month names.
 
-You can add TVs. On save, MODX does not check how many already exist.
+You can add TVs; MODX does not check how many already exist.
 
 When a [Resource](building-sites/resources "Resources") is shown on the site, `[[*name]]` is replaced with the TV value. In the Resource form, the field appears only when that Resource's Template has the TV assigned. On any other page the same tag still prints the default, or a value already saved for that Resource.
 
@@ -65,6 +65,5 @@ An [output filter](building-sites/elements/template-variables/step-by-step "Inpu
     3. [HTML Tag TV Output Type](building-sites/elements/template-variables/output-types/html)
     4. [Image TV Output Type](building-sites/elements/template-variables/output-types/image)
     5. [URL TV Output Type](building-sites/elements/template-variables/output-types/url)
-5. [Adding a Custom TV Type - MODX 2.2](extending-modx/custom-tvs)
-6. [Creating a multi-select box for related pages in your template](building-sites/tutorials/multiselect-related-pages)
-7. [Accessing Template Variable Values via the API](extending-modx/snippets/accessing-tvs)
+5. [Creating a multi-select box for related pages in your template](building-sites/tutorials/multiselect-related-pages)
+6. [Accessing Template Variable Values via the API](extending-modx/snippets/accessing-tvs)

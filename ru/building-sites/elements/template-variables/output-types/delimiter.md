@@ -17,7 +17,7 @@ translation: "building-sites/elements/template-variables/output-types/delimiter"
 | --- | --- |
 | Разделитель | Символы между пунктами. Несохранённое свойство даёт запятую. |
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)

@@ -10,8 +10,8 @@ translation: "building-sites/elements/template-variables/step-by-step"
 
 «Создать переменную шаблона» может значить две вещи:
 
-- вписать значение в своё поле, пока вы правите ресурс
-- определить это поле, чтобы ресурсы могли его использовать
+- вписать значение в своё поле, пока вы правите ресурс;
+- определить это поле, чтобы ресурсы могли его использовать.
 
 Здесь второе. Определение служит чертежом. Своё значение потом хранит каждый ресурс.
 
@@ -29,23 +29,22 @@ translation: "building-sites/elements/template-variables/step-by-step"
 
 ### 3. Заполните общую информацию
 
-При определении TV нужно задать много параметров поведения поля. Вкладка **General Information** содержит базовые настройки.
+Вкладка **General Information** содержит базовые настройки TV.
 
 ![](create-tv-general1.png)
 
 - **Название**: плейсхолдер в шаблонах, например **bio** = `[[*bio]]`. Имя должно быть уникальным.
-
-> [!WARNING]
-> **Название** не может совпадать с полем ресурса. MODX отклонит `id`, `type`, `pagetitle`, `longtitle`, `description`, `alias`, `alias_visible`, `link_attributes`, `published`, `pub_date`, `unpub_date`, `parent`, `isfolder`, `introtext`, `content`, `richtext`, `template`, `menuindex`, `searchable`, `cacheable`, `createdby`, `createdon`, `editedby`, `editedon`, `deleted`, `deletedby`, `deletedon`, `publishedon`, `publishedby`, `menutitle`, `content_dispo`, `hidemenu`, `class_key`, `context_key`, `content_type`, `uri`, `uri_override`, `hide_children_in_tree`, `show_in_tree` и `properties`.
-
-- **Caption**: основная подпись TV при редактировании ресурса
-- **Description**: дополнительная подпись
-- **Category**: вкладка, на которой TV появится в редакторе
-- **Sort Order**: порядок среди нескольких TV (1 сверху, большие числа опускаются ниже)
+- **Caption**: основная подпись TV при редактировании ресурса.
+- **Description**: дополнительная подпись.
+- **Category**: вкладка, на которой TV появится в редакторе.
+- **Sort Order**: порядок среди нескольких TV (1 сверху, большие числа опускаются ниже).
 
 ![](modx_template_variable_bio_1.png)
 
 Имя должно быть уникальным. На рисунке те же поля видны у ресурса.
+
+> [!WARNING]
+> **Название** не может совпадать с полем ресурса. MODX отклонит `id`, `type`, `pagetitle`, `longtitle`, `description`, `alias`, `alias_visible`, `link_attributes`, `published`, `pub_date`, `unpub_date`, `parent`, `isfolder`, `introtext`, `content`, `richtext`, `template`, `menuindex`, `searchable`, `cacheable`, `createdby`, `createdon`, `editedby`, `editedon`, `deleted`, `deletedby`, `deletedon`, `publishedon`, `publishedby`, `menutitle`, `content_dispo`, `hidemenu`, `class_key`, `context_key`, `content_type`, `uri`, `uri_override`, `hide_children_in_tree`, `show_in_tree` и `properties`.
 
 ### 4. Настройте параметры ввода
 
@@ -111,19 +110,19 @@ TV выведет:
 
 1. [Создание переменной шаблона](building-sites/elements/template-variables/step-by-step)
 2. [Привязки](building-sites/elements/template-variables/bindings)
-   1. [CHUNK Binding](building-sites/elements/template-variables/bindings/chunk-binding)
-   2. [DIRECTORY Binding](building-sites/elements/template-variables/bindings/directory-binding)
-   3. [FILE Binding](building-sites/elements/template-variables/bindings/file-binding)
-   4. [INHERIT Binding](building-sites/elements/template-variables/bindings/inherit-binding)
-   5. [RESOURCE Binding](building-sites/elements/template-variables/bindings/resource-binding)
-   6. [SELECT Binding](building-sites/elements/template-variables/bindings/select-binding)
+   1. [CHUNK привязка](building-sites/elements/template-variables/bindings/chunk-binding)
+   2. [DIRECTORY привязка](building-sites/elements/template-variables/bindings/directory-binding)
+   3. [FILE привязка](building-sites/elements/template-variables/bindings/file-binding)
+   4. [INHERIT привязка](building-sites/elements/template-variables/bindings/inherit-binding)
+   5. [RESOURCE привязка](building-sites/elements/template-variables/bindings/resource-binding)
+   6. [SELECT привязка](building-sites/elements/template-variables/bindings/select-binding)
+   7. [SNIPPET привязка](building-sites/elements/template-variables/bindings/snippet-binding)
 3. [Типы ввода переменных шаблона](building-sites/elements/template-variables/input-types)
 4. [Типы вывода переменных шаблона](building-sites/elements/template-variables/output-types)
-   1. [Date TV Output Type](building-sites/elements/template-variables/output-types/date)
-   2. [Delimiter TV Output Type](building-sites/elements/template-variables/output-types/delimiter)
-   3. [HTML Tag TV Output Type](building-sites/elements/template-variables/output-types/html)
-   4. [Image TV Output Type](building-sites/elements/template-variables/output-types/image)
-   5. [URL TV Output Type](building-sites/elements/template-variables/output-types/url)
-5. [Добавление пользовательского типа TV - MODX 2.2](extending-modx/custom-tvs)
+   1. [Тип вывода TV - Дата](building-sites/elements/template-variables/output-types/date)
+   2. [Тип вывода TV - Разделитель](building-sites/elements/template-variables/output-types/delimiter)
+   3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
+   4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
+   5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
 6. [Multi-select для связанных страниц в шаблоне](building-sites/tutorials/multiselect-related-pages)
 7. [Доступ к значениям TV через API](extending-modx/snippets/accessing-tvs)

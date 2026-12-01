@@ -19,7 +19,7 @@ translation: "building-sites/elements/template-variables/bindings/document-bindi
 
 Если такого ресурса нет, привязка возвращает `false`, а не пустую строку.
 
-## См. также
+## Смотрите также
 
 - [Привязки](building-sites/elements/template-variables/bindings)
 - [Привязка @RESOURCE](building-sites/elements/template-variables/bindings/resource-binding)

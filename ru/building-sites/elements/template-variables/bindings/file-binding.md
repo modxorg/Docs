@@ -31,5 +31,5 @@ translation: "building-sites/elements/template-variables/bindings/file-binding"
 
 ## Смотрите также
 
--   [Переменные шаблона](building-sites/elements/template-variables "Переменные шаблона")
--   [Привязки](building-sites/elements/template-variables/bindings "Привязки")
+- [Переменные шаблона](building-sites/elements/template-variables "Переменные шаблона")
+- [Привязки](building-sites/elements/template-variables/bindings "Привязки")

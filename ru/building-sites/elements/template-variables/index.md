@@ -4,9 +4,9 @@ sortorder: "2"
 translation: "building-sites/elements/template-variables"
 ---
 
-## Что такое переменная шаблона TV?
+## Что такое переменная шаблона?
 
-Переменная шаблона (TV) это своё поле ресурса. У ресурса уже есть поля `pagetitle`, `content` и `description`. TV добавляют, когда нужно ещё одно поле, например вторая область текста или список месяцев.
+Переменная шаблона (TV) — своё поле ресурса. У ресурса уже есть поля `pagetitle`, `content` и `description`. TV добавляют, когда нужно ещё одно поле, например вторая область текста или список месяцев.
 
 TV можно добавить несколько. При сохранении MODX не проверяет, сколько их уже есть.
 
@@ -56,13 +56,13 @@ TV `bio` типа textarea, назначенная шаблону «Страни
    4. [INHERIT привязка](building-sites/elements/template-variables/bindings/inherit-binding)
    5. [RESOURCE привязка](building-sites/elements/template-variables/bindings/resource-binding)
    6. [SELECT привязка](building-sites/elements/template-variables/bindings/select-binding)
+   7. [SNIPPET привязка](building-sites/elements/template-variables/bindings/snippet-binding)
 3. [Типы ввода переменных шаблона TV](building-sites/elements/template-variables/input-types)
 4. [Типы вывода переменных шаблона TV](building-sites/elements/template-variables/output-types)
-    1. [Тип вывода TV - Дата](building-sites/elements/template-variables/output-types/date)
-    2. [Тип вывода TV - Разделитель](building-sites/elements/template-variables/output-types/delimiter)
-    3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
-    4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
-    5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
-5. [Добавление пользовательского типа TV - MODX 2.2](extending-modx/custom-tvs)
-6. [Создание поля множественного выбора для связанных страниц в вашем шаблоне](building-sites/tutorials/multiselect-related-pages)
-7. [Доступ к значениям переменных шаблона через API](extending-modx/snippets/accessing-tvs)
+   1. [Тип вывода TV - Дата](building-sites/elements/template-variables/output-types/date)
+   2. [Тип вывода TV - Разделитель](building-sites/elements/template-variables/output-types/delimiter)
+   3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
+   4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
+   5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
+5. [Создание поля множественного выбора для связанных страниц в вашем шаблоне](building-sites/tutorials/multiselect-related-pages)
+6. [Доступ к значениям переменных шаблона через API](extending-modx/snippets/accessing-tvs)

@@ -5,7 +5,7 @@ _old_id: "335"
 _old_uri: "2.x/making-sites-with-modx/structuring-your-site/using-snippets"
 ---
 
-A [Snippet](extending-modx/snippets "Snippets") is PHP that the page runs when it is requested. Typical results are a menu, a news list, or a search form.
+A [Snippet](extending-modx/snippets "Snippets") is PHP that runs when the page is requested. Typical results are a menu, a news list, or a search form.
 
 ## Using a Snippet
 
@@ -15,7 +15,7 @@ Put the Snippet tag where its output should appear: in a Template, a Chunk, a TV
 [[MySnippet]]
 ```
 
-If you expect the snippet code to be dynamic for different users, you can also call a snippet uncached:
+Call a Snippet uncached when its output changes per user:
 
 ``` php
 [[!MySnippet]]
@@ -37,7 +37,7 @@ Say you had a Property Set called `Menu` with `startId` set to 0 and `level` set
 [[!Wayfinder@Menu]]
 ```
 
-That call loads those properties into the Snippet. If the set is not attached to this Snippet, `@Menu` adds nothing. Properties in the tag still override the set:
+That call loads those properties into the Snippet. If the set is not attached to this Snippet, `@Menu` adds nothing. Properties in the tag override the set:
 
 ``` php
 [[!Wayfinder@Menu? &level=`2`]]

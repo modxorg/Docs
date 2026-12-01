@@ -4,10 +4,10 @@ _old_id: "489"
 _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables/template-variable-input-types"
 ---
 
-There are a number of built-in template variable (TV) types. Be aware that:
+MODX ships with these built-in template variable (TV) input types. Be aware that:
 
-- Built-in input types not found on this page are deprecated or have been removed and may not work in the current version of MODX.
-- For TV types containing user-defined, selectable lists (listbox, checkbox, radio, etc.), it's best to enter list definitions having multiple values on a single line with no carriage returns.
+- Built-in input types not on this page are deprecated or removed and may not work in the current version of MODX.
+- For TV types with user-defined, selectable lists (listbox, checkbox, radio, etc.), put list definitions with multiple values on one line, with no carriage returns.
 
 ## Input Types
 
@@ -118,7 +118,7 @@ You can distinguish between labels and values using double-equals (`==`) and bet
 | Default Option(s) | `1\|\|3` |
 |||
 
-##### Dynamic Definition (using mySQL query)
+##### Dynamic Definition (using a SQL query)
 
 | Config Field | Value |
 | ---- | ---- |
@@ -240,7 +240,7 @@ To associate this TV with a Media Source other than the default one, you can do 
 
 To learn about the various Media Source settings that influence where this TV’s files are located and determine their validity (*i.e.*, file storage paths, allowed file types/extensions, upload limits, etc.), *see* the [Media Sources](building-sites/media-sources "Media Sources") documentation page.
 
-By default, this input type returns the link (to be used as `src` attribute) to the image. As an alternative to constructing the `<img>` tag for this TV in your front-end template, you can select [“Image”](making-sites-with-modx/customizing-content/template-variables/template-variable-output-types/image-tv-output-type) in *Output Options*; this will return a full image tag that includes the attributes you specify, *e.g.*:
+By default, this input type returns the link (to be used as `src` attribute) to the image. As an alternative to constructing the `<img>` tag for this TV in your front-end template, you can select [“Image”](building-sites/elements/template-variables/output-types/image) in *Output Options*; this will return a full image tag that includes the attributes you specify, *e.g.*:
 
 ```html
 <img src="path/to/image.png" alt="Photo" id="photo" class="photo" style="width: 200px;">
@@ -481,6 +481,8 @@ This TV type produces a standard text field.
 ```json
 {
     "allowBlank": "true",
+    "minLength": "null",
+    "maxLength": "null",
     "inputHeight": "140",
     "textareaGrow": "false",
     "textareaResizable": "false"
@@ -490,7 +492,7 @@ This TV type produces a standard text field.
 </details>
 <img src="https://docs.modx.com/3.x/en/building-sites/elements/template-variables/input-types/type-textarea.svg" class="input-type" style="max-width: 460px; margin: 1rem 0;">
 
-This TV type produces a standard textarea. **Height** is in pixels and starts at 140.
+This TV type produces a standard textarea. **Height** is in pixels and starts at 140. **minLength** and **maxLength** set the minimum and maximum character count for the field (default: none).
 
 ### URL
 

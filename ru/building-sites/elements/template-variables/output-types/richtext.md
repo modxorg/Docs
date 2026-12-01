@@ -16,7 +16,7 @@ translation: "building-sites/elements/template-variables/output-types/richtext"
 
 Если оставить **Высота** пустой, textarea будет 400px, хотя подсказка формы говорит 300px.
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)

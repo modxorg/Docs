@@ -19,12 +19,12 @@ translation: "building-sites/elements/template-variables/output-types/url"
 | Класс(ы) | CSS-класс ссылки. |
 | Стиль | CSS в атрибуте `style`. |
 | Цель | Куда открывается ссылка. В поле с самого начала стоит `_self`. Варианты: `_blank`, `_self`, `_parent`, `_top`. |
-| Атрибуты | Дополнительные HTML-атрибуты. До тега они не доходят. |
+| Атрибуты | Дополнительные HTML-атрибуты. До ссылки они не доходят. |
 
 > [!WARNING]
 > То, что вы вводите в **Атрибуты**, на ссылке не появляется. **Показать текст**, **Заголовок**, **ID**, **Класс(ы)**, **Стиль** и **Цель** появляются. В этом типе вывода нет поля, которое добавит произвольный атрибут.
 
-## См. также
+## Смотрите также
 
 1. [Тип вывода Date](building-sites/elements/template-variables/output-types/date)
 2. [Тип вывода Delimiter](building-sites/elements/template-variables/output-types/delimiter)
