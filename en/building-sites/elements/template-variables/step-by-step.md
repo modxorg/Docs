@@ -124,5 +124,5 @@ Restrict the TV to Resource Groups in the **Access Permissions** grid.
    3. [HTML Tag TV Output Type](building-sites/elements/template-variables/output-types/html)
    4. [Image TV Output Type](building-sites/elements/template-variables/output-types/image)
    5. [URL TV Output Type](building-sites/elements/template-variables/output-types/url)
-6. [Creating a multi-select box for related pages in your template](building-sites/tutorials/multiselect-related-pages)
-7. [Accessing Template Variable Values via the API](extending-modx/snippets/accessing-tvs)
+5. [Creating a multi-select box for related pages in your template](building-sites/tutorials/multiselect-related-pages)
+6. [Accessing Template Variable Values via the API](extending-modx/snippets/accessing-tvs)

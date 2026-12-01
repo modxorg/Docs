@@ -124,5 +124,5 @@ TV выведет:
    3. [Тип вывода TV - HTML тег](building-sites/elements/template-variables/output-types/html)
    4. [Тип вывода TV - Изображение](building-sites/elements/template-variables/output-types/image)
    5. [Тип вывода TV - URL](building-sites/elements/template-variables/output-types/url)
-6. [Multi-select для связанных страниц в шаблоне](building-sites/tutorials/multiselect-related-pages)
-7. [Доступ к значениям TV через API](extending-modx/snippets/accessing-tvs)
+5. [Multi-select для связанных страниц в шаблоне](building-sites/tutorials/multiselect-related-pages)
+6. [Доступ к значениям TV через API](extending-modx/snippets/accessing-tvs)
