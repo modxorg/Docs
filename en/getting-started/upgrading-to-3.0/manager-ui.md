@@ -30,7 +30,7 @@ Media Browser image previews use [modx_browser_tree_hide_tooltips](building-site
 - Grid "New" buttons follow one pattern. [#14312](https://github.com/modxcms/revolution/pull/14312)
 
 
-## Other manager behaviour
+## Other manager behavior
 
 - System Info → Database tables shows a success notice after a table operation. [#14525](https://github.com/modxcms/revolution/pull/14525)
 - The top search bar (uberbar) trims leading and trailing spaces before it searches. [#14523](https://github.com/modxcms/revolution/pull/14523)

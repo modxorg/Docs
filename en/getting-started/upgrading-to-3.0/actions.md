@@ -7,7 +7,7 @@ Manager URLs like `/manager/?a=15` (where `15` is an action ID) no longer work i
 For some extras, this means rewriting controllers; for others, changing the menu definition (in Admin > Menus) is enough.
 
 
-`modAction` and `modAccessAction` are gone (see [Removed objects](#removed-objects) below). `modActionDom`, `modAccessActionDom`, `modActionField` and the `actiondom` / `access_actiondom` / `actions_fields` tables remain and still serve Form Customization rules. The cleanup also touched the `modManagerResponse` and `modManagerController` classes.
+`modAction` and `modAccessAction` are gone (see [Removed objects](#removed-objects) below). `modActionDom`, `modAccessActionDom`, and `modActionField` remain, along with the `actiondom`, `access_actiondom`, and `actions_fields` tables; they still serve Form Customization rules. The cleanup also touched `modManagerResponse` and `modManagerController`.
 
 ## Removed: `MODX.action` (JavaScript)
 
@@ -47,7 +47,7 @@ A falsey return value from `modManagerController::checkPermissions` is also hand
 
 Controller loading in `modManagerResponse` was refactored; both methods are gone.
 
-Controllers may now live in the autoloaded `\MODX\Revolution\Controllers\` namespace: `getControllerClassName()` looks for `\MODX\Revolution\Controllers\{action}` first, then falls back to the filesystem lookup in `{namespace_path}/controllers/`. If your controller class is autoloadable there, no other wiring is needed.
+Controllers may now live in the autoloaded `\MODX\Revolution\Controllers\` namespace. `getControllerClassName()` looks for `\MODX\Revolution\Controllers\{action}` first, then falls back to the filesystem lookup in `{namespace_path}/controllers/`. If your controller class is autoloadable there, no other wiring is needed.
 
 Some signatures changed:
 

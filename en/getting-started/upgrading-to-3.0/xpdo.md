@@ -95,7 +95,7 @@ Generate classes with your build script or the xPDO CLI (`core/vendor/bin/xpdo p
 - `src/Model/metadata.mysql.php` (`version` ≥ `3.0`, `namespace`, `namespacePrefix`, `class_map`)
 - `src/Model/mysql/Task.php` (platform map)
 
-For MODX 3, regenerate `metadata.mysql.php` from a `version="3.0"` schema so it includes the namespace fields and `class_map`. A 2.x metadata file will not register PSR-4 the same way and can log a package metadata warning.
+For MODX 3, regenerate `metadata.mysql.php` from a `version="3.0"` schema. It must include the namespace fields and `class_map`. A 2.x metadata file will not register PSR-4 the same way and can log a package metadata warning.
 
 ## Migrating a 2.x Extra model
 
@@ -103,7 +103,7 @@ Work through this checklist for each custom package:
 
 
 1. **Move classes** into a `src/` tree that mirrors the PHP namespace (`MyExtra\Model\...`).
-2. **Rewrite the schema**: set `package` to the PHP namespace, `version="3.0"`, and namespaced `extends` / relation `class` values (`xPDO\Om\...`, `MODX\Revolution\...` when you relate to core objects).
+2. **Rewrite the schema**: set `package` to the PHP namespace and `version="3.0"`. Use namespaced `extends` and relation `class` values (`xPDO\Om\...`, `MODX\Revolution\...` when you relate to core objects).
 3. **Regenerate** maps and classes. Commit `metadata.mysql.php` and the `mysql/` maps your generator writes.
 4. **Update `addPackage`** to the four-argument (or namespaced) form and load it from [`bootstrap.php`](extending-modx/namespaces) when the Extra boots.
 5. **Replace string class keys** in PHP with `::class` or FQCNs in `getObject`, `newObject`, `newQuery`, processors, and vehicle attributes.
@@ -124,7 +124,7 @@ $resource = $modx->getObject(modResource::class, $id);
 if ($resource instanceof modResource) { /* ... */ }
 ```
 
-`$modx->getObject('modResource', $id)` may still resolve through `loadClass` translation and log a deprecation. Prefer the namespaced form. `instanceof modResource` only works while the deprecated global aliases are loaded (the default; see [Changed Class Names](getting-started/upgrading-to-3.0/class-names)) — with them disabled, the old name is not a class and the check silently returns `false`.
+`$modx->getObject('modResource', $id)` may still resolve through `loadClass` translation and log a deprecation. Prefer the namespaced form. `instanceof modResource` only works while the deprecated global aliases are loaded (the default; see [Changed Class Names](getting-started/upgrading-to-3.0/class-names)). With them disabled, the old name is not a class and the check silently returns `false`. To disable global aliases, set `'load_deprecated_global_class_aliases' => false` in `core/config/config.inc.php` (default: `true`).
 
 ### Before / after (custom package)
 
