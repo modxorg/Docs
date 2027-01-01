@@ -6,12 +6,12 @@ description: "Отрендерить Chunk с заданными свойств�
 
 ## modChunk::process
 
-Метод рендерит Chunk и возвращает вывод.
+Отрисовывает чанк и возвращает результат.
 
-1. `modElement::process` накладывает переданные свойства поверх сохранённых значений и property set, применяет входной фильтр и загружает контент. Строковый `$content` подменяет сохранённый контент на этот вызов.
-2. Парсер обходит тело в поиске тегов `[[...]]`; каждое свойство доступно как плейсхолдер `[[+key]]`. Обход повторяется до `parser_max_iterations` раз, по умолчанию `10`. Это не системная настройка — см. [Парсинг MODX тегов](extending-modx/parsing-tags).
+1. `modElement::process` объединяет переданные свойства с сохранёнными свойствами и property set, применяет входной фильтр и загружает контент.
+2. Парсер ищет в теле теги `[[...]]`. Каждое свойство доступно как плейсхолдер `[[+key]]`. Обход повторяется не более `parser_max_iterations` раз, по умолчанию 10. `parser_max_iterations` не является системной настройкой. Подробнее: [Парсинг MODX тегов](extending-modx/parsing-tags).
 3. Выполняется выходной фильтр.
-4. Результат кэшируемого Chunk попадает в кэш элементов на время запроса, и повторный вызов с тем же тегом его переиспользует.
+4. Результат кэшируемого чанка попадает в кэш элементов на время запроса. Повторный вызов с тем же тегом использует этот результат.
 
 ## Синтаксис
 
@@ -19,9 +19,12 @@ description: "Отрендерить Chunk с заданными свойств�
 string process ([array|string $properties = null, string $content = null])
 ```
 
-- `$properties` _(array|string)_ Накладываются поверх свойств Chunk и их property set перед рендером, по умолчанию `null`.
-- `$content` _(string)_ Подменяет сохранённый контент Chunk на этот вызов; значения не из строки игнорируются, по умолчанию `null`.
-- Объявлен в `modChunk` (`core/src/Revolution/modChunk.php`), переопределяет `modElement::process` (`core/src/Revolution/modElement.php`).
+| Параметр | Тип | Описание |
+|---|---|---|
+| `$properties` | `array` или `string` | Объединяются со свойствами чанка и property set перед отрисовкой, переданные значения перекрывают сохранённые. По умолчанию `null`. |
+| `$content` | `string` или `null` | Подменяет сохранённый контент чанка на этот вызов, но только если контент ещё не установлен. Значения не из строки игнорируются. По умолчанию `null`. |
+
+Метод объявлен в `modChunk` (`core/src/Revolution/modChunk.php`) и переопределяет `modElement::process` (`core/src/Revolution/modElement.php`).
 
 ## Пример
 
@@ -38,4 +41,4 @@ echo $chunk->process([
 - [modChunk](extending-modx/core-model/modchunk)
 - [modChunk.getContent](extending-modx/core-model/modchunk/modchunk.getcontent)
 - [modChunk.setContent](extending-modx/core-model/modchunk/modchunk.setcontent)
-- [Parsing MODX Tags](extending-modx/parsing-tags)
+- [Парсинг MODX тегов](extending-modx/parsing-tags)

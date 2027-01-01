@@ -6,7 +6,7 @@ description: "Установить содержимое чанка"
 
 ## modChunk::setContent
 
-Устанавливает содержимое этого чанка.
+Устанавливает содержимое чанка. Возвращает `true`, только если сохранённое содержимое изменилось.
 
 ## Синтаксис
 
@@ -14,7 +14,12 @@ description: "Установить содержимое чанка"
 boolean setContent ($content [, array $options = array()])
 ```
 
-Возвращает истину, если контент был установлен. Наследуется от `modElement` (`core/src/Revolution/modElement.php`).
+| Параметр | Тип | Описание |
+|---|---|---|
+| `$content` | `mixed` | Новое значение для поля `content`. |
+| `$options` | `array` | Игнорируется. |
+
+Метод унаследован от `modElement` (`core/src/Revolution/modElement.php`).
 
 ## Пример
 

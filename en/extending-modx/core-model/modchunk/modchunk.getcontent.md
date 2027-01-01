@@ -5,7 +5,7 @@ description: "Get the source content of this chunk"
 
 ## modChunk::getContent
 
-Get the source content of this Chunk. The content keeps raw tags; see [Parsing MODX Tags](extending-modx/parsing-tags) to process them.
+Returns the source content of this Chunk. The content contains raw tags; see [Parsing MODX Tags](extending-modx/parsing-tags).
 
 ## Syntax
 
@@ -13,7 +13,11 @@ Get the source content of this Chunk. The content keeps raw tags; see [Parsing M
 string getContent ([array $options = array()])
 ```
 
-Inherited from `modElement` (`core/src/Revolution/modElement.php`), not declared on modChunk. For a static Chunk, the method reads the source file and writes it back with `save()` if it differs from the stored content.
+| Parameter | Type | Description |
+|---|---|---|
+| `$options` | `array` | Optional. The `content` key sets the content instead of reading stored content, but only while the content is not yet set. Default: `[]`. |
+
+The method is inherited from `modElement` (`core/src/Revolution/modElement.php`); `modChunk` does not declare it. For a static Chunk, the method reads the source file and writes it back with `save()` if the file differs from the stored content. The write-back runs only for instances loaded from the database (`!isNew()`).
 
 ## Example
 

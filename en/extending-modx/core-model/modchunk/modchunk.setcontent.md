@@ -7,7 +7,7 @@ description: "Set the content of this Chunk"
 
 ## modChunk::setContent
 
-Sets the content of this Chunk.
+Sets the content of this Chunk. Returns `true` only if the stored content actually changed.
 
 ## Syntax
 
@@ -15,7 +15,12 @@ Sets the content of this Chunk.
 boolean setContent ($content [, array $options = array()])
 ```
 
-Returns `true` if the content was set. Inherited from `modElement` (`core/src/Revolution/modElement.php`).
+| Parameter | Type | Description |
+|---|---|---|
+| `$content` | `mixed` | New value for the `content` field. |
+| `$options` | `array` | Ignored. |
+
+The method is inherited from `modElement` (`core/src/Revolution/modElement.php`).
 
 ## Example
 
