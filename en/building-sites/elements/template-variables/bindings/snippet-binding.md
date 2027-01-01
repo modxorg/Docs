@@ -4,7 +4,7 @@ title: "SNIPPET Binding"
 
 ## What is the @SNIPPET Binding?
 
-The @SNIPPET Binding executes the specified MODX snippet. It should be used with careful security precautions.
+The @SNIPPET Binding executes the specified MODX snippet. Use it with careful security precautions.
 
 ## Syntax
 
@@ -12,12 +12,12 @@ The @SNIPPET Binding executes the specified MODX snippet. It should be used with
 @SNIPPET snippet_name [properties_as_json]
 ```
 
-Binds the variable to a snippet. Where snippet_name is the name of the snippet. The returned value is the output of the snippet.\
-The JSON formatted properties are optional (MODX 3.0+) and are passed as scriptProperties to the snippet.
+Binds the variable to a snippet, where `snippet_name` is the name of the snippet. The returned value is the output of the snippet.\
+The JSON formatted properties are optional (MODX 3.0+) and are passed as `scriptProperties` to the snippet.
 
 ## Usage
 
-let's have a snippet `datefmt` with this code
+Let's have a snippet `datefmt` with this code:
 
 ``` php
 <?php
@@ -56,7 +56,7 @@ There's a whole page showing an example of using the SNIPPET binding to generate
 Let's say we want to have a dropdown-box to select a user-id by username.\
 Requirements: MIGX installed.
 
-Then create a listbox TV with this input-options:
+Then create a listbox TV with these input-options:
 
 ``` php
 @SNIPPET migxLoopCollection {"classname":"modUser","tpl":"@CODE:[[+username]]==[[+id]]","outputSeparator":"||","wrapperTpl":"@CODE:-- select a user--==0||[[+output]]"}

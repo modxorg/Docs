@@ -5,7 +5,7 @@ translation: "building-sites/elements/template-variables/bindings/snippet-bindin
 
 ## Что такое привязка @SNIPPET?
 
-Привязка @SNIPPET выполняет указанный сниппет MODX. Используйте её только с осторожностью с точки зрения безопасности.
+Привязка @SNIPPET выполняет указанный сниппет MODX. Используйте её с осторожностью с точки зрения безопасности.
 
 ## Синтаксис
 
@@ -13,7 +13,7 @@ translation: "building-sites/elements/template-variables/bindings/snippet-bindin
 @SNIPPET snippet_name [properties_as_json]
 ```
 
-Привязывает переменную к сниппету. Где `snippet_name` - это имя сниппета. Возвращаемое значение - вывод сниппета.\
+Привязывает переменную к сниппету, где `snippet_name` — имя сниппета. Возвращаемое значение — вывод сниппета.\
 Свойства в формате JSON необязательны (MODX 3.0+) и передаются сниппету как scriptProperties.
 
 ## Использование

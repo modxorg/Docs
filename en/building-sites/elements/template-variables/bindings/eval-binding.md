@@ -5,7 +5,7 @@ _old_uri: "2.x/making-sites-with-modx/customizing-content/template-variables/bin
 note: "The @EVAL binding has been deprecated and removed in MODX 3.0."
 ---
 
-The `@EVAL` binding was present in earlier versions of MODX and allowed executing arbitrary code to populate a template variable.
+The `@EVAL` binding was present in earlier versions of MODX and allowed running arbitrary code to populate a template variable.
 
 Due to the related security concerns, this has been removed in 3.0.
 

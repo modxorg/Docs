@@ -14,7 +14,7 @@ The @RESOURCE Binding returns the parsed contents of any specified Resource.
 @RESOURCE resource_id
 ```
 
-Binds the variable to a Resource, where resource\_id is the ID of the Resource. The returned value is a string containing the parsed content of the Resource.
+Binds the variable to a Resource, where resource\_id is the ID of the Resource. The returned value is the parsed content of the Resource, as a string.
 
 ## Usage
 
