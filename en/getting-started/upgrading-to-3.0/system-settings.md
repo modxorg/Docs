@@ -22,7 +22,7 @@ MODX 3.0 cleaned up a significant number of old system settings and changed the 
 ## Renamed
 
 - `mail_smtp_prefix` → `mail_smtp_secure`. Setup migrates the value on upgrade ([3.0.0 upgrade script](https://github.com/modxcms/revolution/blob/3.x/setup/includes/upgrades/common/3.0.0-update-smtp-system-settings.php)).
-- `upload_check_exists` → `upload_file_exists`. There is **no automatic migration** for this one: check your site settings for the old key after upgrading.
+- `upload_check_exists` → `upload_file_exists`. There is **no automatic migration** for this one. Check your site settings for the old key after upgrading. The new setting defaults to `Yes` (overwrite allowed) (`modMediaSource::getOption(..., true)`).
 
 ## Changed default values
 

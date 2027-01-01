@@ -94,7 +94,7 @@ $item = $modx->getObject(\ToDo\Model\Task::class, $id);
 - `src/Model/metadata.mysql.php` (`version` ≥ `3.0`, `namespace`, `namespacePrefix`, `class_map`)
 - `src/Model/mysql/Task.php` (карта платформы)
 
-В Extra на MODX 2.x `metadata.mysql.php` уже был. Для MODX 3 перегенерируйте его из schema с `version="3.0"`, чтобы появились namespace-поля и `class_map`. Metadata 2.x (или раскладка без пересборки под 3.0) не регистрирует PSR-4 так же и может писать warning по package metadata.
+В Extra на MODX 2.x `metadata.mysql.php` уже был. Для MODX 3 перегенерируйте его из schema с `version="3.0"`, чтобы появились namespace-поля и `class_map`. Metadata 2.x не регистрирует PSR-4 так же и может писать warning по package metadata.
 
 ## Миграция модели Extra с 2.x
 
@@ -122,7 +122,7 @@ $resource = $modx->getObject(modResource::class, $id);
 if ($resource instanceof modResource) { /* ... */ }
 ```
 
-`$modx->getObject('modResource', $id)` ещё может отработать через перевод в `loadClass` и записать deprecation в лог. Лучше namespaced-форма. `instanceof modResource` работает только пока загружены устаревшие глобальные алиасы (это поведение по умолчанию, см. [Изменение имён классов](getting-started/upgrading-to-3.0/class-names)): если их отключить, старого класса не существует и проверка молча вернёт `false`.
+`$modx->getObject('modResource', $id)` ещё может отработать через перевод в `loadClass` и записать deprecation в лог. Лучше namespaced-форма. `instanceof modResource` работает только пока загружены устаревшие глобальные алиасы (это поведение по умолчанию, см. [Изменение имён классов](getting-started/upgrading-to-3.0/class-names)): если их отключить, старого класса не существует и проверка молча вернёт `false`. Чтобы отключить глобальные алиасы, задайте `'load_deprecated_global_class_aliases' => false` в `core/config/config.inc.php` (по умолчанию `true`).
 
 ### Было / стало (свой пакет)
 

@@ -11,7 +11,6 @@ Setup only upgrades from **MODX 2.6.0 or later**. On 2.5 or older, upgrade to 2.
 
 From 2.6+, follow the [standard upgrading process](getting-started/maintenance/upgrading). Upgrade to the latest **2.8** release before 3.0: 2.8 writes deprecated API use to the MODX log. Fix extras and custom code there, then move to 3.0.
 
-
 - ⚠️ Important: upgrades from MODX older than **2.6.0** are not supported
 - ⚠️ Important: [the core folder must now always be located in the project root, and can no longer be renamed](getting-started/upgrading-to-3.0/core-folder)
 - ⚠️ Important: [MODX 3.0 required PHP 7.2.5; current 3.x (3.2+) requires PHP 8.1+](getting-started/upgrading-to-3.0/requirements)
@@ -48,7 +47,6 @@ From 2.6+, follow the [standard upgrading process](getting-started/maintenance/u
 - Core directories are now protected from being renamed/removed from the manager [#14374](https://github.com/modxcms/revolution/pull/14374). See [File System media sources](building-sites/media-sources/types/media-source-type-file-system).
 
 ### Resources & Templates
-
 
 - Resources can now get an icon based on their content type [#14383](https://github.com/modxcms/revolution/pull/14383). See [Content Types](building-sites/resources/content-types).
 - New output modifiers related to files: `dirname`, `basename`, `filename`, `extension` [#14198](https://github.com/modxcms/revolution/pull/14198). See [Output Filter/Modifiers](building-sites/tag-syntax/output-filters).

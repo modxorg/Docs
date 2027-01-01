@@ -13,7 +13,7 @@ Site owners use [Upgrading from 2.x to 3.0](getting-started/upgrading-to-3.0). T
 | MODX 3 only | Namespaced classes, PSR-4 models, `bootstrap.php`. Drop `require_once` of old core paths. |
 | One package for 2.x and 3.x | Branch on version (`$modx->version['version'] >= 3`), class-name prefixes or dynamic parent classes. More work. Overview: [Modernizing Extras cheat sheet](https://modx.com/blog/modernizing-extras-conversion-cheat-sheet). |
 
-Global aliases (`modResource`, `modObjectCreateProcessor`, and similar) still load by default in 3.0-3.2 through `load_deprecated_global_class_aliases`. Automatic loading is scheduled to stop in a future 3.x release — the source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4" — so move to namespaced code before then. See [Changed class names](getting-started/upgrading-to-3.0/class-names).
+Global aliases (`modResource`, `modObjectCreateProcessor`, and similar) still load by default in 3.0-3.2 through `load_deprecated_global_class_aliases`. Automatic loading is scheduled to stop in a future 3.x release. The source comment in `core/include/deprecated.php` says "likely 3.3 or 3.4". Move to namespaced code before then. See [Changed class names](getting-started/upgrading-to-3.0/class-names).
 
 ## Checklist
 

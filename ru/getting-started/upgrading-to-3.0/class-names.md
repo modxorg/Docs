@@ -94,8 +94,8 @@ translation: "getting-started/upgrading-to-3.0/class-names"
 -   `modParser095`
 -   `modTranslate095`
 -   `modTranslator`
--   All classes and functions related to the `xmlrss` service/utility: `Snoopy`, `MagpieRSS`, `modRSSParser`, `RSSCache`, function `parse_w3cdtf`, function `fetch_rss`. To fetch RSS feeds, you can now use SimplePie.
--   All classes and functions related to the `xmlrpc` and `jsonrpc` services/utilities: `modXMLRPCResponse`, `modJSONRPCResponse`, `modXMLRPCResource` (+ platform classes), `modJSONRPCResource` (+ platform classes)
+-   Все классы и функции, связанные со службой/утилитой `xmlrss`: `Snoopy`, `MagpieRSS`, `modRSSParser`, `RSSCache`, функция `parse_w3cdtf`, функция `fetch_rss`. Для получения RSS-лент теперь используйте SimplePie.
+-   Все классы и функции, связанные со службами/утилитами `xmlrpc` и `jsonrpc`: `modXMLRPCResponse`, `modJSONRPCResponse`, `modXMLRPCResource` (+ классы платформы), `modJSONRPCResource` (+ классы платформы)
 -   `modManagerControllerDeprecated`
 
 Flash-хелперы copy-to-clipboard из ExtJS удалены вместе с Flash [#13697](https://github.com/modxcms/revolution/pull/13697). Используйте clipboard API браузера.
