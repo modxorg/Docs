@@ -15,6 +15,8 @@ You cannot rename **Default** in the form, but you can edit its description. It 
 
 ## Creating and Removing a Dashboard
 
+![Dashboards grid with Default and Studio, Create button and open row menu](dashboard-list.png)
+
 Use **Create** to make a Dashboard of your own. A Dashboard's context menu also has **Duplicate** and **Delete** next to **Edit**. **Duplicate** copies the widgets and their placement; you can change the copy.
 
 **Default** cannot be deleted.

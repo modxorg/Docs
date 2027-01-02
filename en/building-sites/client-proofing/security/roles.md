@@ -9,12 +9,9 @@ _old_uri: "2.x/administering-your-site/security/roles"
 
 A Role groups the Users of a User Group by position or status, e.g. "Editor" or "Front-end Read Only".
 
-Roles use an integer value called "Authority". **Lower numbers represent a stronger authority.** A user passes the check of an ACL when the authority of their role is **not greater** than the authority of the ACL. A user with a role of authority 10 passes every ACL that a user with a role of authority 11 passes.
+Roles use an integer value called "Authority". **Lower numbers represent a stronger authority.** A user passes an ACL check when the authority of their role is **not greater** than the authority of the ACL. Read Authority as an ordinal: 1 is first and trumps 2.
 
-Think of Authority as an ordinal: first, second, third. **Authority=1** is the first authority and trumps **Authority=2**.
-
-**The authority numbers are unique**
-The database will not let you create two roles with the same authority: the column has a unique index.
+**Authority numbers are unique.** The database does not allow two roles with the same authority: the column has a unique index.
 
 ## The Roles of MODX
 
@@ -25,7 +22,7 @@ MODX 3 ships with two roles:
 | Member | 9999 |
 | Super User | 0 |
 
-The role **Super User** passes the check of every ACL, because the authority of an ACL is never below 0. The role **Member** passes only the ACLs whose authority is 9999 or more.
+**Super User** passes every ACL, because an ACL's authority is never below 0. **Member** passes only ACLs whose authority is 9999 or more.
 
 ## The Permissions of the Page
 
@@ -40,7 +37,7 @@ The roles page needs these permissions:
 
 ## Usage
 
-Create roles that follow job titles. Authority has to be unique. Super User already uses 0, and Member already uses 9999.
+Create roles that follow job titles. Authority must be unique. Super User uses 0 and Member uses 9999.
 
 - Director - 1
 - Coordinator - 2
@@ -51,18 +48,16 @@ Create roles that follow job titles. Authority has to be unique. Super User alre
 
 Create a User Group called "HR Department" and assign users to those roles. Several users can share one role.
 
-John's role is Coordinator. Mark's role is Supervisor. Give the "HR Department" User Group an Access Policy called "AccountPolicy" on the "web" context, and set Minimum Role to "Supervisor":
+John's role is Coordinator and Mark's is Supervisor. Give the "HR Department" User Group an Access Policy called "AccountPolicy" on the "web" context, and set Minimum Role to "Supervisor":
 
 ![](ug-ctx-grid1.png)
 
 The policy holds these permissions:
 
-- `view_accounts`
-- `save_accounts`
+- `view_user`
+- `save_user`
 
-Mark has these permissions. He is in the User Group, and his role is at least "Supervisor".
-
-John has them too. Coordinator has a stronger authority than Supervisor, so John has the permissions Mark has as Supervisor.
+Mark has them: he is in the User Group and his role is at least "Supervisor". John has them too: Coordinator has a stronger authority than Supervisor.
 
 ## See Also
 

@@ -25,6 +25,8 @@ Then set `manager_theme` to `my-brand`. The file from `my-brand` wins over the f
 **Create the directory before you pick the theme**
 The setting is a combo box that lists the directories of `manager/templates/`, and it cannot be typed by hand. Create `manager/templates/my-brand/` first, then pick it in **Admin → System Settings**.
 
+![System Settings filtered to manager_theme with value my-brand](manager-theme-setting.png)
+
 ## What a Theme Has to Carry
 
 These files are read from the directory of the theme, with no fallback to `default`:

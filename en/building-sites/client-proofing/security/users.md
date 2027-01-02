@@ -15,7 +15,7 @@ Users are assigned to User Groups, which carry [ACLs](building-sites/client-proo
 
 The field `sudo` makes a user a superuser. Policy checks do not run for that user. The user sees everything, whatever the ACLs say.
 
-Only a user with the permission `set_sudo` can give it away. The administrator of a fresh installation gets it.
+Only a user with the permission `set_sudo` can grant it. The administrator of a fresh installation gets it.
 
 ## User Settings
 
@@ -26,6 +26,8 @@ A User Setting overrides a User Group Setting of the same key. The order is:
 To edit the settings of a user, open the lock icon → **Users**, right-click the user and choose **Edit**, then open the **Settings** tab.
 
 Settings can change only after the User exists: the Settings tab is absent from the create form and visible only to sudo. Log in as sudo to edit a User's settings.
+
+<!-- MEDIA: screenshot-admin | nice | User settings tab of the user edit form, one setting row | Lock icon → Users → right-click the user → Edit → Settings tab; one synthetic setting row; log in as sudo. File: user-settings-tab.png -->
 
 ## Users in the Front-End
 
@@ -43,71 +45,71 @@ Logging into the _manager_ does not log you into the _web_ front end. Without a 
 
 ## The Fields of a User
 
-Users contain the following fields:
+Fields of a User:
 
 | Name           | Description                                                                                                   |
 | -------------- | ------------------------------------------------------------------------------------------------------------- |
-| id             | The ID of the user.                                                                                           |
-| username       | The username of the user.                                                                                     |
-| password       | The user's encrypted password.                                                                                |
-| cachepwd       | The cached password of the user.                                                                              |
-| class\_key     | The class of the user. A user of a derived class inherits the behaviour of that class.                        |
-| active         | Either 1 or 0. If not active, the user will not be able to log in.                                            |
-| remote\_key    | A remote user Key used by remote authentication apps.                                                         |
-| remote\_data   | A JSON array of data used by remote authentication apps.                                                      |
-| hash\_class    | The class that hashes the password of the user. The default of MODX 3 is `MODX\Revolution\Hashing\modNative`. |
-| salt           | The salt stored on the user. The shipped hasher `modNative` does not use this column.                         |
-| primary\_group | The group that the user gets the dashboard and the access of its primary group from.                          |
-| session\_stale | Whether the session of the user is stale.                                                                     |
+| id             | User ID.                                                                                           |
+| username       | Username.                                                                                     |
+| password       | Encrypted password.                                                                                |
+| cachepwd       | Cached password.                                                                              |
+| class\_key     | User class. A user of a derived class inherits its behaviour.                        |
+| active         | 1 or 0. If 0, the user cannot log in.                                            |
+| remote\_key    | Key for remote authentication apps.                                                         |
+| remote\_data   | JSON array of data for remote authentication apps.                                                      |
+| hash\_class    | Class that hashes the password. MODX 3 default: `MODX\Revolution\Hashing\modNative`. |
+| salt           | Stored salt. The shipped hasher `modNative` does not use this column.                         |
+| primary\_group | Group the user gets the dashboard and access from.                          |
+| session\_stale | Whether the session is stale. Becomes true when the password changes, so older sessions stop working. Managed by MODX; do not set it by hand. |
 | sudo           | Whether the user is a superuser. See [The Superuser](#the-superuser).                                         |
-| createdon      | The date the user was created.                                                                                |
+| createdon      | Date the user was created.                                                                                |
 
-Users also have a Profile attached to them. It contains the following fields:
+A Profile is attached to the User. Its fields:
 
 | Name             | Description                                                                                                                                                                                                                                       |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| internalKey      | The ID of the user.                                                                                                                                                                                                                               |
-| fullname         | The full name of the user.                                                                                                                                                                                                                        |
-| email            | The email of the user.                                                                                                                                                                                                                            |
-| phone            | The phone number.                                                                                                                                                                                                                                 |
-| mobilephone      | The cellphone number.                                                                                                                                                                                                                             |
-| fax              | The fax number.                                                                                                                                                                                                                                   |
-| blocked          | Either 1 or 0. If blocked is set to true, the user will not be able to log in.                                                                                                                                                                    |
-| blockeduntil     | A timestamp that, when set, will prevent the user from logging in until this date.                                                                                                                                                                |
-| blockedafter     | A timestamp that, when set, will prevent the user from logging in after this date.                                                                                                                                                                |
-| logincount       | The number of logins for this user.                                                                                                                                                                                                               |
-| lastlogin        | The last time the user logged in.                                                                                                                                                                                                                 |
-| thislogin        | The time the user logged in in their current session.                                                                                                                                                                                             |
-| failedlogincount | The number of times the user has failed to log in since last logging in.                                                                                                                                                                          |
-| sessionid        | The User's session ID that maps to the session table. Deprecated.                                                                                                                                                                              |
-| dob              | The date of birth.                                                                                                                                                                                                                                |
-| gender           | 0 for neither, 1 for male and 2 for female.                                                                                                                                                                                                       |
-| address          | The physical address.                                                                                                                                                                                                                             |
-| country          | The country of the user.                                                                                                                                                                                                                          |
-| city             | The city of the user.                                                                                                                                                                                                                             |
-| zip              | The zip or postal code for the user.                                                                                                                                                                                                              |
-| state            | The physical state or province of the user.                                                                                                                                                                                                       |
-| photo            | The path to the picture of the user. It is shown in the header of the manager and is loaded through the Media Source of the setting `photo_profile_source`. If the user has no picture and the setting `enable_gravatar` is on, Gravatar is used. |
-| comment          | An optional comment field for comments on the User.                                                                                                                                                                                               |
-| website          | The website of the user.                                                                                                                                                                                                                          |
-| extended         | A JSON array that can be used to store extra fields for the User.                                                                                                                                                                                 |
+| internalKey      | User ID.                                                                                                                                                                                                                               |
+| fullname         | Full name.                                                                                                                                                                                                                        |
+| email            | Email.                                                                                                                                                                                                                            |
+| phone            | Phone number.                                                                                                                                                                                                                                 |
+| mobilephone      | Cellphone number.                                                                                                                                                                                                                             |
+| fax              | Fax number.                                                                                                                                                                                                                                   |
+| blocked          | 1 or 0. If 1, the user cannot log in.                                                                                                                                                                    |
+| blockeduntil     | Timestamp; until it passes, the user cannot log in.                                                                                                                                                                |
+| blockedafter     | Timestamp; after it passes, the user cannot log in.                                                                                                                                                                |
+| logincount       | Number of logins.                                                                                                                                                                                                               |
+| lastlogin        | Last login.                                                                                                                                                                                                                 |
+| thislogin        | Login time in the current session.                                                                                                                                                                                             |
+| failedlogincount | Failed logins since the last successful one.                                                                                                                                                                          |
+| sessionid        | Session ID that maps to the session table. Deprecated.                                                                                                                                                                              |
+| dob              | Date of birth.                                                                                                                                                                                                                                |
+| gender           | 0: neither, 1: male, 2: female.                                                                                                                                                                                                       |
+| address          | Physical address.                                                                                                                                                                                                                             |
+| country          | Country.                                                                                                                                                                                                                          |
+| city             | City.                                                                                                                                                                                                                             |
+| zip              | Zip or postal code.                                                                                                                                                                                                              |
+| state            | State or province.                                                                                                                                                                                                       |
+| photo            | The path to the picture of the user. It is shown in the header of the manager and is loaded through the Media Source of the setting `photo_profile_source` via the phpthumb connector, which requires an authenticated session in the context and the `view` permission on that Media Source. Anonymous visitors get a 401. If the user has no picture and the setting `enable_gravatar` is on, Gravatar is used. |
+| comment          | Optional comment.                                                                                                                                                                                               |
+| website          | Website.                                                                                                                                                                                                                          |
+| extended         | JSON array for extra fields.                                                                                                                                                                                 |
 
 ## The Settings of the Accounts
 
 | Setting                         | What it does                                                          |
 | ------------------------------- | --------------------------------------------------------------------- |
-| `passwordless_activated`        | Turns the login by a magic link on. Off by default.                   |
-| `passwordless_expiration`       | The lifetime of the magic link, in seconds. 3600 by default.          |
-| `password_min_length`           | The minimum length of a password. 12 by default.                      |
-| `password_generated_length`     | The length of a password that MODX generates. 16 by default.          |
+| `passwordless_activated`        | Turns login by a magic link on. Off by default.                   |
+| `passwordless_expiration`       | Lifetime of the magic link, in seconds. 3600 by default.          |
+| `password_min_length`           | Minimum password length. 12 by default.                      |
+| `password_generated_length`     | Length of a password MODX generates. 16 by default.          |
 | `allow_multiple_emails`         | Whether a user may have several addresses.                            |
-| `clean_phone_number`            | Whether the phone number is cleaned before it is saved.               |
-| `default_username`              | The name of the user that is not logged in. `(anonymous)` by default. |
+| `clean_phone_number`            | Whether the phone number is cleaned before it is saved. Not shipped by default; create the setting manually if needed. |
+| `default_username`              | Name of the user that is not logged in. `(anonymous)` by default. |
 | `enable_gravatar`               | Whether Gravatar is used when the user has no picture.                |
-| `photo_profile_source`          | The Media Source the picture of the user is loaded from.              |
-| `unauthorized_page`             | The page an unauthorized user is sent to.                             |
-| `access_context_enabled`        | Whether the access to a context is checked at all.                    |
-| `access_resource_group_enabled` | Whether the access to a resource group is checked at all.             |
+| `photo_profile_source`          | Media Source the picture of the user is loaded from.              |
+| `unauthorized_page`             | Page an unauthorized user is sent to.                             |
+| `access_context_enabled`        | Whether access to a context is checked at all.                    |
+| `access_resource_group_enabled` | Whether access to a resource group is checked at all.             |
 
 ## Custom User Fields
 
