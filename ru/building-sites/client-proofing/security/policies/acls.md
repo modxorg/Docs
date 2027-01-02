@@ -1,6 +1,7 @@
 ---
 title: "ACL (Список контроля доступа)"
 translation: "building-sites/client-proofing/security/policies/acls"
+description: "Списки контроля доступа MODX: пять видов ACL, что группа получает с одним из них и как сравнивается роль."
 ---
 
 ## Что такое ACL (список контроля доступа)?
@@ -9,7 +10,15 @@ ACL, или список контроля доступа (Access Control List), 
 
 ## Использование
 
-В MODX ACL можно применить к любому modAccessibleObject. В первую очередь MODX Revolution 2.0 позволяет использовать ACL для ресурсов и контекстов.
+В MODX 3 есть пять видов ACL. Каждый задаётся на своей вкладке группы пользователей:
+
+| Вид | Что ограничивает |
+| --- | --- |
+| Context ACL | Доступ к контексту. |
+| Resource Group ACL | Доступ к ресурсам группы ресурсов. |
+| Element Category ACL | Доступ к элементам категории. |
+| Media Source ACL | Доступ к файлам медиа-источника. |
+| Namespace ACL | Доступ к элементам пространства имён. |
 
 ### ACL контекста
 
@@ -20,15 +29,11 @@ ACL контекста состоит из 4 частей:
 - [Минимальная роль](building-sites/client-proofing/security/roles "Роли")
 - [Политика доступа](building-sites/client-proofing/security/policies "Политики")
 
-Это означает, что вы можете назначить ACL для контекста, который будет применяться к:
-
-- Всем пользователям в группе пользователей
-- ... с минимальной указанной ролью
-- ... и даст пользователям все разрешения в назначенной политике доступа.
+ACL на контекст даёт всем пользователям группы с минимальной указанной ролью все разрешения назначенной политики доступа.
 
 ### ACL ресурса
 
-ACL для ресурсов работают немного иначе и в основном позволяют ограничить доступ к ресурсам (документы, веб-ссылки и т. д.) через группы ресурсов. Они состоят из 5 частей:
+ACL ресурсов ограничивают доступ к ресурсам (документы, веб-ссылки и т. д.) через группы ресурсов. Состоят из 5 частей:
 
 - [Группа ресурсов](building-sites/client-proofing/security/resource-groups "Группы ресурсов")
 - [Группа пользователей](building-sites/client-proofing/security/user-groups "Группы пользователей")
@@ -36,16 +41,11 @@ ACL для ресурсов работают немного иначе и в о�
 - [Политика доступа](building-sites/client-proofing/security/policies "Политики")
 - [Контекст](building-sites/contexts "Контексты")
 
-Это означает, что ACL, применённый к группе ресурсов:
-
-- Затронет всех пользователей в указанной группе пользователей
-- ... с минимальной указанной ролью
-- ... даст разрешения на ресурсы (save, load, delete и т. д.) из указанной политики
-- ... для всех ресурсов в группе ресурсов
+ACL на группу ресурсов затронет пользователей указанной группы с минимальной указанной ролью. Он даст им разрешения на ресурсы (save, load, delete и т. д.) из политики — для всех ресурсов этой группы.
 
 ## Публикация в менеджере и несколько групп
 
-Публикация в менеджере (чекбокс Published, даты publish/unpublish, пункты Publish/Unpublish в дереве, процессоры publish/unpublish) смотрит на контекстное разрешение `publish_document` (и `unpublish_document`) через `modX::hasPermission()`. В менеджере текущий контекст это **`mgr`**.
+Чекбокс Published, даты publish/unpublish и пункты Publish/Unpublish в дереве требуют `publish_document` (и `unpublish_document`) в контексте менеджера **`mgr`**.
 
 Следствия:
 
@@ -60,22 +60,22 @@ ACL для ресурсов работают немного иначе и в о�
 
 ## Смотрите также
 
-1. [Пользователи](building-sites/client-proofing/security/users)
-2. [Группы пользователей](building-sites/client-proofing/security/user-groups)
-3. [Группы ресурсов](building-sites/client-proofing/security/resource-groups)
-4. [Роли](building-sites/client-proofing/security/roles)
-5. [Политики](building-sites/client-proofing/security/policies)
+1. [Безопасность (ACLs)](building-sites/client-proofing/security)
+2. [Пользователи](building-sites/client-proofing/security/users)
+3. [Группы пользователей](building-sites/client-proofing/security/user-groups)
+4. [Группы ресурсов](building-sites/client-proofing/security/resource-groups)
+5. [Роли](building-sites/client-proofing/security/roles)
+6. [Политики](building-sites/client-proofing/security/policies)
     1. [Разрешения](building-sites/client-proofing/security/policies/permissions)
-        1. [Разрешения - Политика администратора](building-sites/client-proofing/security/policies/permissions/administrator-policy)
-        2. [Разрешения - Ресурсная политика](building-sites/client-proofing/security/policies/permissions/resource-policy)
+        1. [Политика администратора](building-sites/client-proofing/security/policies/permissions/administrator-policy)
+        2. [Ресурсная политика](building-sites/client-proofing/security/policies/permissions/resource-policy)
     2. [ACL](building-sites/client-proofing/security/policies/acls)
     3. [Шаблоны политик](building-sites/client-proofing/security/policies/policytemplates)
-6. [Уроки по безопасности](building-sites/client-proofing/security/security-tutorials)
-    1. [Предоставление доступа менеджеру пользователей](building-sites/client-proofing/security/security-tutorials/giving-a-user-manager-access)
-    2. [Создание страниц только для участников](building-sites/client-proofing/security/security-tutorials/making-member-only-pages)
-    3. [Создание второго суперадминистратора](building-sites/client-proofing/security/security-tutorials/creating-a-second-super-admin-user)
-    4. [Ограничение доступа пользователей к элементу](building-sites/client-proofing/security/security-tutorials/restricting-an-element-from-users)
-    5. [Подробнее о группе анонимных пользователей](building-sites/client-proofing/security/security-tutorials/more-on-the-anonymous-user-group)
-7. [Защита MODX Revolution](getting-started/maintenance/securing-modx)
-8. [Устранение проблем с безопасностью](building-sites/client-proofing/security/troubleshooting-security)
+7. [Учебники по безопасности](building-sites/client-proofing/security/security-tutorials)
+    1. [Доступ менеджера](building-sites/client-proofing/security/security-tutorials/giving-a-user-manager-access)
+    2. [Страницы только для участников](building-sites/client-proofing/security/security-tutorials/making-member-only-pages)
+    3. [Второй суперпользователь](building-sites/client-proofing/security/security-tutorials/creating-a-second-super-admin-user)
+    4. [Ограничение элемента](building-sites/client-proofing/security/security-tutorials/restricting-an-element-from-users)
+    5. [Об анонимном пользователе](building-sites/client-proofing/security/security-tutorials/more-on-the-anonymous-user-group)
+8. [Диагностика безопасности](building-sites/client-proofing/security/troubleshooting-security)
     1. [Ручной сброс пароля пользователя](building-sites/client-proofing/security/troubleshooting-security/resetting-a-user-password-manually)

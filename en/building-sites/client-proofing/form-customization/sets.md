@@ -1,54 +1,71 @@
 ---
 title: "Sets"
+description: "A Form Customization set in MODX: the page it applies to, the template and the condition it is restricted by, and the three grids of rules it holds."
 _old_id: "134"
 _old_uri: "2.x/administering-your-site/customizing-the-manager/form-customization-sets"
 ---
 
 ## What is a Form Customization Set
 
-A Form Customization Set is a collection of Rules that occur for a specific page (action) in the Manager. Currently, Sets can apply to either the Resource Create or Update pages. Think of them like a way of collecting all your "Whenever the Create Resource page loads, all these fields change." rules. Sets can also be marked 'inactive' to not load.
+A Form Customization Set is a collection of Rules applied to one manager page (action). A Set can be marked inactive so it doesn't load.
+
+A set is bound to one of three actions: **Create Resource**, **Edit Resource** or **Create & Edit Resource**. See [Customizing the Manager](building-sites/client-proofing/form-customization "Customizing the Manager").
 
 ### Restricting to a Template
 
-You can select a Template that the Set is restricted to load to. If a Resource (or on Create Resource, the parent's template or "default\_template" setting) has this as its Template, this Set will run. Not setting a Template will assume that the Set should run for all Resources.
+Select a Template to restrict the Set to Resources that use it. A Set without a Template runs for all Resources. On Create Resource, MODX chooses the Template first, using `automatic_template_assignment`: by default, the Template of the last created sibling Resource; with `parent` or `system`, the parent's Template or `default_template`.
 
-Also, setting a Template restricts the list of Template Variables that are shown to be editable to the Template Variables assigned to that Template.
+A Template also limits the editable Template Variables to those assigned to it.
 
 ### Using Constraints
 
-A Constraint can be set on the Set to restrict to a certain value. For example, setting a Constraint to a field of 'parent' and value of '123' will apply this Set to all direct children of parent 123. A Constraint for field 'class\_key' and value 'modWebLink' will apply this Set to all WebLinks for the Set's page.
+A Constraint limits a Set to a value. With field `parent` and value `123`, it applies to all direct children of Resource 123. With `class_key` and `MODX\Revolution\modWebLink`, it applies to all WebLinks on the Set's page.
+
+Fill in both parts; with only one, the Set won't save.
+
+The value can be a comma-separated list; the Constraint then applies to any listed value.
+
+The value is compared with the Resource field as is. `class_key` holds the full class name with its namespace.
 
 ## Making Set Rules
 
-Rules can be adjusted in a set by using the grids and tabs in the Set editing page. When you're done editing the fields, use the "Save" button on the top right to save the set.
+Edit Rules in the grids on the Set editing page: **Set Information and Fields**, **Regions**, and **Template Variables**. Save with the button at the top right.
+
+Changing the Set's Template reloads the page and rebuilds the TV list.
 
 ### Adjusting Fields
 
-Fields are found on the first tab in the Set editing page. You can change the visibility of a field, the Label given to the field, or its default value. (Note: default value changes only apply to 'Create' pages.) To revert back to the normal label or default value for a field, simply leave the field blank.
+On the **Set Information and Fields** tab, change a field's visibility, Label, or default value. Leave a field blank to restore its normal Label.
 
-### Hiding or Renaming Tabs
+The Fields grid shows the names used by the form: `id`, `pagetitle`, `alias`, `longtitle`, `description`, `introtext`, `modx-resource-content`, `published`, `deleted`, `publishedon`, `pub_date`, `unpub_date`, `template`, `hidemenu`, `menutitle`, `link_attributes`, `menuindex`, `class_key`, `content_type`, `parent-cmb`, `content_dispo`, `isfolder`, `show_in_tree`, `hide_children_in_tree`, `alias_visible`, `uri_override`, `uri`, `richtext`, `cacheable`, `searchable`, `syncsite`.
 
-Tabs are found in the 2nd tab in the Set editing page. You can change their visibility, as well as their title. You can also create new tabs to show up on the editing page.
+### Hiding or Renaming Regions
 
-When creating a new tab, you'll be presented with both ID and Title fields. The Title field is what will show as the text of the new tab; whereas the ID is what is used when moving TVs into the tab.
+On the **Regions** tab, change a Region's visibility or title, or create a new Region for the editing page.
 
-See [Customizing Tabs via Form Customization](building-sites/client-proofing/form-customization/tabs "Customizing Tabs via Form Customization") for more information.
+See [Customizing Tabs](building-sites/client-proofing/form-customization/tabs "Customizing Tabs").
 
 ### Adjusting Template Variables
 
-TVs are found in the 3rd tab in the Set editing page. You can adjust their Label, default value, visibility, or what tab they reside on.
+On the **Template Variables** tab, change a TV's Label, default value, visibility, or Region.
 
-If you want to change what Tab a TV resides on, simply change the tab field to the ID of the tab you want to move it to. The 'Tab Rank' column allows you to adjust the order in which the TV is put into the Tab with regard to other TVs being moved into that Tab.
+To move a TV, set its Region field to the target Region's id. The 'Region Rank' column orders the TV among the other TVs moved into that Region.
+
+Rules apply in a fixed order: moving TVs comes last, so a TV can move into a Region the same Set just created. See [Form Customization Rules](building-sites/client-proofing/form-customization/rules "Form Customization Rules").
 
 ## Editing Sets via XML
 
-Sets can be exported to XML files by right-clicking on a Set in the Profile's editing page. MODX will export the Set to an XML file and prompt you to download it. From there, you can edit the XML file directly, and when finished, 'import' it back via the button on the Sets grid. This can be useful if you do not want to use the UI, or want to have common Sets that you use across multiple sites.
+Right-click a Set on the Profile editing page to export it to XML and download the file. Edit the file, then import it with the button on the Sets grid. Use this to keep identical Sets across sites or to work outside the UI.
 
-Importing a Set from XML will create a **new** Set, not override any existing ones. After you've imported the Set from XML, you may deactivate any older Sets.
+Importing creates a **new** Set; it does not overwrite existing ones. Deactivate the older Sets yourself.
+
+**The rules of the TVs do not survive the import**
+The importer writes the rules of a TV under the bare id of the variable. Everything that reads them looks for the id with the prefix `tv`. Re-enter the TV Rules by hand in the Set grids.
 
 ## See Also
 
-1. [Form Customization Profiles](building-sites/client-proofing/form-customization/profiles)
-2. [Form Customization Sets](building-sites/client-proofing/form-customization/sets)
-    1. [Customizing Tabs via Form Customization](building-sites/client-proofing/form-customization/tabs)
-3. [Manager Templates and Themes](building-sites/client-proofing/custom-manager-themes)
+1. [Customizing the Manager](building-sites/client-proofing/form-customization)
+2. [Form Customization Profiles](building-sites/client-proofing/form-customization/profiles)
+3. [Form Customization Rules](building-sites/client-proofing/form-customization/rules)
+4. [Customizing Tabs](building-sites/client-proofing/form-customization/tabs)
+5. [Custom Manager Themes](building-sites/client-proofing/custom-manager-themes)
