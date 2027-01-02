@@ -7,7 +7,7 @@ description: "Persist the User and fire the OnUserBeforeSave and OnUserSave even
 
 Saves the object and wraps the xPDO save in the two User events. A new object whose `createdon` is below 1 gets the current timestamp first.
 
-Both events fire only when the xpdo instance is a modX. `OnUserSave` fires only if the parent save succeeded; `OnUserBeforeSave` fires before the attempt either way.
+Both events fire only when the xpdo instance is a modX. `OnUserSave` fires only if the parent save succeeded; `OnUserBeforeSave` fires before the attempt either way. When the password changed, the User's session tokens are refreshed so the session that changed the password stays logged in.
 
 ## Syntax
 

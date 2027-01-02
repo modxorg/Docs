@@ -7,7 +7,7 @@ description: "Build a phpthumb URL for the photo stored in the User profile"
 
 Returns an empty string when the profile has no `photo`; otherwise it builds a phpthumb connector request with the photo path as `src`.
 
-The media source id comes from the `photo_profile_source` setting, or from the default source when the setting is empty. The `zc` flag turns cropping on, so the image is cut to the requested box rather than letterboxed.
+The media source id comes from the `photo_profile_source` setting; when that setting is empty, `default_media_source` (default `1`) is used, and if that source does not exist the first source by id is used. The `zc` flag turns cropping on, so the image is cut to the requested box rather than letterboxed.
 
 ## Syntax
 
