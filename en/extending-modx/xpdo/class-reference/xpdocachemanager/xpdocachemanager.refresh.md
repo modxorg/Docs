@@ -6,18 +6,22 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.refresh"
 
 ## xPDOCacheManager::refresh
 
-Refreshes the cache by rebuilding each provider. In plain xPDO this clears the cache providers; inside MODX the method is overridden by `modCacheManager`, which also rebuilds the partition map and fires the `OnCacheUpdate` event.
+Refreshes cache providers. In plain xPDO, an empty `$providers` array refreshes only the providers already created by this manager, calling `clean()` for each. In MODX the method is overridden by `modCacheManager`: it rebuilds the cache partitions and fires the `OnCacheUpdate` event.
+
+`$results` is filled by reference with the outcome for each provider (partition). The method returns `true` when none of the results is `false`.
 
 ## Syntax
 
 ``` php
-array refresh ([array $providers = array()], [array &$results = array()])
+boolean refresh ([array $providers = array()], [array &$results = array()])
 ```
 
 ## Example
 
+
 ``` php
-$results = $cacheManager->refresh();
+$results = array();
+$ok = $cacheManager->refresh(array(), $results);
 ```
 
 ## See Also

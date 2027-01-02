@@ -105,7 +105,7 @@ Register a [Namespace](extending-modx/namespaces "Namespaces") for the package: 
 
 ## Packaging in Objects
 
-Objects travel as Vehicles: a vehicle carries data or files into the zip. A package holds many vehicles; an object vehicle is built on a single parent object. `$builder->createVehicle()` returns a `modTransportVehicle` — the object you later pass to `resolve()` and `putVehicle()`; it also offers `validate()`, `compile()` and `fetch()`.
+Objects travel as Vehicles: a vehicle carries data or files into the zip. A package holds many vehicles; an object vehicle is built on a single parent object. `$builder->createVehicle()` returns a `modTransportVehicle`. You pass it to `resolve()` and `putVehicle()`; it also offers `validate()`, `compile()` and `fetch()`.
 
 The first example packages a simple object with attributes:
 
@@ -299,6 +299,23 @@ $attr = array(
 );
 $vehicle = $builder->createVehicle($category,$attr);
 ```
+
+`install()` and `uninstall()` also take `PACKAGE_ACTION` (set to `ACTION_INSTALL` on install and `ACTION_UNINSTALL` on uninstall) and `ABORT_INSTALL_ON_VEHICLE_FAIL`. With the flag set on a vehicle, a failure there makes `install()` return `false` immediately and skips the remaining vehicles. Without it, the failed vehicle is recorded but the others are still processed, and `install()` returns `true` if at least one vehicle was installed.
+
+## File and Custom Vehicles
+
+A transport object can also pack files. Pass `xPDOTransport::put()` an array with `source` and `target`; `target` is evaluated at install time, so use the standard MODX path constants:
+
+```php
+$transport->put(array(
+    'source' => $sources['source_core'],
+    'target' => "return MODX_CORE_PATH . 'components/quip/';",
+), array(
+    'vehicle_class' => \xPDO\Transport\xPDOFileVehicle::class,
+));
+```
+
+`put()` and `get()` read `vehicle_class`, `vehicle_package` and `vehicle_package_path` from their attributes/options. `vehicle_class` selects the vehicle; `vehicle_package` and `vehicle_package_path` tell xPDO where to load it from when it is not autoloaded. To use a custom vehicle, point `vehicle_class` at your class and set the package keys if needed. Without `vehicle_class`, xPDO uses its default object vehicle, which will not pack a file artifact.
 
 ## Validators and Resolvers
 

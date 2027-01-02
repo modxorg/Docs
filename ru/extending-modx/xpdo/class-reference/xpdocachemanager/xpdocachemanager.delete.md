@@ -6,9 +6,10 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::delete
 
-Удаление пары ключ-значение из провайдера кэша. Также допускаются дополнительные опции:
+Удаляет пару ключ-значение из провайдера кеша. Дополнительные опции:
 
--   `cache_ext` - По умолчанию используется `.cache.php`. Полезно, если вы хотите удалить не кеш-файлы из каталога `cache/`.
+-   `cache_ext` - по умолчанию `.cache.php`. Укажите другое значение, чтобы удалить не кеш-файлы из каталога `cache/`.
+-   `xPDO::OPT_CACHE_MULTIPLE_OBJECT_DELETE` (`multiple_object_delete`) - позволяет провайдеру удалить несколько ключей кеша объектов за одну операцию.
 
 ## Синтаксис
 
@@ -17,8 +18,6 @@ boolean delete (string $key, [array $options = array()])
 ```
 
 ## Пример
-
-Удаление записи "mystuff".
 
 ```php
 $xpdo->cacheManager->delete('mystuff');

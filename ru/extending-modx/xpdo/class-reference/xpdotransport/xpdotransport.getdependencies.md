@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ge
 
 ## xPDOTransport::getDependencies
 
-Возвращает список пакетов и версий PHP, которые требуются этому транспорту. Используйте его, чтобы проверить, можно ли установить пакет, до вызова [install()](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.install "xPDOTransport.install").
+Возвращает массив требований из атрибута `requires` манифеста, объединённый с необязательным аргументом `$requires`. Какие именно ключи присутствуют в этом массиве, кодом не гарантируется.
 
 ## Синтаксис
 

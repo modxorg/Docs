@@ -7,7 +7,10 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.gettablemeta"
 
 ## xPDO::getTableMeta
 
-Returns the raw table metadata for a class, including the table name, engine, and any package-specific prefix recorded for it.
+Returns the raw `tableMeta` entry from the class map (or from an ancestor), for example `['engine' => 'InnoDB']`. The entry does not contain:
+
+- the table name — it lives in `map['table']`;
+- the package prefix — it comes from the package mapping and `xPDO::OPT_TABLE_PREFIX`.
 
 ## Syntax
 

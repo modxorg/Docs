@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.gettransport"
 
 ## xPDOManager::getTransport
 
-Returns the driver-specific [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport") instance for this connection. Transport objects package models and related files into transport archives and install them.
+Returns the [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport") instance for this connection. The class is shared by all drivers and is selected through the `xPDOTransport.class` option (default `xPDOTransport`). Transport objects package models and related files into transport archives and install them.
 
 ## Syntax
 
@@ -18,7 +18,7 @@ xPDOTransport|null getTransport ()
 
 ``` php
 $manager = $xpdo->getManager();
-$transport = $manager->getTransport('my_package', MODX_CORE_PATH . 'packages/');
+$transport = $manager->getTransport();
 ```
 
 ## See Also

@@ -5,7 +5,10 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.addcon
 
 ## xPDOManager::addConstraint
 
-Добавляет ограничение внешнего ключа к таблице класса. Массив `$options` описывает само ограничение.
+Добавляет ограничение внешнего ключа к таблице класса.
+
+> [!WARNING]
+> В xPDO 3.2.0 этот метод — пустая заглушка с TODO в драйверах mysql, pgsql и sqlite и возвращает `null` даже при наличии соединения на запись. Ключи `foreign`, `local` и `constraint` в `$options` не читаются; описывайте ограничение в схеме модели.
 
 ## Синтаксис
 

@@ -6,16 +6,16 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.quote"
 
 ## xPDO::quote
 
-Экранирует строку для использования в SQL-операторе согласно текущему драйверу. Отдавайте предпочтение подготовленным запросам со связанными параметрами; используйте этот метод только тогда, когда вам необходимо построить сырой SQL.
+Экранирует строку для SQL по правилам текущего драйвера. Отдавайте предпочтение подготовленным запросам со связанными параметрами; этот метод нужен только для сырого SQL.
 
 ## Синтаксис
 
 ```php
-string|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR])
+string|integer|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR])
 ```
 
 -   `$string` — значение, которое нужно экранировать.
--   `$parameter_type` — тип параметра PDO: по умолчанию `PDO::PARAM_STR`, а для целых чисел — `PDO::PARAM_INT`.
+-   `$parameter_type` — тип параметра PDO: по умолчанию `PDO::PARAM_STR`, для целых чисел — `PDO::PARAM_INT`. С `PDO::PARAM_INT` метод возвращает `integer`; `false` возвращается только если нет соединения с базой данных.
 
 ## Пример
 
@@ -23,6 +23,7 @@ string|boolean quote (string $string, [integer $parameter_type = PDO::PARAM_STR]
 $username = $xpdo->quote($username);
 $sql = "SELECT * FROM users WHERE username = $username";
 ```
+
 
 ## Смотрите также
 

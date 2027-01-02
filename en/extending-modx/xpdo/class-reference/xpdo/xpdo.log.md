@@ -7,8 +7,6 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.log"
 
 ## xPDO::log
 
-Log a message with details about where and when an event occurs.
-
 ## Syntax
 
 ``` php
@@ -17,7 +15,7 @@ $xpdo->log($level, $msg, $target= '', $def= '', $file= '', $line= '');
 
 - `$level` (integer) The verbosity level of the logged message. See Verbosity Constants below
 - `$msg` (string) The message to log.
-- `$target` (mixed) The logging target. If a string, this should be FILE, HTML, or ECHO. If an array, see examples below.
+- `$target` (mixed) The logging target. A string is `FILE`, `HTML`, or `ECHO`; an array is shown in the examples. `xPDO::_log()` also accepts `ARRAY` and `ARRAY_EXTENDED`, which append the message to `options.var` (`ARRAY_EXTENDED` appends `content` and `level`). The MODX system-setting lexicon lists only the three classic targets.
 - `$def` (string) The name of a defining structure (such as a class) to help identify the log event source.
 - `$file` (string) A filename in which the log event occurred. Usually you would use the \_\_FILE\_\_ constant.
 - `$line` (string) A line number to help locate the source of the event. Usually you would use the \_\_LINE\_\_ constant
@@ -26,23 +24,22 @@ $xpdo->log($level, $msg, $target= '', $def= '', $file= '', $line= '');
 void log (integer $level, string $msg, [string|array $target = ''], [string $def = ''], [string $file = ''], [string $line = ''])
 ```
 
+
 ## Log Levels
 
-In many cases, you can use the MODX equivalent constants for log levels.
+MODX defines equivalent constants for log levels.
 
-What gets printed is controlled by the `log_level` System Setting. You can override this at runtime using the `setLogLevel` method.
+The `log_level` System Setting controls what gets printed. Use `setLogLevel()` to override it at runtime.
 
 ## Examples
 
 ### Simple
 
-Simple log message, will write to the default log file (e.g. `core/cache/logs/error.log`):
+A simple message goes to the default log file (`core/cache/logs/error.log`):
 
 ``` php
 $xpdo->log(xPDO::LOG_LEVEL_ERROR, '[Mobile Detect] An error occurred.');
 ```
-
-In the logs, this would appear like this:
 
 ``` php
 [2013-09-15 14:21:25] (ERROR @ /index.php) [Mobile Detect] An error occurred.
@@ -50,7 +47,7 @@ In the logs, this would appear like this:
 
 ### Specify the Snippet
 
-Because MODX application ultimately runs via the index.php file, it can be helpful to add some extra information:
+MODX runs through `index.php`, so add the Snippet name to identify the source:
 
 ``` php
 $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'An error occurred.', '', 'MySnippet');
@@ -62,7 +59,7 @@ $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'An error occurred.', '', 'MySnippet');
 
 ### Specify File and Line
 
-All MODX Snippets and Plugins run from cached files, so the source file listed will be the cached file. 
+Snippets and Plugins run from cached files, so `$file` points to the cached file, not the source.
 
 ``` php
 $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'This is my error message...', '', 'MySnippet', __FILE__, __LINE__);
@@ -74,9 +71,9 @@ $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'This is my error message...', '', 'MySnippet'
 
 ### Custom Log File
 
-**Note:** When a PSR-3 logger is registered (as MODX 3 does by default), the `$target` argument is ignored and all output goes through the logger. The examples below apply only when no PSR-3 logger is set.
+xPDO has no PSR-3 logger by default (`$logger` is `null`); it takes one only from its service container. In MODX, register a PSR-3 logger explicitly with `modX::setLogger()`. When one is set, messages go to it and `$target` is ignored; the examples below assume no PSR-3 logger.
 
-You may wish to send errors to a destination other than the default MODX error log. To accomplish this, you must pass an array to the `$target` argument. You must verbosely specify 'FILE' as the target, otherwise, the message will be echoed back to the page.
+To write errors to another log file, pass an array in `$target` with `'target' => 'FILE'`. Without it, the message is echoed to the page.
 
 ``` php
 $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'Error for my custom log file', array(
@@ -87,15 +84,13 @@ $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'Error for my custom log file', array(
 ));
 ```
 
-By default, the path for log files is `core/cache/logs/` so in this example, we find our log message inside the `custom.log` file:
+Log files live in `core/cache/logs/` by default, so this message goes to `custom.log`:
 
 ``` php
 [2013-09-15 15:01:07] (ERROR @ /index.php) Error for my custom log file
 ```
 
-If desired, you may also specify the path via the `filepath` argument.
-
-Because this is a bit verbose, you may find it cleaner to define your logging target once then reference the array:
+Set `filepath` to change the directory. A target array can also be defined once and reused:
 
 ``` php
 $log_target = array(
@@ -110,15 +105,13 @@ $xpdo->log(xPDO::LOG_LEVEL_ERROR, 'Some other error...',$log_target);
 
 ### Debugging
 
-You can change the level of the logged message by adjusting the first parameter. E.g. to log a debug message:
-
 ``` php
 $xpdo->log(xPDO::LOG_LEVEL_DEBUG,'This is a debugging statement.');
 ```
 
 ### Custom Use in Snippets
 
-To increase logging verbosity for a single Snippet or plugin, use `setLogLevel()` to override the global **log\_level** System Setting:
+To raise verbosity for one Snippet or Plugin, call `setLogLevel()` to override the global **log\_level** System Setting:
 
 ``` php
 // Call your snippet like this: [[mySnippet? &log_level=`4`]]

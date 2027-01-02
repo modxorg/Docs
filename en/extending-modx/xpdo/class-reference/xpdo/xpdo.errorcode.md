@@ -7,12 +7,16 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.errorcode"
 
 ## xPDO::errorCode
 
-Returns the SQLSTATE error code associated with the last database operation, as defined by the PDO specification. Returns `null` when no error has occurred.
+Returns the SQLSTATE error code of the last database operation, as defined by the PDO specification:
+
+- `null` — no error;
+- `false` — the database connection could not be established.
+
 
 ## Syntax
 
 ``` php
-string|null errorCode ()
+string|null|false errorCode ()
 ```
 
 ## Example

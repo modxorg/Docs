@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ge
 
 ## xPDOTransport::getAttribute
 
-Возвращает атрибут транспортного пакета, например его сигнатуру или версию.
+Возвращает произвольный атрибут манифеста по ключу или `null`, если такого ключа нет. Сигнатура и версия — отдельные публичные свойства, а не атрибуты.
 
 ## Синтаксис
 
@@ -16,7 +16,7 @@ mixed getAttribute (string $key)
 ## Пример
 
 ```php
-$signature = $transport->getAttribute('signature');
+$readme = $transport->getAttribute('readme');
 ```
 
 ## Смотрите также

@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.isconditio
 
 ## xPDOQuery::isConditionalClause
 
-Определяет, представляет ли строка условную секцию — то есть содержит ли она оператор и должна быть разобрана в условие, а не обработана как обычное значение или имя столбца.
+Проверяет, является ли строка условием: содержит ли оператор и должна ли разбираться как условие, а не как значение или имя столбца. Если проверка SQL-выражения не проходит, метод выбрасывает `xPDOException`.
 
 ## Синтаксис
 
@@ -18,7 +18,7 @@ boolean isConditionalClause (string $string)
 
 ``` php
 if ($query->isConditionalClause('width:>')) {
-    // treated as a condition
+    // обрабатывается как условие
 }
 ```
 

@@ -3,7 +3,7 @@ title: "Валидация"
 translation: "extending-modx/xpdo/class-reference/xpdoobject/validation"
 ---
 
-В разработке
+Методы проверки прикрепляют правила к полям объекта, выполняют их и собирают сообщения об ошибках.
 
 1. [addValidationRule](extending-modx/xpdo/class-reference/xpdoobject/validation/addvalidationrule)
 2. [removeValidationRules](extending-modx/xpdo/class-reference/xpdoobject/validation/removevalidationrules)

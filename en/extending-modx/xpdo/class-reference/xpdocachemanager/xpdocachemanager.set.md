@@ -7,11 +7,9 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.set"
 
 ## xPDOCacheManager::set
 
-Set a key-value pair in a cache provider.
+Sets a key-value pair in a cache provider. Options:
 
-Also allows for an array of options to be passed. The current available values are:
-
-- `cache_format` - If equals `\xPDO\Cache\xPDOCacheManager::CACHE_JSON`, will set the string as the only data in file (rather than a return of the string. This is useful if you want more proper parsing of JSON data.
+- `cache_format` - `\xPDO\Cache\xPDOCacheManager::CACHE_JSON` writes the string as the only data in the file rather than returning it, which makes JSON data easier to parse. `\xPDO\Cache\xPDOCacheManager::CACHE_SERIALIZE` (`2`) stores the value as a serialized PHP string. MODX lists three formats: PHP (`0`), JSON (`1`) and serialize (`2`).
 
 ## Syntax
 
@@ -21,7 +19,7 @@ boolean set (string $key, mixed &$var, [integer $lifetime = 0], [array $options 
 
 ## Example
 
-Set a cache file to the string provided, to expire in 2 hours.
+Cache a string for two hours:
 
 ``` php
 $str = 'This will be cached.';

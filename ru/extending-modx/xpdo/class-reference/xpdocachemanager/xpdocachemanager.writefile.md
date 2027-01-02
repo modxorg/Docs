@@ -6,7 +6,13 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 
 ## xPDOCacheManager::writeFile
 
-Записывает файл в файловую систему.
+Записывает файл в файловую систему. Файл всегда открывается в режиме дописывания (`a`, с `b` или `t`, если указано); если `$mode` не равен `a`, существующее содержимое сначала очищается.
+
+Блокировка задаётся параметрами:
+
+-   `use_flock` (по умолчанию `true`) - использовать `flock`; при отключении используется `lockFile()`.
+-   `cache_attempts` - число попыток захвата блокировки.
+-   `cache_attempt_delay` - задержка между попытками.
 
 ## Синтаксис
 
@@ -15,8 +21,6 @@ boolean writeFile (string $filename, string $content, [string $mode = 'wb'], [ar
 ```
 
 ## Пример
-
-Записать файл в ФС.
 
 ```php
 $str = 'The contents of the file.';

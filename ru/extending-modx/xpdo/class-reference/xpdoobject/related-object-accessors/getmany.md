@@ -13,7 +13,7 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/related-object-acce
 ```php
 array getMany (
    string $alias,
-   [object $criteria = null],
+   [mixed $criteria = null],
    [boolean|integer $cacheFlag = true]
 )
 ```
@@ -23,8 +23,8 @@ array getMany (
 Получить все чанки в категории и вывести их имена.
 
 ```php
-$category = $xpdo->getObject('Category',1);
-$chunks = $category->getMany('Chunk');
+$category = $xpdo->getObject('SampleCategory',1);
+$chunks = $category->getMany('SampleChunk');
 foreach ($chunks as $chunk) {
    echo $chunk->get('name').'<br />';
 }
@@ -33,4 +33,4 @@ foreach ($chunks as $chunk) {
 ## Смотрите также
 
 -   [getOne](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/getone "getOne")
--   [Working with Related Objects](extending-modx/xpdo/retrieving-objects/related-objects "Working with Related Objects")
+-   [Работа со связанными объектами](extending-modx/xpdo/retrieving-objects/related-objects "Working with Related Objects")

@@ -5,7 +5,10 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.alterf
 
 ## xPDOManager::alterField
 
-Изменяет существующий столбец в таблице класса. Массив `$options` описывает новое определение столбца.
+Изменяет существующий столбец в таблице класса.
+
+- `dbtype`, `precision`, `phptype` и `null` берутся из схемы класса через `getFieldMeta()` и передаются в `getColumnDef()`.
+- Из `$options` используются только `first` и `after`.
 
 ## Синтаксис
 
@@ -17,12 +20,7 @@ boolean alterField (string $class, string $name, [array $options = array()])
 
 ``` php
 $manager = $xpdo->getManager();
-$manager->alterField('MyVendor\\MyPackage\\MyModel', 'subtitle', array(
-    'dbtype' => 'varchar',
-    'precision' => '512',
-    'phptype' => 'string',
-    'null' => true,
-));
+$manager->alterField('MyVendor\\MyPackage\\MyModel', 'subtitle', array('first' => true));
 ```
 
 ## Смотрите также

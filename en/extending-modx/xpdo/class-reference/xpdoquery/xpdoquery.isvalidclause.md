@@ -7,7 +7,15 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.isvalidclause"
 
 ## xPDOQuery::isValidClause
 
-Validates a string as an SQL clause. The check rejects strings containing a semicolon, the word `UNION` (case-insensitive), `sleep(N)` or `benchmark()`; everything else is accepted. This is why `sortby('RAND()')` works while an arbitrary string with a semicolon does not.
+Validates a string as an SQL clause. The check rejects:
+
+- a semicolon inside the string (a trailing one is trimmed first);
+- `UNION`, case-insensitively;
+- `sleep(N)` with a numeric argument;
+- `benchmark()` with two comma-separated arguments.
+
+Other strings are accepted, so `sortby('RAND()')` works while an arbitrary string with a semicolon does not.
+
 
 ## Syntax
 

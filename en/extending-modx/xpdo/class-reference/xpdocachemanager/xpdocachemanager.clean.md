@@ -6,12 +6,12 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.clean"
 
 ## xPDOCacheManager::clean
 
-Cleans the cache providers by removing expired entries and, depending on options, empty files. Returns the number of cleaned entries.
+Cleans a cache provider by flushing its contents. The default `xPDOFileCache` deletes all `.cache.php` files from the cache directory, not just expired entries. Returns `true` on success.
 
 ## Syntax
 
 ``` php
-integer clean ([array $options = array()])
+boolean clean ([array $options = array()])
 ```
 
 ## Example

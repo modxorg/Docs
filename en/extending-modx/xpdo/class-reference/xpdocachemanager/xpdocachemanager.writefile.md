@@ -7,17 +7,21 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.writefile"
 
 ## xPDOCacheManager::writeFile
 
-Writes a file to the filesystem.
+Writes a file to the filesystem. The file is always opened in append mode (`a`, with `b` or `t` if specified); when `$mode` is anything other than `a`, the existing content is truncated before writing.
+
+Locking options:
+
+- `use_flock` (default `true`) - use `flock`; when disabled, use `lockFile()`.
+- `cache_attempts` - number of lock attempts.
+- `cache_attempt_delay` - delay between attempts.
 
 ## Syntax
 
 ``` php
-int|boolean writeFile (string $filename, string $content, [string $mode = 'wb'], [array $options = array()])
+boolean writeFile (string $filename, string $content, [string $mode = 'wb'], [array $options = array()])
 ```
 
 ## Example
-
-Write a file to the FS.
 
 ``` php
 $str = 'The contents of the file.';

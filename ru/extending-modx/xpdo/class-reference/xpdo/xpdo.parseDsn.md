@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.parseDsn"
 
 ## xPDO::parseDSN
 
-Разбирает строку DSN для PDO в ассоциативный массив с ключами `driver`, `host`, `database` и `charset`. Это полезно, потому что некоторые методы xPDO, например `xPDOManager::createSourceContainer()`, ожидают разобранный массив, а не исходную строку DSN.
+Возвращает ассоциативный массив с ключами `dbtype`, `host`, `dbname` и `charset`. Передавайте его в методы xPDO, например `xPDOManager::createSourceContainer()`, — они принимают разобранный массив, а не исходную строку DSN.
 
 ## Синтаксис
 
 ``` php
-array|null parseDSN (string $string)
+array parseDSN (string $string)
 ```
 
 ## Пример
@@ -19,8 +19,8 @@ array|null parseDSN (string $string)
 ``` php
 $dsn = 'mysql:host=localhost;dbname=mydb;charset=utf8';
 $parts = xPDO::parseDSN($dsn);
-// array('driver' => 'mysql', 'host' => 'localhost',
-//       'database' => 'mydb', 'charset' => 'utf8')
+// array('dbtype' => 'mysql', 'host' => 'localhost',
+//       'dbname' => 'mydb', 'charset' => 'utf8')
 ```
 
 ## Смотрите также

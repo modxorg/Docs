@@ -5,7 +5,10 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.addind
 
 ## xPDOManager::addIndex
 
-Добавляет индекс в таблицу класса. Массив `$options` описывает индекс, включая его тип и колонки.
+Добавляет индекс в таблицу класса.
+
+- Определение индекса (`columns`, `type`, `unique`) ищется по имени в метаданных класса через `getIndexMeta()`.
+- Передача `columns` или `unique` в `$options` ни на что не влияет.
 
 ## Синтаксис
 
@@ -17,10 +20,7 @@ boolean addIndex (string $class, string $name, [array $options = array()])
 
 ```php
 $manager = $xpdo->getManager();
-$manager->addIndex('MyVendor\\MyPackage\\MyModel', 'name_idx', array(
-    'columns' => array('name' => array()),
-    'unique' => false,
-));
+$manager->addIndex('MyVendor\\MyPackage\\MyModel', 'name_idx');
 ```
 
 ## Смотрите также

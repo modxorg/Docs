@@ -1,12 +1,12 @@
 ---
 title: "xPDO.getTableClass"
-description: "Получает имя таблицы базы данных для класса."
+description: "Получает класс, задающий таблицу для класса."
 translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.gettableclass"
 ---
 
 ## xPDO::getTableClass
 
-Возвращает имя таблицы базы данных, связанной с классом. Возвращает `null`, если для класса не определена таблица.
+Возвращает имя класса, который задаёт таблицу для переданного класса: сам класс или класс-предок с записью `table` в карте. Если такого класса нет, возвращается `null`. Имя самой таблицы возвращает [xPDO.getTableName](extending-modx/xpdo/class-reference/xpdo/xpdo.gettablename "xPDO.getTableName").
 
 ## Синтаксис
 
@@ -17,8 +17,8 @@ string|null getTableClass (string $className)
 ## Пример
 
 ``` php
-$table = $xpdo->getTableClass('modResource');
-// 'site_content'
+$tableClass = $xpdo->getTableClass('modResource');
+// 'MODX\Revolution\modResource'
 ```
 
 ## Смотрите также

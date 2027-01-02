@@ -3,7 +3,7 @@ title: "xPDOQuery"
 translation: "extending-modx/xpdo/class-reference/xpdoquery"
 ---
 
-`XPDOQuery` расширяет класс `xPDOCriteria` и позволяет вам абстрагировать сложные запросы SQL в формат ООП. Это позволяет инкапсулировать вызовы SQL, чтобы они могли работать с несколькими типами баз данных, а также легко читаться и динамически создаваться.
+`xPDOQuery` расширяет `xPDOCriteria` и строит SQL-запросы из объектов. Так запросы работают с разными базами данных, их легко читать и собирать постепенно.
 
 1. [xPDOQuery.andCondition](extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.andcondition)
 2. [xPDOQuery.command](extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.command)
@@ -29,13 +29,13 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery"
 
 ## Примеры
 
-Возьмите первые 4 коробки с:
+Получите первые четыре коробки, у которых:
 
-1. Владельцы, которые имеют букву «а» в своих именах
-2. Ширина не менее 10
-3. Высота не 2
-4. Цвет red, blue или green
-5. Отсортировано по имени ящика по возрастанию, а затем по высоте ящика по убыванию
+1. владелец содержит «а» в имени;
+2. ширина не менее 10;
+3. высота не 2;
+4. цвет `red`, `blue` или `green`;
+5. сортировка по имени по возрастанию, затем по высоте по убыванию.
 
 ```php
 $query = $xpdo->newQuery('Box');
@@ -54,7 +54,7 @@ $query->limit(4);
 $boxes = $xpdo->getCollection('Box',$query);
 ```
 
-Вы также можете выполнять более сложные запросы, например так:
+### Вложенные условия
 
 ```php
 $query = $xpdo->newQuery('Person');
@@ -70,7 +70,6 @@ $query->where(array(
 ));
 ```
 
-переводит на:
 
 ```php
 (
@@ -81,7 +80,7 @@ $query->where(array(
 )
 ```
 
-Обратите внимание, что если вы указываете условие в строке ключа, например `'OR:disabled:!=' => true`, вам также необходимо указать операнд. Это означает, что вы должны `specify = explicitly`, например, в: `'AND:gender:=' => 'M'`
+Если условие задано в ключе, например `'OR:disabled:!=' => true`, укажите и оператор: `'AND:gender:=' => 'M'`.
 
 ### Действительные операторы
 
@@ -94,15 +93,19 @@ $c->where(array(
   'age:>=' => '21', /* Больше или равно */
   'age:<' => '18', /* Меньше, чем */
   'age:<=' => '18', /* Меньше или равно */
-  'search:LIKE' => 'Term', /* LIKE statement */
+  'search:LIKE' => 'Term', /* условие LIKE */
   'field' => null, /* проверка на NULL */
-  'ids:IN' => array(1,2,3), /* IN statement */
+  'ids:IN' => array(1,2,3), /* условие IN */
 ));
 ```
 
+Метод `prepare()` возвращает `PDOStatement|null`, а не объект запроса.
+
+Приведённый список операторов неполон: xPDO 3.2.0 также поддерживает `<=>`, `BETWEEN`, `IS NULL`, `EXISTS`, `MATCH`, `COALESCE`, `GREATEST`, `LEAST`, `MAX`, `MIN` и `AVG`.
+
 ## Отладка
 
-Иногда вам нужно посмотреть, какой запрос на самом деле генерируется. Вы можете сделать это, подготовив запрос и выдав его с помощью метода **`toSQL()`**.
+Вызовите `prepare()` и выведите `toSQL()`, чтобы увидеть сгенерированный SQL:
 
 ```php
 $c = $xpdo->newQuery('Person');

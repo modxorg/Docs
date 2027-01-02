@@ -5,7 +5,7 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.gettra
 
 ## xPDOManager::getTransport
 
-Возвращает специфичный для драйвера экземпляр [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport") для этого соединения. Объекты транспорта упаковывают модели и связанные файлы в транспортные архивы и устанавливают их.
+Возвращает экземпляр [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport") для этого соединения. Класс общий для всех драйверов и задаётся опцией `xPDOTransport.class` (по умолчанию `xPDOTransport`). Объекты транспорта упаковывают модели и связанные файлы в транспортные архивы и устанавливают их.
 
 ## Синтаксис
 
@@ -17,7 +17,7 @@ xPDOTransport|null getTransport ()
 
 ```php
 $manager = $xpdo->getManager();
-$transport = $manager->getTransport('my_package', MODX_CORE_PATH . 'packages/');
+$transport = $manager->getTransport();
 ```
 
 ## Смотрите также

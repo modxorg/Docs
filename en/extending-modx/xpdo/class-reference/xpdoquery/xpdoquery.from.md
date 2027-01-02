@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.from"
 
 ## xPDOQuery::from
 
-Sets the class (and therefore the table) the query selects from, optionally with an alias. This overrides the class given to `newQuery()`.
+`from()` adds a table to `FROM`, optionally with an alias. The class passed to `newQuery()` remains the first table.
 
 ## Syntax
 

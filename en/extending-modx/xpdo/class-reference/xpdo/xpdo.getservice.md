@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getservice"
 
 ## xPDO::getService
 
-Loads a service class and returns an instance of it, or the already-loaded instance when the service has been requested before in the current request.
+Loads a service class and returns its instance. If the service was requested earlier in the current request, returns that instance.
 
 > [!WARNING]
 > `getService()` is deprecated since xPDO 3.0 and will be removed in 3.1. Access services through the dependency injection container instead.
@@ -15,13 +15,14 @@ Loads a service class and returns an instance of it, or the already-loaded insta
 ## Syntax
 
 ``` php
-object|boolean getService (string $name, [string $class = ''], [string $path = ''], [array $params = array()])
+object|null getService (string $name, [string $class = ''], [string $path = ''], [array $params = array()])
 ```
 
 - `$name` — the name the service is stored under.
 - `$class` — the class name of the service.
 - `$path` — the path to the class file.
 - `$params` — constructor parameters for the service.
+
 
 ## Example
 

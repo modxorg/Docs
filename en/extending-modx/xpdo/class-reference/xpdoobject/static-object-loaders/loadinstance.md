@@ -7,15 +7,16 @@ _old_uri: "2.x/class-reference/xpdoobject/static-object-loaders/loadinstance"
 
 ## xPDOObject::\_loadInstance()
 
-This function is responsible for turning a result set row into an xPDOObject instance of the proper class.
+Turns a result set row into an `xPDOObject` instance of the appropriate class.
 
 ## Syntax
 
 ``` php
 static xPDOObject|null _loadInstance(
-   xPDO &$xpdo,
+   &$xpdo,
    string $className,
    mixed $criteria,
    array $row
 )
 ```
+

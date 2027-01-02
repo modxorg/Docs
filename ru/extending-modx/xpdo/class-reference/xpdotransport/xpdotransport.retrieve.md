@@ -5,18 +5,18 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.re
 
 ## xPDOTransport::retrieve
 
-Загружает или копирует архив транспортного пакета из исходного расположения в целевое. Аргумент `$state` указывает, упакован ли источник или распакован.
+Распаковывает архив транспортного пакета, уже находящийся на диске, в целевой каталог. Возвращает полученный объект `xPDOTransport` или `null`, если исходный файл отсутствует или целевой каталог недоступен для записи. `$state` указывает, упакован ли источник; метод ничего не скачивает.
 
 ## Синтаксис
 
 ```php
-boolean retrieve (xPDO &$xpdo, string $source, string $target, [integer $state = xPDOTransport::STATE_PACKED])
+xPDOTransport|null retrieve (xPDO &$xpdo, string $source, string $target, [integer $state = xPDOTransport::STATE_PACKED])
 ```
 
 ## Пример
 
 ```php
-xPDOTransport::retrieve($xpdo, 'https://example.com/my_package.transport.zip', MODX_CORE_PATH . 'packages/');
+$transport = xPDOTransport::retrieve($xpdo, MODX_CORE_PATH . 'packages/my_package.transport.zip', MODX_CORE_PATH . 'packages/');
 ```
 
 ## Смотрите также

@@ -7,19 +7,19 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getpackage"
 
 ## xPDO::getPackage
 
-Returns the name of the package a class belongs to, based on its fully-qualified name. Returns `null` if the class is not part of a registered package.
+Returns the name of the package a class belongs to, based on its fully-qualified name. Returns an empty string if the class is not part of a registered package.
 
 ## Syntax
 
 ``` php
-string|null getPackage (string $className)
+string getPackage (string $className)
 ```
 
 ## Example
 
 ``` php
 $package = $xpdo->getPackage('MODX\\Revolution\\modResource');
-// 'MODX\\Revolution'
+// 'MODX\\Revolution\\'
 ```
 
 ## See Also

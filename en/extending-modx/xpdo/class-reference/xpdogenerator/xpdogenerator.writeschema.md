@@ -22,14 +22,14 @@ boolean writeSchema (
 
 ## Example
 
-Generate the xml schema from an existing database. This also only generates XML for the tables prefixed with 'mydb\_'.
+Generate the XML schema from an existing database. The fifth argument (`$restrictPrefix`) limits the result to tables prefixed with `mydb_`.
 
 ``` php
-$xpdo= new \xPDO\xPDO('mysql:host=localhost;dbname=myolddatabase','username','password','mydb_');
+$xpdo= new \xPDO\xPDO('mysql:host=localhost;dbname=myolddatabase','username','password', array(xPDO::OPT_TABLE_PREFIX => 'mydb_'));
 $manager= $xpdo->getManager();
 $generator= $manager->getGenerator();
 
-$xml= $generator->writeSchema('/path/to/my/new/packagename.schema.xml','mypackage', 'xPDO\\Om\\xPDOObject','mydb_');
+$xml= $generator->writeSchema('/path/to/my/new/packagename.schema.xml','mypackage', 'xPDO\\Om\\xPDOObject', 'mydb_', true);
 ```
 
 Note: generating the XML schema doesn't generate the aggregate and composite relationships - just the field and object definitions. You'll need to specify those relationships yourself. See [Defining Relationships](extending-modx/xpdo/custom-models/defining-a-schema/relationships) for more details.

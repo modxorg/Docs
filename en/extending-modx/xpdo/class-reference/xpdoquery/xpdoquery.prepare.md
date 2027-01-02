@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdoquery/xpdoquery.prepare"
 
 ## xPDOQuery::prepare
 
-Prepares the query for execution by building its SQL string. Call this before `toSQL()` when debugging, or when you want the generated SQL before running the query.
+Builds the query's SQL string and returns a `PDOStatement`, or `null` if the query could not be prepared. It does not return the query, so you cannot chain it. Call it before `toSQL()` when you need the generated SQL before running the query.
 
 ## Syntax
 
 ``` php
-xPDOQuery prepare ([array $bindings = array()], [boolean $byValue = true], [boolean|integer $cacheFlag = null])
+PDOStatement|null prepare ([array $bindings = array()], [boolean $byValue = true], [boolean|integer $cacheFlag = null])
 ```
 
 ## Example

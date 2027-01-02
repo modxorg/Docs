@@ -5,12 +5,15 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.getgen
 
 ## xPDOManager::getGenerator
 
-Возвращает экземпляр [xPDOGenerator](extending-modx/xpdo/class-reference/xpdogenerator "xPDOGenerator"), специфичный для драйвера, для текущего соединения. Он используется для разбора схем в классы или для обратного проектирования схем из таблиц. Возвращает `null`, если класс генератора не удалось создать.
+Возвращает экземпляр [xPDOGenerator](extending-modx/xpdo/class-reference/xpdogenerator "xPDOGenerator"), специфичный для драйвера, для текущего соединения.
+
+- Класс разбирает схемы в классы и выполняет обратное проектирование схем из таблиц.
+- Если класс генератора не удалось загрузить, xPDO записывает ошибку в журнал; отсутствующий класс вызывает `Error`, а не возвращает `null`.
 
 ## Синтаксис
 
 ```php
-xPDOGenerator|null getGenerator ()
+xPDOGenerator getGenerator ()
 ```
 
 ## Пример

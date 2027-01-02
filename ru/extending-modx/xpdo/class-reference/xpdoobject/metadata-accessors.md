@@ -3,7 +3,7 @@ title: "Метаданные Accessors"
 translation: "extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors"
 ---
 
-В разработке
+Методы доступа к метаданным показывают схему класса, которую сгенерировал xPDO: столбцы, первичный ключ, внешние ключи и связи.
 
 1. [getSelectColumns](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getselectcolumns)
 2. [getPK](extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/getpk)

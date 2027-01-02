@@ -6,7 +6,10 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.setpackagemeta"
 
 ## xPDO::setPackageMeta
 
-Читает файл `metadata.{platform}.php` пакета и регистрирует его префикс PSR-4 в автозагрузчике Composer. Конверт метаданных (`version`, `namespace`, `namespacePrefix`, `class_map`) используется только при версии схемы `3.0` или выше; для более старых версий метод откатывается к устаревшей раскладке карты классов.
+Читает файл `metadata.{platform}.php` пакета и регистрирует его префикс PSR-4 в автозагрузчике Composer.
+
+Конверт метаданных содержит `version`, `namespace`, `namespacePrefix` и `class_map`. Он используется только при версии схемы `3.0` или выше; для более старых версий метод откатывается к устаревшей раскладке карты классов. Ключ `namespace` может присутствовать в конверте, но `setPackageMeta()` его не читает: префикс PSR-4 берётся из `namespacePrefix`.
+
 
 ## Синтаксис
 

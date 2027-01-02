@@ -6,15 +6,16 @@ _old_uri: "2.x/class-reference/xpdogenerator/xpdogenerator.getindex"
 
 ## xPDOGenerator::getIndex
 
-Returns the index definition for a parsed schema, used by the generator when reverse-engineering or emitting index metadata.
+Returns the index definition as an XML attribute string. In the MySQL generator, `PRI` becomes `pk`, `UNI` becomes `unique`, `MUL` becomes `index`; an unrecognized value produces an empty string.
 
 ## Syntax
 
 ``` php
-array|null getIndex (mixed $index)
+string getIndex (mixed $index)
 ```
 
 ## Example
+
 
 ``` php
 $generator = $manager->getGenerator();

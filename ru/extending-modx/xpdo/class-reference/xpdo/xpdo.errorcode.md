@@ -6,12 +6,16 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.errorcode"
 
 ## xPDO::errorCode
 
-Возвращает код ошибки SQLSTATE, связанный с последней операцией с базой данных, как это определено в спецификации PDO. Возвращает `null`, если ошибок не было.
+Возвращает код ошибки SQLSTATE последней операции с базой данных, как он определён в спецификации PDO:
+
+- `null` — ошибок не было;
+- `false` — не удалось установить соединение с базой данных.
+
 
 ## Синтаксис
 
 ```php
-string|null errorCode ()
+string|null|false errorCode ()
 ```
 
 ## Пример

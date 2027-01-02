@@ -6,15 +6,19 @@ _old_uri: "2.x/advanced-features/object-validation"
 
 ## What is Object Validation in xPDO?
 
-Object validation is done through `xPDO\Validation\xPDOValidator`, xPDO's validation class (MODX 3 swaps in `MODX\Revolution\Validation\modValidator`). It's automatically accessible from any `xPDOObject` via the [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator) method.
+xPDO validates objects with `xPDO\Validation\xPDOValidator` (MODX 3 swaps in `MODX\Revolution\Validation\modValidator`). Any `xPDOObject` exposes it through the [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator) method.
 
 ## How is it Done?
 
-Validation rules can be declared in the XML schema of an object, or attached at run time through [`addValidationRule()`](extending-modx/xpdo/class-reference/xpdoobject). Either way, `xPDOValidator::validate()` executes them and collects failure messages.
+Declare rules in the object's XML schema or attach them at run time with [`addValidationRule()`](extending-modx/xpdo/class-reference/xpdoobject). `xPDOValidator::validate()` runs them and collects failure messages.
+
+`xPDOObject::getValidator()` creates the validator lazily. Its constructor calls `_loadValidation(true)` immediately, so rules from the object map are loaded when you get the validator — before `validate()`.
+
+In MODX the validator is `modValidator` (selected via `xPDO::OPT_VALIDATOR_CLASS`). Its `validate()` passes every `message` through the MODX lexicon with `lexicon()`, so the `message` of a rule may be a lexicon key.
 
 ## Example Usage
 
-Rules are attached to a field, and the field must be declared in the same object. This model declares both `name` and `number`:
+A rule's `field` must exist on the same object. This model declares both `name` and `number`:
 
 ``` xml
 <model package="Test" baseClass="xPDO\Om\xPDOObject" platform="mysql" defaultEngine="InnoDB" version="3.0">
@@ -64,13 +68,13 @@ Validation only runs on fields that were changed on the object. An untouched obj
 
 ## Rules
 
-There are three different types of rules: `callable`, `preg_match`, and `xPDOValidationRule`.
+There are three types of rules: `callable`, `preg_match`, and `xPDOValidationRule`.
 
 ### The `callable` Rule
 
-A callable rule runs a PHP function you pass. In the `rule` attribute you name a global function, or a static method as `Class::method`. You cannot pass an object instance, because the name lives in XML.
+A callable rule runs a PHP function you provide. In the `rule` attribute you name a global function, or a static method as `Class::method`. You cannot pass an object instance, because the name lives in XML.
 
-The function receives two parameters: the current value of the field, and an array of the remaining attributes on the `rule` element. Return `true` to pass, `false` to fail. For example, a model with a rule as such:
+The function receives the field's current value and an array of the other `rule` attributes. Return `true` to pass, `false` to fail. For example:
 
 ``` php
 <rule field="number" name="callable2"
@@ -79,7 +83,7 @@ The function receives two parameters: the current value of the field, and an arr
 />
 ```
 
-Called with the code:
+Calling it:
 
 ``` php
 function myCallable($value, $parameters) {
@@ -110,7 +114,7 @@ A `preg_match` rule is a regular expression that must match the field for the ob
     message="Does not contain the string 'php'." />
 ```
 
-And in the PHP:
+In PHP:
 
 ``` php
 $obj->set('name','test');

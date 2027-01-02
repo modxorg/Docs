@@ -6,15 +6,16 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.comparesignature"
 
 ## xPDOTransport::compareSignature
 
-Compares two package signatures and returns `-1`, `0` or `1` depending on whether the first is lower than, equal to, or higher than the second.
+Compares two package signatures. When the package names match, it returns the result of `version_compare()`: `-1`, `0` or `1`. When the names differ, it returns `false`.
 
 ## Syntax
 
 ``` php
-integer compareSignature (string $signature1, string $signature2)
+integer|false compareSignature (string $signature1, string $signature2)
 ```
 
 ## Example
+
 
 ``` php
 $result = xPDOTransport::compareSignature('my_package-1.0.0-pl', 'my_package-1.0.0-beta');

@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.store"
 
 ## xPDOTransport::store
 
-Stores the transport at the given location, writing its manifest and any preserved files. Returns `true` on success, `false` on failure.
+In xPDO 3.2.0 this method is a stub: it ignores `$location`, writes nothing and always returns `false`. To actually save the package, call `writeManifest()` and `pack()`.
 
 ## Syntax
 
@@ -17,10 +17,13 @@ boolean store (string $location)
 ## Example
 
 ``` php
-$transport->store(MODX_CORE_PATH . 'packages/');
+// store() does not save anything; use these instead:
+$transport->writeManifest();
+$transport->pack();
 ```
 
 ## See Also
 
+- [xPDOTransport.writeManifest](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.writemanifest "xPDOTransport.writeManifest")
 - [xPDOTransport.pack](extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.pack "xPDOTransport.pack")
 - [xPDOTransport](extending-modx/xpdo/class-reference/xpdotransport "xPDOTransport")

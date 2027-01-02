@@ -15,7 +15,11 @@ Adds a join clause to the query with an explicit join type. The dedicated method
 xPDOQuery join (string $class, [string $alias = ''], [string $type = xPDOQuery::SQL_JOIN_CROSS], [mixed $conditions = array()], [string $conjunction = xPDOQuery::SQL_AND], [mixed $binding = null], [integer $condGroup = 0])
 ```
 
-`$type` accepts the class constants `SQL_JOIN_CROSS`, `SQL_JOIN_LEFT`, `SQL_JOIN_RIGHT`, `SQL_JOIN_NATURAL_LEFT`, `SQL_JOIN_NATURAL_RIGHT` and `SQL_JOIN_STRAIGHT`.
+`$type` accepts:
+
+- the class constants `SQL_JOIN_CROSS`, `SQL_JOIN_LEFT`, `SQL_JOIN_RIGHT`, `SQL_JOIN_NATURAL_LEFT`, `SQL_JOIN_NATURAL_RIGHT` and `SQL_JOIN_STRAIGHT`;
+- a raw SQL join string such as `'LEFT OUTER JOIN'` — MODX uses that form in `Processors/Security/User/GetList.php:93`.
+
 
 ## Example
 

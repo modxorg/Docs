@@ -6,8 +6,6 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.tojson"
 
 ## xPDO::toJSON
 
-Преобразует массив PHP в строку в кодировке JSON.
-
 ## Синтаксис
 
 ```php
@@ -19,7 +17,7 @@ string toJSON (array $array)
 ```php
 $ar = array('name' => 'John');
 $str = $xpdo->toJSON($ar);
-echo $str; // prints: {name:"John"}
+echo $str; // prints: {"name":"John"}
 ```
 
 ## Смотрите также

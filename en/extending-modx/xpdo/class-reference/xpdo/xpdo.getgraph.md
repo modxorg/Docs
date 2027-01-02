@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getgraph"
 
 ## xPDO::getGraph
 
-Walks the aggregate and composite relationships of a class and returns a nested graph of related classes, up to a given depth. This is the map behind `getCollectionGraph()` and `getGraph()` on an object.
+Walks the aggregate and composite relationships of a class and returns a nested graph of related classes, up to a given depth. This is the graph used by `getGraph()` on an object; `getCollectionGraph()` receives its graph from the caller.
 
 ## Syntax
 
@@ -17,7 +17,8 @@ array getGraph (string $className, [integer $depth = 3], [array &$parents = arra
 
 - `$className` — the class to start from.
 - `$depth` — how many levels of relations to include.
-- `$parents` / `$visited` — internal bookkeeping used to prevent cycles.
+- `$parents` / `$visited` — internal bookkeeping that prevents cycles.
+
 
 ## Example
 

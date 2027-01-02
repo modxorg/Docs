@@ -14,10 +14,10 @@ If none are found, returns an empty array.
 ## Syntax
 
 ``` php
-array getCollectionGraph (string $className, array|str $graph, [xPDOCriteria|array|str|int $criteria = null], [bool $cacheFlag = true])
+array getCollectionGraph (string $className, array|str $graph, [xPDOCriteria|array|str|int $criteria = null], [bool|int $cacheFlag = true])
 ```
 
-Remember, if you are using xPDO map and class files that were generated from XML schema, the classname is **not** the same as your table name. If in doubt, have a look at the schema XML file, e.g.
+When xPDO map and class files come from an XML schema, the class name is **not** the same as the table name. Check the schema XML file:
 
 ``` php
 <object class="MyClassName" table="my_class_name" extends="xPDOObject">
@@ -37,11 +37,11 @@ foreach ($boxes as $box) {
 ```
 
 **No additional queries**
-The main benefit of using getCollectionGraph is to retrieve data from related tables in a single query. No additional queries are executed when `getMany()` or `getOne()` are called on the related objects that are already loaded from the $graph. Graph's are a useful alternative to using xPDO joins.
+The main benefit of using getCollectionGraph is to retrieve data from related tables in a single query. No additional queries are executed when `getMany()` or `getOne()` are called on the related objects that are already loaded from the $graph. Graphs are a useful alternative to xPDO joins.
 
 ## Debugging
 
-There are a couple caveats to keep in mind when using getCollectionGraph. You can't use the traditional "prepare" and "toSQL" methods. Consider the following code:
+You can't use the traditional "prepare" and "toSQL" methods:
 
 ``` php
 $criteria['modResource.id:IN'] = array(1,2,3);
@@ -52,9 +52,9 @@ print $criteria->toSQL();
 $pages = $modx->getCollectionGraph('modResource', '{"TemplateVarResources":{"TemplateVar":{}}}', $criteria);
 ```
 
-If you look at the query, you'll see there is nothing inherent in the $criteria object that specifies a JOIN. You're specifying columns in multiple tables (modResource and TemplateVarResources), but if you look at the query when you use the toSQL() method, you'll find that the query will not execute.
+The `$criteria` object contains no JOIN instruction: it only names columns from `modResource` and `TemplateVarResources`. SQL printed with `toSQL()` will not execute.
 
-The join on the related tables occurs in this case when the getCollectionGraph() function is executed, so trying to print the SQL prior to that moment will not produce an accurate result.
+`getCollectionGraph()` adds the join to related tables when it runs, so SQL printed earlier is not accurate.
 
 ## See Also
 

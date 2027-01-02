@@ -6,17 +6,17 @@ translation: "extending-modx/xpdo/class-reference/xpdoquery/xpdoquery.leftjoin"
 
 ## xPDOQuery::leftJoin
 
-Добавляет предложение `LEFT JOIN` к запросу.
+Добавляет `LEFT JOIN` в запрос.
 
 ## Синтаксис
 
 ```php
-void leftJoin ( $class, [ $alias = ''], [ $conditions = array ()], [ $conjunction = xPDOQuery::SQL_AND], [ $binding = null], [ $condGroup = 0])
+xPDOQuery leftJoin ( $class, [ $alias = ''], [ $conditions = array ()], [ $conjunction = xPDOQuery::SQL_AND], [ $binding = null], [ $condGroup = 0])
 ```
 
 ## Пример
 
-Выберите все коробки и имя владельца.
+Получите все коробки и имя владельца.
 
 ```php
 $query = $xpdo->newQuery('Box');

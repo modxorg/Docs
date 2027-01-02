@@ -7,7 +7,7 @@ _old_uri: "2.x/class-reference/xpdoobject/related-object-accessors/addone"
 
 ## xPDOObject::addOne()
 
-Adds an object related to this instance by a foreign key relationship.
+Adds an object related to this instance through a foreign key.
 
 ## Syntax
 
@@ -35,19 +35,20 @@ $person->save(); // will save both person and rank
 
 ## Troubleshooting
 
-If you're having trouble using this function, it's helpful to increase the logging level:
+If the call fails, raise the logging level:
 
 ``` php
 $modx->setLogLevel(4); // show all debugging info
 ```
 
-If you are getting errors like the following:
+If you get this error:
 
 ``` php
 Foreign key definition for class , alias XXXXX not found, or cardinality is not 'one'.
 ```
 
-then you should probably be using [addMany()](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany) instead. Check your XML schema file for the object which is attempting to run addOne and verify that the relationship to the object you are trying to add is defined with cardinality="one".
+- You may need [addMany()](extending-modx/xpdo/class-reference/xpdoobject/related-object-accessors/addmany) instead.
+- In the XML schema for the class calling `addOne()`, check that the relation to the object you add has `cardinality="one"`.
 
 ## See Also
 

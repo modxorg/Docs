@@ -1,13 +1,13 @@
 ---
 title: "xPDO.literal"
-description: "Escape a value for use as a literal in SQL."
+description: "Trim quote and escape characters from a string."
 _old_id: "1844"
 _old_uri: "2.x/class-reference/xpdo/xpdo.literal"
 ---
 
 ## xPDO::literal
 
-Escapes a value for use as a string literal in SQL. This is a lower-level helper used when building raw SQL; prefer prepared statements and bound parameters wherever possible.
+Trims quote and escape characters from both ends of a string, so the value can go into raw SQL as an already-unquoted identifier or literal. It does **not** escape or quote the value and must not be used to sanitize user input. Use prepared statements with bound parameters wherever possible.
 
 ## Syntax
 
@@ -18,7 +18,8 @@ string literal (string $string)
 ## Example
 
 ``` php
-$sql = 'SELECT * FROM my_table WHERE name = ' . $xpdo->literal($name);
+$tableName = $xpdo->literal($xpdo->getTableName('Box'));
+$sql = 'SELECT * FROM ' . $tableName;
 ```
 
 ## See Also

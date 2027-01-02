@@ -7,14 +7,14 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.copyfile"
 
 ## xPDOCacheManager::copyFile
 
-Copies a file from a source file to a target directory. Takes the following options as an optional 3rd parameter:
+Copies a source file into a target directory. Options go in the optional third argument:
 
-- `copy_newer_only` - If the source file is older than the target, it will not copy the file.
-- `copy_preserve_permissions` - xPDO will attempt to copy over the permission structure from the source file to the target. Defaults to false.
-- `copy_preserve_filemtime` - xPDO will attempt to copy over the modified time from the source file to the target file. Defaults to true.
-- `copy_return_file_stat` - Setting to true will return the php [stat()](http://www.php.net/stat) information in the return array. Defaults to false.
-- `new_folder_permissions` - The permissions to set any new directories to that were created in the target. (Can also be the 4th parameter of copyFile.) Defaults to 0775.
-- `new_file_permissions` - The permissions to set the new file to if  `copy_preserve_permissions` is false. Defaults to 0664.
+- `copy_newer_only` - Skip the copy when the source is older than the target.
+- `copy_preserve_permissions` - When true, xPDO skips chmod; the source permissions are **not** copied. Defaults to `false`.
+- `copy_preserve_filemtime` - Copy the modification time from the source if possible. Defaults to `true`.
+- `copy_return_file_stat` - Return PHP [stat()](http://www.php.net/stat) data in the result array. Defaults to `false`.
+- `new_folder_permissions` - Permissions for new directories in the target; also accepted as the fourth argument of `copyFile()`. Defaults to the umask-derived value (`0755` with umask `022`), not a hard-coded constant.
+- `new_file_permissions` - Permissions for the new file when `copy_preserve_permissions` is false. Defaults to the umask-derived value (`0644` with umask `022`).
 
 ## Syntax
 
@@ -23,8 +23,6 @@ boolean|array copyFile (string $source, string $target, [array $options = array(
 ```
 
 ## Example
-
-Copy a file:
 
 ``` php
 $xpdo->cacheManager->copyFile('/my/path/to/file.txt','/my/new/path/dir/');

@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.copytree"
 
 ## xPDOCacheManager::copyTree
 
-Recursively copies a directory tree from a source directory to a target directory. Allows the following options:
+Recursively copies a directory tree into the target directory. Options:
 
-- `new_folder_permissions` - The permissions to set any new directories to that were created in the target. (Can also be the 4th parameter of copyFile.) Defaults to 0775.
-- `new_file_permissions` - The permissions to set the new file to if `copy_preserve_permissions` is false. Defaults to 0664.
-- `copy_exclude_items` - An array of names of files to skip.
-- `copy_exclude_patterns` - An array or string of patterns to exclude by.
+- `new_folder_permissions` - Permissions for new directories in the target. Defaults to the umask-derived value (`0755` with umask `022`).
+- `new_file_permissions` - Permissions for new files when `copy_preserve_permissions` is false. Defaults to the umask-derived value (`0644` with umask `022`). Also accepted as the fourth argument of `copyTree()` — in `copyFile()` the fourth argument is `new_folder_permissions`.
+- `copy_exclude_items` - An array of file names to skip.
+- `copy_exclude_patterns` - An array or string of patterns to exclude.
 
 ## Syntax
 
@@ -21,8 +21,6 @@ array|boolean copyTree (string $source, string $target, [array $options = array(
 ```
 
 ## Example
-
-Copy a directory:
 
 ``` php
 $xpdo->cacheManager->copyTree('/my/old/dir/','/my/new/dir/');

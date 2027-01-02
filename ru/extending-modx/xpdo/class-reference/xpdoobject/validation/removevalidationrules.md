@@ -6,13 +6,13 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/validation/removeva
 
 ## xPDOObject::removeValidationRules()
 
-Удаляет одно или несколько правил проверки из этого экземпляра.
-
 ## Синтаксис
 
 ```php
 void removeValidationRules ([string $field = null], [array $rules = array()])
 ```
+
+`$field` очищает все правила поля. Непустой `$rules` удаляет только названные правила. Без аргументов метод очищает все правила объекта.
 
 ## Примеры
 

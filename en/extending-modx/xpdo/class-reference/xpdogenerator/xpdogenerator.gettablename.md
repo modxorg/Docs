@@ -6,12 +6,12 @@ _old_uri: "2.x/class-reference/xpdogenerator/xpdogenerator.gettablename"
 
 ## xPDOGenerator::getTableName
 
-Returns the database table name for a class name, applying a table prefix. When `$prefixRequired` is true, the prefix must be present for a name to be returned.
+Returns the table name derived from `$string` by stripping `$prefix`, not by applying it. When `$prefixRequired` is true and the prefix is absent, an empty string is returned.
 
 ## Syntax
 
 ``` php
-string|null getTableName (string $string, [string $prefix = ''], [boolean $prefixRequired = false])
+string getTableName (string $string, [string $prefix = ''], [boolean $prefixRequired = false])
 ```
 
 ## Example

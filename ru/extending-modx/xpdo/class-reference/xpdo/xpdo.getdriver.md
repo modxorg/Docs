@@ -1,17 +1,17 @@
 ---
 title: "xPDO.getDriver"
-description: "Получает имя текущего PDO-драйвера."
+description: "Получает объект текущего драйвера базы данных."
 translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getdriver"
 ---
 
 ## xPDO::getDriver
 
-Возвращает имя PDO-драйвера, который в данный момент используется экземпляром xPDO, например `mysql`.
+Возвращает объект `xPDO\Om\xPDODriver`, который использует экземпляр xPDO. Чтобы узнать имя драйвера (например, `mysql`), прочитайте `$xpdo->getOption('dbtype')`.
 
 ## Синтаксис
 
 ``` php
-string|null getDriver ()
+xPDO\Om\xPDODriver|null getDriver ()
 ```
 
 ## Пример

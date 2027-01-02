@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/
 
 ## xPDOObject::getFieldName()
 
-Получает имя поля, представленное в контейнере базы данных. Это получает имя поля, полностью уточненное либо по имени таблицы объектов, либо по указанному псевдониму, и правильно заключенное в кавычки.
+Возвращает имя поля, как оно представлено в базе данных: с указанием таблицы объекта или псевдонима `$alias` и заключённое в кавычки.
 
 ## Синтаксис
 
 ```php
-string getFieldName (string $k, [string $alias = null])
+string|null getFieldName (string $k, [string $alias = null])
 ```
 
 ## Примеры

@@ -6,7 +6,7 @@ _old_uri: "2.x/class-reference/xpdoobject/validation/loadvalidation"
 
 ## xPDOObject::_loadValidation
 
-Loads the validation rules defined for the object's class into the validator. Called automatically by [getValidator()](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator "getValidator") the first time validation is needed; pass `true` to force a reload.
+Loads the class's validation rules into the validator. The validator's constructor calls this method, not the body of `getValidator()`; pass `true` to force a reload.
 
 ## Syntax
 

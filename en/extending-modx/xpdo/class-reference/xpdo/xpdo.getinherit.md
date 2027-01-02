@@ -7,7 +7,11 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getinherit"
 
 ## xPDO::getInherit
 
-Returns the inheritance mode of a class: `'single'` for single-table inheritance (derivative classes stored in the same table and distinguished by `class_key`), `'multiple'` for class-table inheritance, or an empty string when the class does not inherit.
+Returns the inheritance mode of a class:
+
+- `'single'` — single-table inheritance: derivative classes share a table and are distinguished by `class_key`.
+- `'multiple'` — class-table inheritance.
+- `'none'` — the class does not inherit.
 
 ## Syntax
 

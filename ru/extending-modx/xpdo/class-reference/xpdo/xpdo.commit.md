@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.commit"
 
 ## xPDO::commit
 
-Смотри <http://php.net/manual/en/function.pdo-commit.php>
+Возвращает `false`, если не удалось установить соединение. Подробнее — в описании [`PDO::commit()`](http://php.net/manual/en/function.pdo-commit.php).
 
 ## Синтаксис
 
 ```php
-void commit ()
+boolean commit ()
 ```
 
 ## Пример

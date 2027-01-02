@@ -7,18 +7,23 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.addderivativecriteria"
 
 ## xPDO::addDerivativeCriteria
 
-Adds a `class_key` condition to criteria for classes that use single-table inheritance. When a parent class is marked `inherit="single"`, its derivative classes are stored in the same table and distinguished by `class_key`; this method ensures queries against the parent only return rows of the requested class.
+Adds a `class_key` condition to criteria for classes that use single-table inheritance.
+
+When a parent class is marked `inherit="single"`, its derivative classes are stored in the same table and distinguished by `class_key`. This method ensures queries against the parent only return rows of the requested class.
 
 ## Syntax
 
 ``` php
-mixed addDerivativeCriteria (string $className, mixed $criteria)
+xPDO\Om\xPDOQuery addDerivativeCriteria (string $className, xPDO\Om\xPDOQuery $criteria)
 ```
+
+If `$criteria` is not an `xPDOQuery`, it is returned unchanged and no filters are added.
 
 ## Example
 
 ``` php
-$criteria = $xpdo->addDerivativeCriteria('modResource', array('parent' => 12));
+$criteria = $xpdo->newQuery('modResource', array('parent' => 12));
+$criteria = $xpdo->addDerivativeCriteria('modResource', $criteria);
 $resources = $xpdo->getCollection('modResource', $criteria);
 ```
 

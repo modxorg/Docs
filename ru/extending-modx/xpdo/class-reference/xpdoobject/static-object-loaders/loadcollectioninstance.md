@@ -1,6 +1,6 @@
 ---
 title: "_loadCollectionInstance"
-description: "Эта функция отвечает за загрузку экземпляра xPDOObject в коллекцию."
+description: "Загружает экземпляр `xPDOObject` в коллекцию."
 translation: "extending-modx/xpdo/class-reference/xpdoobject/static-object-loaders/loadcollectioninstance"
 ---
 
@@ -18,6 +18,7 @@ static boolean _loadCollectionInstance(
    mixed $criteria,
    array $row,
    boolean $fromCache,
-   boolean|integer $cacheFlag
+   boolean|integer $cacheFlag = true
 )
 ```
+

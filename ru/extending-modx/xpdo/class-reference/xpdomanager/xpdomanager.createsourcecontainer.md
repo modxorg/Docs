@@ -6,16 +6,16 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.create
 
 ## xPDOManager::createSourceContainer()
 
-Создает физический контейнер данных, представленный источником данных.
+Создаёт физический контейнер данных, представленный источником данных. Аргумент `$dsnArray` — это массив параметров соединения, полученный из строки DSN через `xPDO::parseDSN()`, а не сама строка DSN.
 
 ## Синтаксис
 
 ```php
-void createSourceContainer (
-   $dsn,
-   [$username = ''],
-   [$password = ''],
-   [$containerOptions = null]
+boolean createSourceContainer (
+   $dsnArray = null,
+   [$username = null],
+   [$password = null],
+   [$containerOptions = array()]
 )
 ```
 
@@ -27,5 +27,5 @@ void createSourceContainer (
 $newDatabaseName = 'MyDatabase';
 $dsn = 'mysql:host=localhost;dbname='.$newDatabaseName.';charset=utf8';
 $manager = $xpdo->getManager();
-$manager->createSourceContainer($dsn,'myusername','mypassword');
+$manager->createSourceContainer(xPDO::parseDSN($dsn),'myusername','mypassword');
 ```

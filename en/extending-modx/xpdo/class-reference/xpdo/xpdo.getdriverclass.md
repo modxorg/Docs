@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.getdriverclass"
 
 ## xPDO::getDriverClass
 
-Returns the fully-qualified name of the driver-specific class for a given base class. For example, the driver class of `xPDO\Om\xPDOManager` on MySQL is `xPDO\Om\mysql\xPDOManager`.
+Returns the fully-qualified name of the driver-specific class for a given base class. For example, the driver class of `xPDO\Om\xPDOManager` on MySQL is `xPDO\Om\mysql\xPDOManager`. Returns `false` if that class does not exist.
 
 ## Syntax
 
 ``` php
-string getDriverClass (string $class)
+string|false getDriverClass (string $class)
 ```
 
 ## Example

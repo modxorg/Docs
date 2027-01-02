@@ -6,12 +6,12 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.getgenerator"
 
 ## xPDOManager::getGenerator
 
-Returns the driver-specific [xPDOGenerator](extending-modx/xpdo/class-reference/xpdogenerator "xPDOGenerator") instance for this connection, used to parse schemas into classes or reverse-engineer schemas from tables. Returns `null` if the generator class cannot be instantiated.
+Returns the driver-specific [xPDOGenerator](extending-modx/xpdo/class-reference/xpdogenerator "xPDOGenerator") instance for this connection, used to parse schemas into classes or reverse-engineer schemas from tables. If the generator class cannot be loaded, xPDO logs an error; a missing class raises an `Error`, not `null`.
 
 ## Syntax
 
 ``` php
-xPDOGenerator|null getGenerator ()
+xPDOGenerator getGenerator ()
 ```
 
 ## Example

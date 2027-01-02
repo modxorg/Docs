@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.removecollection"
 
 ## xPDO::removeCollection
 
-Удаляет все объекты класса `$className`, соответствующие `$criteria`. Возвращает количество удалённых строк или `false` в случае ошибки.
+Удаляет все объекты класса `$className`, соответствующие `$criteria`. Возвращает количество удалённых строк или `false` при ошибке. После успешного удаления вызывается опция `callback_on_remove`, если она является вызываемой.
 
 ## Синтаксис
 

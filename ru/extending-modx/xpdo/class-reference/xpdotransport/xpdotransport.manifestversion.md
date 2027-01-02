@@ -5,15 +5,21 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.ma
 
 ## xPDOTransport::manifestVersion
 
-Читает версию, зафиксированную в массиве манифеста транспорта. Возвращает строку версии или `null`, если манифест её не содержит.
+Возвращает версию структуры манифеста транспорта:
+
+- значение ключа версии, если оно есть;
+- `0.2` — массив с контейнерами без ключа версии;
+- `0.1` — остальные массивы;
+- `false` — аргумент не массив.
 
 ## Синтаксис
 
 ``` php
-string|null manifestVersion (array $manifest)
+string|false manifestVersion (array $manifest)
 ```
 
 ## Пример
+
 
 ``` php
 $version = xPDOTransport::manifestVersion($manifest);

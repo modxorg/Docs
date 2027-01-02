@@ -6,19 +6,19 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getpackage"
 
 ## xPDO::getPackage
 
-Возвращает имя пакета, к которому принадлежит класс, на основе его полного имени. Возвращает `null`, если класс не входит в зарегистрированный пакет.
+Возвращает имя пакета, к которому принадлежит класс, на основе его полного имени. Возвращает пустую строку, если класс не входит в зарегистрированный пакет.
 
 ## Синтаксис
 
 ```php
-string|null getPackage (string $className)
+string getPackage (string $className)
 ```
 
 ## Пример
 
 ```php
 $package = $xpdo->getPackage('MODX\\Revolution\\modResource');
-// 'MODX\\Revolution'
+// 'MODX\\Revolution\\'
 ```
 
 ## Смотрите также

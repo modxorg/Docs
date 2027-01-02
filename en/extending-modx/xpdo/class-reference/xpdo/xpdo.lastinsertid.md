@@ -7,12 +7,12 @@ _old_uri: "2.x/class-reference/xpdo/xpdo.lastinsertid"
 
 ## xPDO::lastInsertId
 
-Returns the ID of the last row inserted into the database by the current connection, or `false` if no insert has occurred. For tables with a sequence, the sequence name may be passed as an argument.
+Returns the ID of the last row inserted by the current connection, or `false` if no connection is available. The method takes no arguments.
 
 ## Syntax
 
 ``` php
-string|boolean lastInsertId ([string $name = null])
+string|boolean lastInsertId ()
 ```
 
 ## Example

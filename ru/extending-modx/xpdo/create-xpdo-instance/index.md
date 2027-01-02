@@ -5,17 +5,16 @@ translation: "extending-modx/xpdo/create-xpdo-instance"
 
 При работе с xPDO внутри MODX класс `modX` (обычно доступен как `$modx` или `$this->modx`) уже является экземпляром xPDO, поэтому отдельный экземпляр создавать не нужно.
 
-Если вы используете xPDO отдельно или хотите создать дополнительные экземпляры, используйте сведения на этой странице.
-
 Сигнатура конструктора:
 
 ``` php
-$xpdo= new xPDO($dsn, $username= '', $password= '', $options= array(), $driverOptions= null)
+$xpdo = new \xPDO\xPDO($dsn, $username = '', $password = '', $options = array(), $driverOptions = null)
 ```
 
 ## Параметры
 
-Как видно, у конструктора 5 параметров. Обязателен только первый:
+
+У конструктора пять параметров, обязателен только первый:
 
 ### $dsn
 
@@ -23,7 +22,7 @@ $xpdo= new xPDO($dsn, $username= '', $password= '', $options= array(), $driverOp
 
 > mysql:host=MYHOSTNAME;dbname=MYDBNAME;charset=MYCHARSET
 
-Вам нужно подставить hostname, имя базы и charset. Подробнее на странице [PDO в PHP.net](http://php.net/manual/en/pdo.construct.php).
+Подставьте имя хоста, имя базы и кодировку. Подробнее — [PDO в PHP.net](http://php.net/manual/en/pdo.construct.php).
 
 ### $username и $password
 
@@ -32,6 +31,9 @@ $xpdo= new xPDO($dsn, $username= '', $password= '', $options= array(), $driverOp
 ### $options
 
 Сюда вы передаёте массив опций, специфичных для xPDO.
+
+> [!NOTE]
+> В xPDO 3.x четвёртый аргумент имеет тип `array|ContainerInterface`. Предпочтительный способ — передать `Symfony\Component\DependencyInjection\ContainerInterface` с ключом `config`; обычный массив оставлен для обратной совместимости и устарел. MODX 3 всегда передаёт DI-контейнер.
 
 Часть параметров xPDO использует пользовательские константы, в том числе (список неполный):
 
@@ -62,7 +64,7 @@ $xpdo= new xPDO($dsn, $username= '', $password= '', $options= array(), $driverOp
 
 ### $driverOptions
 
-Необязательный массив опций PDO, специфичных для драйвера. Подробнее [здесь](http://us.php.net/manual/en/pdo.drivers.php).
+Необязательный массив опций PDO, специфичных для драйвера. Подробнее — [драйверы PDO](http://us.php.net/manual/en/pdo.drivers.php).
 
 ## Смотрите также
 
@@ -71,8 +73,4 @@ $xpdo= new xPDO($dsn, $username= '', $password= '', $options= array(), $driverOp
 - [Подключения к базе данных и xPDO](extending-modx/xpdo/create-xpdo-instance/connections "Database Connections and xPDO")
 - [Гидратация полей](extending-modx/xpdo/create-xpdo-instance/hydrating-fields "Hydrating Fields")
 - [Валидация объектов](extending-modx/xpdo/custom-models/validation "Object Validation")
-- [Пользовательские загрузчики объектов](xpdo/extending-your-xpdo-model/overriding-derived-behavior/using-custom-object-loaders "Using Custom Object Loaders")
-
-### Дополнительно об опциях
-
-1. [Гидратация полей](extending-modx/xpdo/create-xpdo-instance/hydrating-fields)
+- [Пользовательские загрузчики объектов](../custom-object-loaders "Using Custom Object Loaders")

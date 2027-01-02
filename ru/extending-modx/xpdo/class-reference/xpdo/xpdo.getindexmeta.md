@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getindexmeta"
 
 ## xPDO::getIndexMeta
 
-Возвращает метаданные индексов для класса с ключами по именам индексов. Каждая запись перечисляет индексированные столбцы и указывает, является ли индекс первичным и/или уникальным.
+Возвращает метаданные индексов для класса с ключами по именам индексов. Каждая запись перечисляет индексированные столбцы и указывает, является ли индекс первичным и/или уникальным. Без определённых индексов метод возвращает пустой массив.
 
 ## Синтаксис
 
 ``` php
-array|null getIndexMeta (string $className)
+array getIndexMeta (string $className)
 ```
 
 ## Пример
@@ -19,6 +19,7 @@ array|null getIndexMeta (string $className)
 ``` php
 $indexes = $xpdo->getIndexMeta('modResource');
 ```
+
 
 ## Смотрите также
 

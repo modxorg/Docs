@@ -3,26 +3,32 @@ title: "xPDOCacheManager"
 translation: "extending-modx/xpdo/class-reference/xpdocachemanager"
 ---
 
-`xPDOCacheManager` обрабатывает все алгоритмы и методы кэширования в xPDO.
+`xPDO\Cache\xPDOCacheManager` реализует кэширование в xPDO.
 
 1. [xPDOCacheManager.add](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.add)
-2. [xPDOCacheManager.copyFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.copyfile)
-3. [xPDOCacheManager.copyTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.copytree)
-4. [xPDOCacheManager.delete](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.delete)
-5. [xPDOCacheManager.deleteTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.deletetree)
-6. [xPDOCacheManager.endsWith](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.endswith)
-7. [xPDOCacheManager.escapeSingleQuotes](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.escapesinglequotes)
-8. [xPDOCacheManager.generateObject](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.generateobject)
-9. [xPDOCacheManager.get](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.get)
-10. [xPDOCacheManager.getCachePath](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getcachepath)
-11. [xPDOCacheManager.getCacheProvider](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getcacheprovider)
-12. [xPDOCacheManager.getOption](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getoption)
-13. [xPDOCacheManager.matches](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.matches)
-14. [xPDOCacheManager.replace](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.replace)
-15. [xPDOCacheManager.set](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.set)
-16. [xPDOCacheManager.writeFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.writefile)
-17. [xPDOCacheManager.writeTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.writetree)
+2. [xPDOCacheManager.clean](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.clean)
+3. [xPDOCacheManager.copyFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.copyfile)
+4. [xPDOCacheManager.copyTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.copytree)
+5. [xPDOCacheManager.delete](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.delete)
+6. [xPDOCacheManager.deleteTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.deletetree)
+7. [xPDOCacheManager.endsWith](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.endswith)
+8. [xPDOCacheManager.escapeSingleQuotes](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.escapesinglequotes)
+9. [xPDOCacheManager.generateObject](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.generateobject)
+10. [xPDOCacheManager.get](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.get)
+11. [xPDOCacheManager.getCachePath](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getcachepath)
+12. [xPDOCacheManager.getCacheProvider](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getcacheprovider)
+13. [xPDOCacheManager.getFilePermissions](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getfilepermissions)
+14. [xPDOCacheManager.getFolderPermissions](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getfolderpermissions)
+15. [xPDOCacheManager.getOption](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.getoption)
+16. [xPDOCacheManager.lockFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.lockfile)
+17. [xPDOCacheManager.matches](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.matches)
+18. [xPDOCacheManager.refresh](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.refresh)
+19. [xPDOCacheManager.replace](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.replace)
+20. [xPDOCacheManager.set](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.set)
+21. [xPDOCacheManager.unlockFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.unlockfile)
+22. [xPDOCacheManager.writeFile](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.writefile)
+23. [xPDOCacheManager.writeTree](extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemanager.writetree)
 
 ## Смотрите также
 
--   [Caching](extending-modx/xpdo/caching "Caching")
+-   [Кэширование](extending-modx/xpdo/caching "Caching")

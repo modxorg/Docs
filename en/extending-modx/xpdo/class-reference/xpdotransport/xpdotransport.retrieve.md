@@ -6,18 +6,18 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.retrieve"
 
 ## xPDOTransport::retrieve
 
-Downloads or copies a transport archive from a source location to a target location. The `$state` argument indicates whether the source is packed or unpacked.
+Unpacks a transport archive already on disk into the target directory. Returns the resulting `xPDOTransport` object, or `null` when the source file is missing or the target is not writable. `$state` indicates whether the source is packed; nothing is downloaded.
 
 ## Syntax
 
 ``` php
-boolean retrieve (xPDO &$xpdo, string $source, string $target, [integer $state = xPDOTransport::STATE_PACKED])
+xPDOTransport|null retrieve (xPDO &$xpdo, string $source, string $target, [integer $state = xPDOTransport::STATE_PACKED])
 ```
 
 ## Example
 
 ``` php
-xPDOTransport::retrieve($xpdo, 'https://example.com/my_package.transport.zip', MODX_CORE_PATH . 'packages/');
+$transport = xPDOTransport::retrieve($xpdo, MODX_CORE_PATH . 'packages/my_package.transport.zip', MODX_CORE_PATH . 'packages/');
 ```
 
 ## See Also

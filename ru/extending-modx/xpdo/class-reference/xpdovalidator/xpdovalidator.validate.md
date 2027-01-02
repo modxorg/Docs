@@ -6,7 +6,7 @@ translation: "extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.va
 
 ## xPDOValidator::validate
 
-Выполняет проверку для объекта, прикрепленного к этому валидатору. Может также принимать массив параметров для передачи в правило проверки.
+Выполняет проверку объекта, прикреплённого к валидатору. Необязательный массив `$parameters` принимает ключи `stopOnFail` и `stopOnRuleFail` — они останавливают проверку при первой же ошибке в поле или в правиле.
 
 ## Синтаксис
 
@@ -16,11 +16,9 @@ boolean validate ([array $parameters = array()])
 
 ## Пример
 
-Проверьте, не произошли ли какие-либо ошибки проверки.
-
 ```php
 $validator = $obj->getValidator();
-if ($validator->validate()) {
+if (!$validator->validate()) {
    echo 'Errors occurred!';
 }
 ```

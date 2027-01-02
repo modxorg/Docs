@@ -20,8 +20,10 @@ __construct (xPDO &$xpdo, string $signature, string $path, [array $options = arr
 ## Example
 
 ``` php
-$transport = $manager->getTransport('my_package', MODX_CORE_PATH . 'packages/');
+$transport = new \xPDO\Transport\xPDOTransport($xpdo, 'my_package-1.0.0-pl', MODX_CORE_PATH . 'packages/');
 ```
+
+In xPDO 3.2.0, `xPDOManager::getTransport()` takes no arguments, so it cannot create a transport with a signature or path.
 
 ## See Also
 

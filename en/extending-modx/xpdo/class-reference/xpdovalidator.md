@@ -8,8 +8,10 @@ _old_uri: "2.x/class-reference/xpdovalidator"
 
 1. [xPDOValidator.addMessage](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.addmessage)
 2. [xPDOValidator.getMessages](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.getmessages)
-3. [xPDOValidator.hasMessages](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.hasmessages)
-4. [xPDOValidator.validate](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.validate)
+3. [xPDOValidator.getResults](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.getresults)
+4. [xPDOValidator.hasMessages](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.hasmessages)
+5. [xPDOValidator.reset](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.reset)
+6. [xPDOValidator.validate](extending-modx/xpdo/class-reference/xpdovalidator/xpdovalidator.validate)
 
 ## See Also
 

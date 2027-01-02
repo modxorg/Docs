@@ -10,7 +10,7 @@ translation: "extending-modx/xpdo/class-reference/xpdocachemanager/xpdocachemana
 ## Синтаксис
 
 ``` php
-boolean unlockFile (string $file, [array $options = array()])
+void unlockFile (string $file, [array $options = array()])
 ```
 
 ## Пример

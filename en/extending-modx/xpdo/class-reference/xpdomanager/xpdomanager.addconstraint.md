@@ -6,7 +6,10 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.addconstraint"
 
 ## xPDOManager::addConstraint
 
-Adds a foreign key constraint to the table of a class. The `$options` array describes the constraint.
+Adds a foreign key constraint to the table of a class.
+
+> [!WARNING]
+> In xPDO 3.2.0 this method is an empty TODO stub in the mysql, pgsql and sqlite drivers and returns `null` even when a writable connection is available. The `foreign`, `local` and `constraint` keys in `$options` are not read; declare the constraint in the schema instead.
 
 ## Syntax
 

@@ -6,12 +6,10 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.setdebug"
 
 ## xPDO::setDebug
 
-Устанавливает состояние отладки для соединения XPDO.
-
 ## Синтаксис
 
 ```php
-void setDebug ([boolean $v = true])
+void setDebug ([boolean|integer $v = true])
 ```
 
 ## Пример
@@ -19,6 +17,8 @@ void setDebug ([boolean $v = true])
 ```php
 $xpdo->setDebug(true);
 ```
+
+В качестве `$v` также можно передать целое число — уровень `error_reporting`.
 
 ## Смотрите также
 

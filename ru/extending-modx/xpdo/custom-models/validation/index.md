@@ -5,15 +5,17 @@ translation: "extending-modx/xpdo/custom-models/validation"
 
 ## Что такое валидация объектов в xPDO?
 
-Проверка (или валидация) объекта выполняется с помощью `xPDO\Validation\xPDOValidator`, класса проверки в xPDO (в MODX 3 подменяется на `MODX\Revolution\Validation\modValidator`). Он автоматически доступен из любого `xPDOObject` через метод [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator).
+xPDO проверяет объекты через `xPDO\Validation\xPDOValidator` (в MODX 3 подменяется на `MODX\Revolution\Validation\modValidator`). Метод [`getValidator()`](extending-modx/xpdo/class-reference/xpdoobject/validation/getvalidator) доступен у любого `xPDOObject`.
 
 ## Как это делается?
 
-Валидация может быть выполнена либо при помощи XML схемы, либо во время выполнения с помощью методов [xPDOValidator](ru/extending-modx/xpdo/class-reference/xpdovalidator "xPDOValidator").
+Правила можно объявить в XML-схеме объекта или добавить во время выполнения через [xPDOValidator](ru/extending-modx/xpdo/class-reference/xpdovalidator "xPDOValidator").
+
+`xPDOObject::getValidator()` создаёт валидатор отложенно. Его конструктор сразу вызывает `_loadValidation(true)`, поэтому правила из карты объекта загружаются уже при получении валидатора — до вызова `validate()`.
+
+В MODX используется `modValidator` (класс задаётся опцией `xPDO::OPT_VALIDATOR_CLASS`). Его метод `validate()` пропускает каждое сообщение `message` через лексикон MODX с помощью `lexicon()`, поэтому в правиле можно указать ключ лексикона.
 
 ## Пример использования
-
-Преждем всего давайте создадим нашу модель с этим объектом:
 
 ``` xml
 <model package="test" baseClass="xPDOObject" platform="mysql" defaultEngine="MyISAM" tablePrefix="test_">
@@ -33,7 +35,7 @@ translation: "extending-modx/xpdo/custom-models/validation"
 </model>
 ```
 
-Идем дальше и генерируем модель из XML схемы. А теперь в сниппете вызываем Test:
+Сгенерируйте модель из схемы и проверьте объект в сниппете:
 
 ``` php
 $output = '';
@@ -54,15 +56,15 @@ if ($validator->validate() == false) {
 
 ## Правила
 
-Существует три вида правил, `callable`, `preg_match`, и `xPDOValidationRule`.
+Есть три вида правил: `callable`, `preg_match` и `xPDOValidationRule`.
 
 ### Правило 'callable'
 
-Это правило, основанное на функции, которую вы передаете.
+Правило `callable` вызывает переданную вами функцию.
 
-Это можно сделать несколькими способами. В параметре "rule" схемы вы можете указать имя функции, например "myCallable", а затем обязательно определить функцию, прежде чем вызывать `validate()` функцию.
+В атрибуте `rule` укажите имя функции, например `myCallable`, и определите её до вызова `validate()`.
 
-В функцию передаются два параметра, первый из которых является значением соответствующего столбца, а второй - массив других атрибутов в поле правила в схеме. Например, модель с правилом может быть следующей:
+Функция получает два аргумента: значение поля и массив остальных атрибутов элемента `rule`. Пример правила:
 
 ``` php
 <rule field="number" name="callable2"
@@ -71,31 +73,30 @@ if ($validator->validate() == false) {
 />
 ```
 
-Вызывается при помощи следующего кода:
+Вызов:
 
 ``` php
-function myCallable($value,$parameters) {
-    return $value < $parameters['min'];
+function myCallable($value, $parameters) {
+    return $value >= $parameters['min'];
 }
-$obj->set('number',101);
+$obj->set('number', 5);
 $validator = $obj->getValidator();
-if ($validator->validate() == false) {
-    $messages = $validator->getMessages();
-    foreach ($messages as $errorMsg) {
-        $o .= 'Произошла ошибка в поле "'.$errorMsg['field'].'": '.$errorMsg['message'].'<br />';
+if (!$validator->validate()) {
+    foreach ($validator->getMessages() as $errorMsg) {
+        $output .= 'Произошла ошибка в поле "'.$errorMsg['field'].'": '.$errorMsg['message'].'<br />';
     }
 }
 ```
 
-Будет возвращено:
+Вывод:
 
-> Произошла ошибка в поле "number": Callable failed.
+> Произошла ошибка в поле "number": Значение слишком маленькое. Может быть 10 или больше
 
-Вы также можете вызывать методы класса; если у вас есть класс A с методом B, вы можете сделать xml атрибут правила вида `A::B` для доступа к функции.
+Метод класса задаётся в атрибуте `rule` как `A::B`.
 
 ### Правило 'preg\_match'
 
-Это правило представляет собой регулярного выражения, которое должно передаваться в поле для проверки объекта. Пример правила в схеме такой: проверяется, содержит ли поле строку 'php':
+Правило `preg_match` — регулярное выражение, которому должно соответствовать значение поля. Пример проверяет, содержит ли поле строку `php`:
 
 ``` php
 <rule field="name" name="phpMatch"
@@ -103,7 +104,7 @@ if ($validator->validate() == false) {
     message="Не содержит строку 'php'." />
 ```
 
-А в PHP следующий вызов:
+В PHP:
 
 ``` php
 $obj->set('name','test');
@@ -116,13 +117,13 @@ if ($validator->validate() == false) {
 }
 ```
 
-Вывод будет следующим:
+Вывод:
 
 > Произошла ошибка в поле "name": Не содержит строку 'php'.
 
 ### Правило 'xPDOValidationRule'
 
-Это определенный тип правила, основанный на расширении класса класса `xPDOValidationRule`. Это позволяет делать более сложные правила, а также использовать встроенные. Встроенные правила включают в себя:
+Правило `xPDOValidationRule` делегирует проверку классу, который расширяет `xPDOValidationRule`. Так создают сложные правила и используют встроенные:
 
 1. [xPDOForeignKeyConstraint](extending-modx/xpdo/custom-models/validation/xpdoforeignkeyconstraint)
 2. [xPDOMaxLengthValidationRule](extending-modx/xpdo/custom-models/validation/xpdomaxlengthvalidationrule)
@@ -131,7 +132,7 @@ if ($validator->validate() == false) {
 5. [xPDOMinValueValidationRule](extending-modx/xpdo/custom-models/validation/xpdominvaluevalidationrule)
 6. [xPDOObjectExistsValidationRule](extending-modx/xpdo/custom-models/validation/xpdoobjectexistsvalidationrule)
 
-О том, как объявлять правила в схеме и писать собственные, читайте в разделе [Validation Rules](extending-modx/xpdo/custom-models/defining-a-schema/validators).
+Как объявлять правила в схеме и писать собственные — в разделе [Validation Rules](extending-modx/xpdo/custom-models/defining-a-schema/validators).
 
 ## Смотрите также
 

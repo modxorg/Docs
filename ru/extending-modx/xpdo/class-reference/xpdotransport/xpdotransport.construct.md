@@ -19,8 +19,10 @@ __construct (xPDO &$xpdo, string $signature, string $path, [array $options = arr
 ## Пример
 
 ``` php
-$transport = $manager->getTransport('my_package', MODX_CORE_PATH . 'packages/');
+$transport = new \xPDO\Transport\xPDOTransport($xpdo, 'my_package-1.0.0-pl', MODX_CORE_PATH . 'packages/');
 ```
+
+В xPDO 3.2.0 `xPDOManager::getTransport()` не принимает аргументов, поэтому с его помощью нельзя создать транспорт с сигнатурой и путём.
 
 ## Смотрите также
 

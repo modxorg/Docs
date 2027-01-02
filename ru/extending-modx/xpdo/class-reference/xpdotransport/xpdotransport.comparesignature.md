@@ -5,15 +5,16 @@ translation: "extending-modx/xpdo/class-reference/xpdotransport/xpdotransport.co
 
 ## xPDOTransport::compareSignature
 
-Сравнивает две сигнатуры пакетов и возвращает `-1`, `0` или `1` в зависимости от того, первая меньше второй, равна ей или больше неё.
+Сравнивает две сигнатуры пакетов. Если имена пакетов совпадают, возвращает результат `version_compare()`: `-1`, `0` или `1`. Если имена различаются, возвращает `false`.
 
 ## Синтаксис
 
 ```php
-integer compareSignature (string $signature1, string $signature2)
+integer|false compareSignature (string $signature1, string $signature2)
 ```
 
 ## Пример
+
 
 ```php
 $result = xPDOTransport::compareSignature('my_package-1.0.0-pl', 'my_package-1.0.0-beta');

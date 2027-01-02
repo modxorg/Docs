@@ -8,17 +8,17 @@ translation: "extending-modx/xpdo/class-reference/xpdomanager/xpdomanager.remove
 
 Удаляет таблицу, если она существует.
 
-Это будет работать только в том случае, если для таблицы существует соответствующий класс xPDO и его пакет загружен. MODX не удалит таблицу, если слой ORM не определил таблицу.
+Работает, только если для таблицы есть класс xPDO и его пакет загружен. MODX не удалит таблицу, которую не описал слой ORM.
 
 ## Синтаксис
 
 ```php
-int removeObjectContainer (string $className)
+boolean removeObjectContainer (string $className)
 ```
 
 ## Примеры
 
-Удаление таблицы, связанную с объектом "Person":
+Удаление таблицы объекта `Person`:
 
 ```php
 $manager = $xpdo->getManager();
@@ -27,7 +27,7 @@ $manager->removeObjectContainer('Person');
 
 ## Альтернативы
 
-Если вы пытаетесь удалить таблицы после удаления или переименования базовых классов xPDO, вам может потребоваться выполнить ручной запрос `DROP TABLE`.
+После удаления или переименования базовых классов xPDO может потребоваться ручной запрос `DROP TABLE`.
 
 ```php
 $removed = $modx->exec('DROP TABLE IF EXISTS your_table');

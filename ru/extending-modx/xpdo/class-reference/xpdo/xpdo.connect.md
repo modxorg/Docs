@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.connect"
 
 ## xPDO::connect
 
-Создает соединение с базой данных PDO для использования xPDO. Возвращает `true`, если соединение было создано успешно.
+Создаёт соединение PDO с базой данных для xPDO. Возвращает `true`, если соединение создано успешно.
 
 ## Синтаксис
 
 ```php
-boolean connect ([array $driverOptions = array ()])
+boolean connect ([array $driverOptions = array ()], [array $options = array ()])
 ```
 
 ## Пример

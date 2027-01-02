@@ -6,7 +6,7 @@ _old_uri: "2.x/extending-your-xpdo-model/overriding-derived-behavior/using-custo
 
 ## Change the Way xPDO Loads Data
 
-You can provide any of the following static methods in your custom `xPDOObject` derivative classes to override their behavior, including in driver-specific classes:
+Provide any of these static methods in a custom `xPDOObject` subclass, including a driver-specific class, to override loading:
 
 - \_loadRows
 - \_loadInstance
@@ -15,8 +15,12 @@ You can provide any of the following static methods in your custom `xPDOObject` 
 - loadCollection
 - loadCollectionGraph
 
-This is done with the help of the `xPDO::call()` method.
+MODX objects already override these loaders: `modAccessibleObject::_loadInstance()` and `_loadCollectionInstance()` call `checkPolicy('load')` and discard the object when access is denied (`modAccessibleObject.php:35-70`). If you override them for a MODX object, keep or reimplement that check.
 
-Overriding these methods allows you to implement additional behavior or completely change the behavior of loading your table objects via the object and collection methods provided by [xPDO](extending-modx/xpdo "xPDO") and [xPDOObject](extending-modx/xpdo/class-reference/xpdoobject "xPDOObject"). For instance, it can be used to perform security checks or to add i18n processing before allowing a row to be loaded.
+Use `xPDO::call()` for this.
+
+Use overrides for security checks or i18n processing before a row is loaded.
+
+See also: [xPDO](extending-modx/xpdo "xPDO") and [xPDOObject](extending-modx/xpdo/class-reference/xpdoobject "xPDOObject").
 
 

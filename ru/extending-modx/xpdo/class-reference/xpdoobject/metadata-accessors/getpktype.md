@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdoobject/metadata-accessors/
 
 ## xPDOObject::getPKType()
 
-Получает тип поля первичного ключа для объекта.
+Возвращает тип поля первичного ключа.
 
 ## Синтаксис
 
 ```php
-string getPKType()
+string|array|null getPKType()
 ```
 
 ## Примеры
@@ -19,7 +19,7 @@ string getPKType()
 Захватывает тип PK таблицы ресурсов, у которой есть поле идентификатора `auto_increment`:
 
 ```php
-$resource = $xpdo->getObject('Resource',1);
+$resource = $xpdo->getObject('modResource',1);
 echo $resource->getPKType();
 // prints "integer"
 ```

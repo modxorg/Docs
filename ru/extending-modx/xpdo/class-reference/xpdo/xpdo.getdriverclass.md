@@ -6,12 +6,12 @@ translation: "extending-modx/xpdo/class-reference/xpdo/xpdo.getdriverclass"
 
 ## xPDO::getDriverClass
 
-Возвращает полное имя класса, специфичного для драйвера, по имени указанного базового класса. Например, класс драйвера для `xPDO\Om\xPDOManager` в MySQL — это `xPDO\Om\mysql\xPDOManager`.
+Возвращает полное имя класса драйвера для заданного базового класса. Например, класс драйвера для `xPDO\Om\xPDOManager` в MySQL — это `xPDO\Om\mysql\xPDOManager`. Возвращает `false`, если такой класс не существует.
 
 ## Синтаксис
 
 ```php
-string getDriverClass (string $class)
+string|false getDriverClass (string $class)
 ```
 
 ## Пример

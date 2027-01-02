@@ -21,17 +21,17 @@ boolean writeSchema (
 
 ## Пример
 
-Создайте XML-схему из существующей базы данных. Это также генерирует XML только для таблиц с префиксом 'mydb\_'.
+Создайте XML-схему из существующей базы данных. Пятый аргумент (`$restrictPrefix`) ограничивает результат таблицами с префиксом `mydb_`.
 
 ```php
-$xpdo= new \xPDO\xPDO('mysql:host=localhost;dbname=myolddatabase','username','password','mydb_');
+$xpdo= new \xPDO\xPDO('mysql:host=localhost;dbname=myolddatabase','username','password', array(xPDO::OPT_TABLE_PREFIX => 'mydb_'));
 $manager= $xpdo->getManager();
 $generator= $manager->getGenerator();
 
-$xml= $generator->writeSchema('/path/to/my/new/packagename.schema.xml','mypackage', 'xPDOObject','mydb_');
+$xml= $generator->writeSchema('/path/to/my/new/packagename.schema.xml','mypackage', 'xPDO\\Om\\xPDOObject', 'mydb_', true);
 ```
 
-Примечание: генерация схемы XML не генерирует совокупные и составные отношения - только определения полей и объектов. Вам нужно будет указать эти отношения самостоятельно. Прочти [Defining Relationships](extending-modx/xpdo/custom-models/defining-a-schema/relationships) для получения подробностей.
+Схема XML описывает только поля и объекты — совокупные и составные связи в неё не попадают. Их задайте вручную, см. [Определение связей](extending-modx/xpdo/custom-models/defining-a-schema/relationships "Defining Relationships").
 
 ## Смотрите также
 

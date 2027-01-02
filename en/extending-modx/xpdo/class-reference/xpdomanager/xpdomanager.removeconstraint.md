@@ -8,6 +8,9 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.removeconstraint"
 
 Removes a foreign key constraint from the table of a class.
 
+> [!NOTE]
+> In xPDO 3.2.0 the mysql and sqlite drivers leave this method as an empty TODO stub returning `null`. Only the pgsql driver implements it and issues `DROP CONSTRAINT`.
+
 ## Syntax
 
 ``` php

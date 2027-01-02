@@ -6,19 +6,19 @@ _old_uri: "2.x/class-reference/xpdotransport/xpdotransport.parsesignature"
 
 ## xPDOTransport::parseSignature
 
-Parses a package signature into its components: vendor, package name, version, and release index.
+Parses a package signature into two elements: the name and the version. Dashes before the numeric version are part of the name; the release suffix (such as `pl`) stays in the version. MODX extracts the release separately.
 
 ## Syntax
 
 ``` php
-array|false parseSignature (string $signature)
+array parseSignature (string $signature)
 ```
 
 ## Example
 
 ``` php
 $parts = xPDOTransport::parseSignature('my_vendor-my_package-1.0.0-pl');
-// array('name' => 'my_package', 'version' => '1.0.0', 'release' => 'pl')
+// ['my_vendor-my_package', '1.0.0-pl']
 ```
 
 ## See Also

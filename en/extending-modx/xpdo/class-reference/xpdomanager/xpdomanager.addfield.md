@@ -6,7 +6,10 @@ _old_uri: "2.x/class-reference/xpdomanager/xpdomanager.addfield"
 
 ## xPDOManager::addField
 
-Adds a column to the table of a class. The `$options` array describes the column; see `getColumnDef()` in the driver manager for the accepted keys.
+Adds a column to a class's table.
+
+- `dbtype`, `precision`, `phptype` and `null` come from the class schema via `getFieldMeta()`.
+- Of `$options`, only `first` and `after` are used, to position the column.
 
 ## Syntax
 
@@ -18,12 +21,7 @@ boolean addField (string $class, string $name, [array $options = array()])
 
 ``` php
 $manager = $xpdo->getManager();
-$manager->addField('MyVendor\\MyPackage\\MyModel', 'subtitle', array(
-    'dbtype' => 'varchar',
-    'precision' => '255',
-    'phptype' => 'string',
-    'null' => true,
-));
+$manager->addField('MyVendor\\MyPackage\\MyModel', 'subtitle', array('after' => 'name'));
 ```
 
 ## See Also

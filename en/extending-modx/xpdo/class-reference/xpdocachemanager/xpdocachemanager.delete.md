@@ -7,9 +7,10 @@ _old_uri: "2.x/class-reference/xpdocachemanager/xpdocachemanager.delete"
 
 ## xPDOCacheManager::delete
 
-Delete a key-value pair from a cache provider. Also allows for extra options:
+Deletes a key-value pair from a cache provider. Extra options:
 
-- `cache_ext` - Defaults to '.cache.php'. Useful if you're wanting to delete non-cache files from the cache/ directory.
+- `cache_ext` - Defaults to `.cache.php`. Set it to delete non-cache files from `cache/`.
+- `xPDO::OPT_CACHE_MULTIPLE_OBJECT_DELETE` (`multiple_object_delete`) - lets a provider remove several object cache keys in one operation.
 
 ## Syntax
 
@@ -18,8 +19,6 @@ boolean delete (string $key, [array $options = array()])
 ```
 
 ## Example
-
-Remove the 'mystuff' entry.
 
 ``` php
 $xpdo->cacheManager->delete('mystuff');
