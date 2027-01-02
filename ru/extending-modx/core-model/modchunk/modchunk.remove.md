@@ -6,9 +6,9 @@ description: "Удалить Chunk, вызвав OnChunkBeforeRemove и OnChunkR
 
 ## modChunk::remove
 
-Метод удаляет запись Chunk вместе со связанными записями: ссылками на property sets и записями ACL элемента. Файл статического источника статического Chunk остаётся на диске.
+Удаляет запись чанка вместе со связанными записями: связями с property set и записями ACL элемента. Исходный файл статического чанка метод не удаляет. Процессор `Element/Chunk/Remove` удаляет файл через `cleanupStaticFiles()`, если включена настройка `static_elements_automate_chunks` и другой чанк не использует тот же файл.
 
-Оба события выполняются, только когда экземпляр — `modX`: `OnChunkBeforeRemove` до удаления, `OnChunkRemove` после успешного удаления. Каждому событию передаются ссылка на `chunk` и массив `ancestors`. Родительская реализация сначала проверяет политику доступа `remove`, а неудачу удаления сам `modChunk::remove` пишет в журнал с `chunk_err_remove`.
+Оба события вызываются только если xPDO-экземпляр чанка — `modX`: `OnChunkBeforeRemove` до удаления, `OnChunkRemove` после успешного удаления. Каждому событию передаются ссылка на `chunk` и массив `ancestors`. Родительская реализация сначала проверяет политику доступа `remove`. При неудачном удалении в журнал пишется `chunk_err_remove`.
 
 ## Синтаксис
 
@@ -16,8 +16,11 @@ description: "Удалить Chunk, вызвав OnChunkBeforeRemove и OnChunkR
 boolean remove ([array $ancestors = []])
 ```
 
-- `$ancestors` _(array)_ Уже удалённые записи, чтобы составные ссылки не зациклились, по умолчанию `[]`.
-- Объявлен в `modChunk` (`core/src/Revolution/modChunk.php`); родительская реализация — `modAccessibleObject::remove` (`core/src/Revolution/modAccessibleObject.php`).
+| Параметр | Тип | Описание |
+|---|---|---|
+| `$ancestors` | `array` | Уже удалённые записи, чтобы составные ссылки не зацикливались. По умолчанию `[]`. |
+
+Метод объявлен в `modChunk` (`core/src/Revolution/modChunk.php`). Родительская реализация: `modAccessibleObject::remove` (`core/src/Revolution/modAccessibleObject.php`).
 
 ## Пример
 

@@ -5,9 +5,9 @@ description: "Delete the Chunk, firing OnChunkBeforeRemove and OnChunkRemove"
 
 ## modChunk::remove
 
-Deletes the Chunk row with its composite records: property set links and element ACL entries. The static source file of a static Chunk stays on disk.
+Deletes the Chunk row with its composite records: property set links and element ACL entries. The method does not delete a static Chunk's source file. The `Element/Chunk/Remove` processor deletes it via `cleanupStaticFiles()` when the `static_elements_automate_chunks` setting is enabled and no other Chunk uses the same file.
 
-Both events fire only when the instance is a `modX`: `OnChunkBeforeRemove` before the deletion, `OnChunkRemove` after it succeeded. Each event receives a reference to the `chunk` and the `ancestors` array. The parent implementation checks the `remove` access policy first, and a failed deletion is logged with `chunk_err_remove`.
+Both events fire only when the Chunk's xPDO instance is a `modX`: `OnChunkBeforeRemove` before the deletion, `OnChunkRemove` after it succeeded. Each event receives a reference to the `chunk` and the `ancestors` array. The parent implementation checks the `remove` access policy first. A failed deletion is logged with `chunk_err_remove`.
 
 ## Syntax
 
@@ -15,8 +15,11 @@ Both events fire only when the instance is a `modX`: `OnChunkBeforeRemove` befor
 boolean remove ([array $ancestors = []])
 ```
 
-- `$ancestors` _(array)_ Keeps track of records already deleted so circular composite references do not loop, by default `[]`.
-- Declared in `modChunk` (`core/src/Revolution/modChunk.php`); the parent implementation is `modAccessibleObject::remove` (`core/src/Revolution/modAccessibleObject.php`).
+| Parameter | Type | Description |
+|---|---|---|
+| `$ancestors` | `array` | Records already deleted, so circular composite references do not loop. Default: `[]`. |
+
+The method is declared in `modChunk` (`core/src/Revolution/modChunk.php`); the parent implementation is `modAccessibleObject::remove` (`core/src/Revolution/modAccessibleObject.php`).
 
 ## Example
 
