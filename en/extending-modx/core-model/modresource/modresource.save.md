@@ -5,11 +5,11 @@ description: "Persist a Resource and refresh the URIs that depend on it"
 
 ## modResource.save
 
-Writes the Resource to the database. A new record gets `createdon` and `createdby` from the current time and the logged-in user when they are still empty.
+Writes the Resource to the database. A new record gets `createdon` from the current time and `createdby` from the logged-in user when they are still empty.
 
-With `friendly_urls` on, the `uri` is recalculated when it is empty or when a field affecting it changed: `alias`, `alias_visible`, `parent`, `context_key`, `content_type`, `isfolder`, `uri_override`. A successful save then refreshes child URIs recursively; a changed `context_key` is propagated to all children. Set `refreshURIs` to `true` before calling the method to force that refresh.
+With `friendly_urls` on, the method recalculates the `uri` when it is empty or when a field affecting it changed: `alias`, `alias_visible`, `parent`, `context_key`, `content_type`, `isfolder`, `uri_override`. When the save succeeds and one of those fields changed, the method refreshes child URIs recursively. Set `refreshURIs` to `true` before calling the method to force that refresh. Independently of `friendly_urls`, the method propagates a changed `context_key` to all child Resources after a successful save.
 
-The method fires no events itself. The `save` access policy check happens in `modAccessibleObject::save()`; the manager processors invoke `OnBeforeDocFormSave` and `OnDocFormSave` around their own calls.
+The method fires no events. The `save` access policy check runs in `modAccessibleObject::save()`. The manager processors invoke `OnBeforeDocFormSave` and `OnDocFormSave` around their own calls.
 
 ## Syntax
 
