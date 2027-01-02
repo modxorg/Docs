@@ -5,9 +5,15 @@ description: "Check that a preview target exists and is not deleted"
 
 ## modResource.canPreviewResource
 
-Validates a preview target before the manager builds a preview URL. A `$targetId` whose string form starts with `0` — `0` itself and strings like `05` — is rejected first; then the target is loaded and must not be deleted. Every failure path writes a `resource_err_preview_*` lexicon message to the error log; `$sourceId` only selects which message a failure logs. Self-previews — `$sourceId` equal to `$targetId` or not passed at all — get their own entries.
+Checks that a preview target exists and is not deleted.
 
-The method is declared with a `bool` return type and always returns a boolean. Only `getPreviewUrl()` calls it in core.
+The first guard is the zero-id check `strpos($targetId, 0) === 0`: when the check matches, the method logs `resource_err_preview_no_zero_id` and returns `false`. In the current implementation the integer `0` is interpreted as the NUL byte, so this guard does not match an ID written with a leading digit `0`.
+
+The target is then loaded; it must exist and not be deleted. Otherwise the method logs `resource_err_preview_target_not_found` or the matching `*_deleted` message and returns `false`.
+
+Each failure path writes a `resource_err_preview_*` lexicon message to the error log. `$sourceId` only selects which message a failure logs. Self-previews — `$sourceId` equal to `$targetId` or not passed at all — get their own entries.
+
+Only `getPreviewUrl()` calls it in core.
 
 ## Syntax
 

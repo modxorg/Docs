@@ -5,9 +5,9 @@ description: "Build the full alias path of a Resource"
 
 ## modResource.getAliasPath
 
-Builds the alias path that becomes the Resource `uri`. When `uri_override` is set and `uri` is not empty, the frozen value is returned unchanged. Otherwise the alias is cleaned and prefixed with the ancestors when the context has `use_alias_path`. The path ends with the content type extension, or with `container_suffix` for a folder.
+Builds the alias path that becomes the Resource `uri`. When `uri_override` is set and `uri` is not empty, the method returns the frozen value unchanged. Otherwise the method cleans the alias and prefixes it with the ancestors when the context has `use_alias_path`. The path ends with the content type extension, or with `container_suffix` for a folder whose content type is HTML and whose `container_suffix` setting is non-empty.
 
-An empty `$alias` falls back to the cleaned `pagetitle` when the context has `automatic_alias`, and to the Resource ID when it does not. `$fields` lets you compute the path for values that are not stored on the object yet.
+An empty `$alias` falls back to the cleaned `pagetitle` when the context has `automatic_alias`, and to the Resource ID when it does not. `$fields` computes the path for values that are not stored on the object yet.
 
 ## Syntax
 

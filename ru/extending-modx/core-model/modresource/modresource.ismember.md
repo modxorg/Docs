@@ -6,7 +6,7 @@ description: "Проверить, входит ли ресурс в одну и�
 
 ## modResource::isMember
 
-Указывает, является ли ресурс членом группы или групп ресурсов. Вы можете указать либо строковое имя группы ресурсов, либо массив имен групп ресурсов.
+Проверяет, входит ли ресурс в одну или несколько групп ресурсов.
 
 ## Синтаксис
 
@@ -14,7 +14,10 @@ description: "Проверить, входит ли ресурс в одну и�
 boolean isMember (string|array $groups [, boolean $matchAll = false])
 ```
 
-`$groups` — имя группы ресурсов или массив имён групп ресурсов. Задайте `$matchAll` со значением `true`, чтобы требовать членства во всех группах массива; по умолчанию достаточно входа хотя бы в одну. Если `$groups` — одиночная строка, `$matchAll` не действует.
+| Параметр | Описание |
+| --- | --- |
+| `$groups` | Имя группы ресурсов или массив имён групп ресурсов |
+| `$matchAll` | `true` — требовать членства во всех группах массива; `false` (по умолчанию) — достаточно членства хотя бы в одной. `$matchAll` влияет только для массива `$groups`. |
 
 ## Пример
 
@@ -24,19 +27,19 @@ boolean isMember (string|array $groups [, boolean $matchAll = false])
 $resource = $modx->getObject('modResource', array('id' => 2));
 ```
 
-Посмотрите, является ли ресурс членом группы ресурсов 'Marketing':
+Проверить членство в группе ресурсов 'Marketing':
 
 ``` php
 $resource->isMember('Marketing');
 ```
 
-Проверьте, входит ли ресурс в группу 'Marketing' или 'Finances':
+Проверить членство в группе 'Marketing' или 'Finances':
 
 ``` php
 $resource->isMember(array('Marketing', 'Finances'));
 ```
 
-Проверьте, входит ли ресурс одновременно в обе группы 'Marketing' и 'Finances':
+Проверить членство одновременно в обеих группах 'Marketing' и 'Finances':
 
 ``` php
 $resource->isMember(array('Marketing', 'Finances'), true);
@@ -44,4 +47,4 @@ $resource->isMember(array('Marketing', 'Finances'), true);
 
 ## Смотрите также
 
-- [modResource](extending-modx/core-model/modresource "modResource")
+- [modResource](extending-modx/core-model/modresource)

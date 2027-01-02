@@ -6,9 +6,9 @@ description: "Дублировать ресурс вместе с ТВ и гру
 
 ## modResource.duplicate
 
-Создаёт копию ресурса со свежим ID. `pagetitle` сохраняется, если не переданы `newName` или `prefixDuplicate`, а поля публикации следуют `publishedMode`. Значения Template Variables и членство в группах ресурсов тоже копируются.
+Создаёт копию ресурса со свежим ID. Метод сохраняет `pagetitle`, если не переданы `newName` или `prefixDuplicate`. Поля публикации следуют `publishedMode`. Значения Template Variables и членство в группах ресурсов копируются.
 
-Возвращает новый `modResource`, строку лексикона `resource_err_duplicate`, если копию не удалось сохранить, либо `false` вне `modX`. Дочерние ресурсы дублируются рекурсивно, пока не отключено `duplicateChildren`; рекурсия останавливается, если у пользователя нет политики `add_children`.
+Метод возвращает новый `modResource`. Если копию не удалось сохранить, он возвращает строку лексикона `resource_err_duplicate`. Вне `modX` он возвращает `false`. Метод дублирует дочерние ресурсы рекурсивно, пока не отключено `duplicateChildren`. Рекурсия останавливается, если у пользователя нет политики `add_children`. Если политики `add_children` нет, метод возвращает уже сохранённую копию без потомков.
 
 ## Синтаксис
 
@@ -16,15 +16,17 @@ description: "Дублировать ресурс вместе с ТВ и гру
 mixed duplicate ([array $options = array()])
 ```
 
-- `newName` _(string)_ pagetitle для копии
-- `prefixDuplicate` _(boolean)_ добавить к pagetitle префикс из записи лексикона `duplicate_of`
-- `publishedMode` _(string)_ `preserve` (по умолчанию), `publish` или `unpublish`
-- `overrides` _(array)_ значения полей, накладываемые на копию
-- `parent` _(int)_ родитель копии, по умолчанию тот же родитель
-- `preserve_alias` _(boolean)_ оставить исходный alias вместо его пересборки, по умолчанию `false`
-- `preserve_menuindex` _(boolean)_ оставить исходный menuindex вместо дописывания в конец, по умолчанию `false`
-- `global_duplicate_uri_check` _(boolean)_ проверять уникальность alias во всех контекстах, по умолчанию `false`
-- `duplicateChildren` _(boolean)_ дублировать и потомков, по умолчанию `true`
+| Параметр | Тип | Описание |
+| --- | --- | --- |
+| `newName` | string | pagetitle для копии |
+| `prefixDuplicate` | boolean | добавить к pagetitle префикс из записи лексикона `duplicate_of` |
+| `publishedMode` | string | `preserve` (по умолчанию), `publish` или `unpublish` |
+| `overrides` | array | значения полей, накладываемые на копию |
+| `parent` | int | родитель копии, по умолчанию тот же родитель |
+| `preserve_alias` | boolean | оставить исходный alias вместо его пересборки, по умолчанию `false` |
+| `preserve_menuindex` | boolean | оставить исходный menuindex вместо дописывания в конец, по умолчанию `false` |
+| `global_duplicate_uri_check` | boolean | проверять уникальность alias во всех контекстах, по умолчанию `false` |
+| `duplicateChildren` | boolean | дублировать и потомков, по умолчанию `true` |
 
 ## Пример
 
