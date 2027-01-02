@@ -7,7 +7,7 @@ description: "Change a User's password, optionally checking the old one"
 
 ## modUser::changePassword
 
-Changes the password of a User. Returns `true` if the password changed, `false` otherwise.
+Changes the password of a User. Returns `true` if the password changed, `false` otherwise. An empty `$newPassword` returns `false` without saving or firing the event.
 
 By default, `changePassword()`:
 
